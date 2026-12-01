@@ -2,6 +2,7 @@
  "meta": {
   "version": 52,
   "updated_label": "2026-12-01",
+  "today": "2026-12-01",
   "total": 307,
   "nocard": 277,
   "expiring": 9,
@@ -101,7 +102,8 @@
    "expiring": true,
    "needs_card": true,
    "source_url": "https://www.aipromonow.com/en/promos/kiro-paid-subscribers-10k-bonus-credits-dec2026",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "ai-builder-challenge-2026",
@@ -118,7 +120,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://www.aibuilderchallenge.bg/",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "ai-infinity-game-s3",
@@ -135,7 +138,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://modelscope.cn/events/394/%E6%AF%94%E8%B5%9B%E4%BB%8B%E7%BB%8D?from=list",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "elevenlabs-year-of-more",
@@ -152,7 +156,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://join.elevenlabs.io/year-of-more/terms",
-   "verified_label": "已核实（官方规则页）"
+   "verified_label": "已核实（官方规则页）",
+   "added_at": ""
   },
   {
    "id": "leaflow-welcome",
@@ -169,7 +174,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://linux.do/t/topic/3213459",
-   "verified_label": "据论坛帖整理（官方发帖，多人到账）"
+   "verified_label": "据论坛帖整理（官方发帖，多人到账）",
+   "added_at": ""
   },
   {
    "id": "payathon-2026",
@@ -186,7 +192,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://aipay.alipay.com/community/events/payathon-2026",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "fireworks-glimmer-free",
@@ -203,7 +210,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据多家交叉核实（aipromonow + jidan 口径一致：美西 12-01 00:00 截止）"
+   "verified_label": "据多家交叉核实（aipromonow + jidan 口径一致：美西 12-01 00:00 截止）",
+   "added_at": ""
   },
   {
    "id": "sensenova-68-flash",
@@ -220,7 +228,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261106.html",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "epic-contractor",
@@ -237,7 +246,8 @@
    "expiring": true,
    "needs_card": false,
    "source_url": "https://store.epicgames.com/p/contractor-the-clean-up-part-ii-1b1b57",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "aws-activate",
@@ -254,7 +264,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://thegrantindex.com/guides/cloud-credits-for-startups/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "cartesia-startup-grant",
@@ -271,7 +282,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.cartesia.ai/startups",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "claude-open-source-ultra",
@@ -288,7 +300,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://claude.com/open-source-max",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "cloudflare-startups",
@@ -305,7 +318,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://dev.to/startupreader/free-cloud-ai-credits-for-startups-in-2026-aws-google-cloud-azure-cloudflare-nvidia-and-how-3gaf",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "daytona-startup-100k",
@@ -322,7 +336,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.daytona.io/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "deepai-code-free",
@@ -339,7 +354,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://deepai.org/chat/ai-code",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "e2b-startups-20k",
@@ -356,7 +372,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://e2b.dev/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "elevenlabs-startup-grants",
@@ -373,7 +390,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://elevenlabs.io/startup-grants",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "google-startups-cloud",
@@ -390,7 +408,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://thegrantindex.com/guides/cloud-credits-for-startups/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "groq-free",
@@ -407,7 +426,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aifree.dev/learn/free-ai-api-no-credit-card",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "kaggle-gpu",
@@ -424,7 +444,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/c/credit",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "keenable-free",
@@ -441,7 +462,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://keenable.ai/pricing",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "kiroween-2026",
@@ -458,7 +480,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://kiroween.devpost.com/?ref_content=online-hackathons&ref_feature=challenge&ref_medium=artificial-intelligence-channel",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "microsoft-startups-5000",
@@ -475,7 +498,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.microsoft.com/en-us/startups",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "openai-codex-oss",
@@ -492,7 +516,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://openai.com/form/codex-for-oss/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "openrouter-free",
@@ -509,7 +534,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aifree.dev/learn/free-ai-api-no-credit-card",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "oracle-ai-smb-bundle",
@@ -526,7 +552,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.oracle.com/artificial-intelligence/smb-bundle/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "pollinations-free",
@@ -543,7 +570,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aifree.dev/learn/free-ai-api-no-credit-card",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "prisma-postgres-free",
@@ -560,7 +588,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.prisma.io/postgres/free-postgresql-hosting",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "microsoft-startups",
@@ -577,7 +606,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://thegrantindex.com/guides/cloud-credits-for-startups/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "xfyun-spark-x26-10b",
@@ -594,7 +624,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://maas.xfyun.cn/modelSquare/base/2628905721051136",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-ai-20",
@@ -611,7 +642,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://dsj.guizhou.gov.cn/xwzx/tzgg/202607/t20260711_90609791.html",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-compute-voucher",
@@ -628,7 +660,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.qiannan.gov.cn/ztzl/qndsj/dsjzc/202602/t20260206_89445394.html",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "ship-or-die-100k-2026",
@@ -645,7 +678,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://ship-or-die.com/100k-hackathon",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "100milionseek-daily",
@@ -662,7 +696,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://100milionseek.top",
-   "verified_label": "已核实（厂商页）"
+   "verified_label": "已核实（厂商页）",
+   "added_at": ""
   },
   {
    "id": "gaode-tantuzhe-2026",
@@ -679,7 +714,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://modelscope.cn/events/443/%E6%AF%94%E8%B5%9B%E4%BB%8B%E7%BB%8D?from=list",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guobu-trade-in",
@@ -696,7 +732,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202512/t20251231_4381503.html",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "akool-film-challenge",
@@ -713,7 +750,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://info.akool.com/film-challenge-rules-regulations",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "amd-instinct-100",
@@ -730,7 +768,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://developer.amd.com/cloud-credit/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "amd-token-factory",
@@ -747,7 +786,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://developer.amd.com.cn/radeon/tokenfactory",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "aws-quick-free",
@@ -764,7 +804,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aws.amazon.com/cn/quick/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "aws-free-plan-200",
@@ -781,7 +822,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aws.amazon.com/free/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "agentmail-free",
@@ -798,7 +840,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.agentmail.to/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "akamai-rise",
@@ -815,7 +858,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.akamai.com/cloud/start-ups/rise",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "anyscale-100",
@@ -832,7 +876,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/compare/gpu-inference-cloud-credits",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "codegeist-2026",
@@ -849,7 +894,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://codegeist2026.devpost.com/?ref_content=default&ref_feature=challenge&ref_medium=portfolio",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "backblaze-flamethrower",
@@ -866,7 +912,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.backblaze.com/flamethrower",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "baseten-startup-25k",
@@ -883,7 +930,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.baseten.co/talk-to-us/startup-program/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "capy-free-models",
@@ -900,7 +948,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.aipromonow.com/en/promos/capy-free-unlimited-deepseek-v4-1-flash-glm-5-3-flash",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "chatgpt-business-free-month",
@@ -917,7 +966,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://jidan.si/free/414-chatgpt-business-first-month-free-5-seats",
-   "verified_label": "已核实（官网+本人账号结算页，2026-11-26）"
+   "verified_label": "已核实（官网+本人账号结算页，2026-11-26）",
+   "added_at": ""
   },
   {
    "id": "chroma-awards-s2",
@@ -934,7 +984,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.aipromonow.com/en/promos/chroma-awards-creator-pack-ltx-75-usd-credits",
-   "verified_label": "据多家交叉核实（官方规则页 + aipromonow）"
+   "verified_label": "据多家交叉核实（官方规则页 + aipromonow）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "civo-startup-50k",
@@ -951,7 +1002,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.civo.com/startup-program",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "cloudflare-pages-workers",
@@ -968,7 +1020,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.thetechbasket.com/free-for-developers/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "context-dev-free",
@@ -985,7 +1038,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.context.dev/",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "crusoe-foundry-10k",
@@ -1002,7 +1056,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://perq.sh/compare/gpu-inference-cloud-credits",
-   "verified_label": "据多家交叉核实（Perq 2026-11-28 核对官网）"
+   "verified_label": "据多家交叉核实（Perq 2026-11-28 核对官网）",
+   "added_at": ""
   },
   {
    "id": "dahl-100m",
@@ -1019,7 +1074,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://inference.dahl.global/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "daytona-200",
@@ -1036,7 +1092,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.daytona.io",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "deck-the-pixels",
@@ -1053,7 +1110,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://deckthepixels.devpost.com/",
-   "verified_label": "已核实（官方 Devpost 页，2026-12-01 点开核对）"
+   "verified_label": "已核实（官方 Devpost 页，2026-12-01 点开核对）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "deepgram-200",
@@ -1070,7 +1128,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aifree.dev/learn/free-ai-api-no-credit-card",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "devin-swe2-flash",
@@ -1087,7 +1146,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://docs.devin.ai/windsurf/plugins/cascade/models",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "e2b-hobby",
@@ -1104,7 +1164,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://e2b.dev/pricing",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "elastic-cloud-aws",
@@ -1121,7 +1182,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://reconscribe.com/free-credits/startups/#p-elastic-cloud-aws-marketplace-credit-2026",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "exa-free",
@@ -1138,7 +1200,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.aipromonow.com/en/promos/exa-two-coupon-codes-40-usd-credits-oct2026",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "firecrawl-free",
@@ -1155,7 +1218,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.firecrawl.dev/pricing",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "futureagi-6000",
@@ -1172,7 +1236,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://futureagi.com/startups/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "greenaibox-100k",
@@ -1189,7 +1254,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.greenaibox.com/solutions/startups",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "gemini-image-api",
@@ -1206,7 +1272,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://tryagi.github.io/docs/generative-media/",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "github-free-bundle",
@@ -1223,7 +1290,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.thetechbasket.com/free-for-developers/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "github-student-pack",
@@ -1240,7 +1308,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perkstack.co/blog/github-student-pack-guide",
-   "verified_label": "据多家核对整理"
+   "verified_label": "据多家核对整理",
+   "added_at": ""
   },
   {
    "id": "gitlab-startups",
@@ -1257,7 +1326,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://about.gitlab.com/solutions/startups/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "google-ai-pro-student",
@@ -1274,7 +1344,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://felloai.com/ai-deals/",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "antigravity-free",
@@ -1291,7 +1362,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://reconscribe.com/free-credits/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "google-express-mode",
@@ -1308,7 +1380,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261110.html",
-   "verified_label": "据第三方日报整理"
+   "verified_label": "据第三方日报整理",
+   "added_at": ""
   },
   {
    "id": "colab-free-gpu",
@@ -1325,7 +1398,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://research.google.com/colaboratory/faq.html",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "gemini4-hydrogen",
@@ -1342,7 +1416,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/c/model",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "hetzner-inference",
@@ -1359,7 +1434,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://docs.hetzner.com/general/company-and-policy/experiments/inference/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "hostman-startups",
@@ -1376,7 +1452,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://hostman.com/for-startups/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "inception-100m",
@@ -1393,7 +1470,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aifree.dev/learn/free-ai-api-no-credit-card",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "jetbrains-junie-lite",
@@ -1410,7 +1488,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "kaggle-santa-2026",
@@ -1427,7 +1506,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.kaggle.com/competitions/santa-2026/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "leonardo-ai",
@@ -1444,7 +1524,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.perksvalley.com/free-ai-tools-list",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "linkup-startups",
@@ -1461,7 +1542,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.linkup.so/startups",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "livekit-startups-23k",
@@ -1478,7 +1560,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://livekit.com/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "manus-free",
@@ -1495,7 +1578,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://manus.im/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "mistral-large4-free",
@@ -1512,7 +1596,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aifree.dev/learn/free-ai-api-no-credit-card",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "mongodb-startups-15k",
@@ -1529,7 +1614,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.mongodb.com/solutions/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "murf-startup-1500",
@@ -1546,7 +1632,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://murf.ai/startup-program",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "nfl-big-data-bowl-2027",
@@ -1563,7 +1650,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "nvidia-inception",
@@ -1580,7 +1668,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://thegrantindex.com/g/nvidia-inception",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "nvidia-nim-free",
@@ -1597,7 +1686,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "neon-databricks-startup",
@@ -1614,7 +1704,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://neon.com/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "notion-startups",
@@ -1631,7 +1722,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://kurums.com/free-startup-credit-programs/?v=653f5ac96a69",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "numes-free-7",
@@ -1648,7 +1740,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/347-numes-free-models",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "ovhcloud-startup-10k",
@@ -1665,7 +1758,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://startup.ovhcloud.com/en-au/startups/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "open-agentic-web-challenge-2026",
@@ -1682,7 +1776,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.cognizant.com/us/en/ai-lab/blog/open-agentic-web-challenge",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "openart-90",
@@ -1699,7 +1794,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aicredits.tech/blog/free-ai-image-generators-compared",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "opengame-jam-2026",
@@ -1716,7 +1812,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://opengame.io/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "pexels",
@@ -1733,7 +1830,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.pexels.com/license/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "posthog-startups-50k",
@@ -1750,7 +1848,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://posthog.com/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "reducto-150",
@@ -1767,7 +1866,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://reducto.ai",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "retool-startups-60k",
@@ -1784,7 +1884,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://retool.com/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "runpod-startup",
@@ -1801,7 +1902,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.runpod.io/startup-program",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "runway-builders-program",
@@ -1818,7 +1920,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "sandscale-free",
@@ -1835,7 +1938,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://sandscale.dev/pricing",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "scaleway-startup",
@@ -1852,7 +1956,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.scaleway.com/en/startup-program/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "simular-box",
@@ -1869,7 +1974,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://box.simular.ai/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "rokid-spatial-joy-2026",
@@ -1886,7 +1992,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://juejin.cn/post/7704464448325828608",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "tidb-ai-startup-100k",
@@ -1903,7 +2010,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.pingcap.com/tidb-ai-startup-program/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "tinyfish-startups",
@@ -1920,7 +2028,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tinyfish.ai/blog/introducing-tinyfish-for-startups",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "together-ai-accelerator",
@@ -1937,7 +2046,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.together.ai/startup-accelerator",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "tokion-daily",
@@ -1954,7 +2064,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/tokion-daily-free-tokens/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "uptimerobot-free",
@@ -1971,7 +2082,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://uptimerobot.com/knowledge-hub/comparisons-and-alternatives/13-best-website-monitoring-tools/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "voyage-200m",
@@ -1988,7 +2100,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://docs.voyageai.com/docs/pricing",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "zapier-mcp-free",
@@ -2005,7 +2118,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://docs.zapier.com/mcp/overview/usage",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "zyrelyx-global-ai-hackathon",
@@ -2022,7 +2136,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
-   "verified_label": "已核实（官方 Devpost 页，2026-12-01 点开核对）"
+   "verified_label": "已核实（官方 Devpost 页，2026-12-01 点开核对）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "fal-startup-5k",
@@ -2039,7 +2154,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://fal.ai/startup-program",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "packet-ai-token-factory",
@@ -2056,7 +2172,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.aipromonow.com/deals",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "qiniu-conatus",
@@ -2073,7 +2190,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/",
-   "verified_label": "据多家交叉核实（11-29/11-30 三家核对官方规则页口径）"
+   "verified_label": "据多家交叉核实（11-29/11-30 三家核对官方规则页口径）",
+   "added_at": ""
   },
   {
    "id": "wanxing-weibo-aifilm",
@@ -2090,7 +2208,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.leiphone.com/category/industrynews/V1AM2OUImVczpGB3.html",
-   "verified_label": "据媒体报道整理"
+   "verified_label": "据媒体报道整理",
+   "added_at": ""
   },
   {
    "id": "huawei-cloud-startup-150k",
@@ -2107,7 +2226,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.huaweicloud.com/intl/en-us/startup/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "jimeng-drama-partner-2",
@@ -2124,7 +2244,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.growthhk.cn/cgo/175329.html",
-   "verified_label": "据多家交叉核实（增长黑客 11 月 30 日全文、观察者网、TopMarketing 三家口径一致）"
+   "verified_label": "据多家交叉核实（增长黑客 11 月 30 日全文、观察者网、TopMarketing 三家口径一致）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "national-sme-loan-subsidy",
@@ -2141,7 +2262,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.gov.cn/zhengce/zhengceku/202601/content_7055567.htm",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "wechat-video-revenue",
@@ -2158,7 +2280,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/flrux77QlRxPwwhY",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "kuaishou-ai-season2",
@@ -2175,7 +2298,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://ent.ifeng.com/c/8y882tUgbTh",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "source-han",
@@ -2192,7 +2316,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://github.com/adobe-fonts/source-han-sans",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "douyin-mid-video",
@@ -2209,7 +2334,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "http://www.hymzw.com/readnews/2316/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "alipay-agent-award",
@@ -2226,7 +2352,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://linux.do/t/topic/3213519?tl=en",
-   "verified_label": "据论坛帖整理"
+   "verified_label": "据论坛帖整理",
+   "added_at": ""
   },
   {
    "id": "ascend-inference-contest",
@@ -2243,7 +2370,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://competition.gitcode.com/competition/2125156057193627649/intro",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "autoclaw-newuser-200m",
@@ -2260,7 +2388,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/333-zhipu-autoclaw-new-user-200m-tokens",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "huoshan-fangzhou-50w",
@@ -2277,7 +2406,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261103.html",
-   "verified_label": "据第三方日报整理"
+   "verified_label": "据第三方日报整理",
+   "added_at": ""
   },
   {
    "id": "qianfan-1700m",
@@ -2294,7 +2424,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261109.html",
-   "verified_label": "据第三方日报整理"
+   "verified_label": "据第三方日报整理",
+   "added_at": ""
   },
   {
    "id": "zhihu-hackathon-s3",
@@ -2311,7 +2442,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://modelscope.cn/events/421/%E6%AF%94%E8%B5%9B%E4%BB%8B%E7%BB%8D?from=list",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "zcool-fonts",
@@ -2328,7 +2460,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.zcool.com.cn/special/zcoolfonts/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "hongguo-ai-drama-plan",
@@ -2345,7 +2478,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.agiz.cn/hongguo-ai-short-drama-plan/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "longcat-10m",
@@ -2362,7 +2496,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261105.html",
-   "verified_label": "据第三方日报整理"
+   "verified_label": "据第三方日报整理",
+   "added_at": ""
   },
   {
    "id": "edgeone-makers",
@@ -2379,7 +2514,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/c/model",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "tokenhub-tencent",
@@ -2396,7 +2532,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261105.html",
-   "verified_label": "据第三方日报整理"
+   "verified_label": "据第三方日报整理",
+   "added_at": ""
   },
   {
    "id": "ling32-openrouter-free",
@@ -2413,7 +2550,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://openrouter.ai/inclusionai/ling-3.2-flash:free",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "doubao-checkin",
@@ -2430,7 +2568,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.163.com/dy/article/LAKPM8OL0516E028.html",
-   "verified_label": "据报道整理"
+   "verified_label": "据报道整理",
+   "added_at": ""
   },
   {
    "id": "guizhou-wengang-2026",
@@ -2447,7 +2586,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202609/t20260930_90954598.html",
-   "verified_label": "已核实（官方页）"
+   "verified_label": "已核实（官方页）",
+   "added_at": ""
   },
   {
    "id": "guizhou-travel-voucher",
@@ -2464,7 +2604,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.xbstack.com/life/guizhou-winter-travel-2026/?source=bokelianmeng.com",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-service-loan-subsidy",
@@ -2481,7 +2622,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.thepaper.cn/newsDetail_forward_34419643",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-ai-scenarios-150",
@@ -2498,7 +2640,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://finance.sina.com.cn/roll/2026-10-28/doc-iniwuvcs3281814.shtml",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guiyang-digital-transform",
@@ -2515,7 +2658,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "http://www.gz.xinhuanet.com/20240724/ecd4581a7f9a43e8a242c6d242e2c39c/c.html",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guiyang-data-21",
@@ -2532,7 +2676,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.opc.community/city/guiyang",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "alibaba-ai-catalyst-120k",
@@ -2549,7 +2694,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.alibabacloud.com/ko/startup/ai",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "aliyun-ecs-trial",
@@ -2566,7 +2712,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://developer.aliyun.com/article/1786606",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "aliyun-opc-million",
@@ -2583,7 +2730,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.aliyun.com/activity/hub/opc",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "qianhuidai",
@@ -2600,7 +2748,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "http://www.gzstv.com/a/d98e57f1d7d84b4fbeeeb8acccd1adcb",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "tech-no-excuses-fund",
@@ -2617,7 +2766,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://noexcuses.tech",
-   "verified_label": "据多家交叉核实（官方规则解读+thegrantindex+get.tech）"
+   "verified_label": "据多家交叉核实（官方规则解读+thegrantindex+get.tech）",
+   "added_at": ""
   },
   {
    "id": "guizhou-wenlv-zhuli-ren",
@@ -2634,7 +2784,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://zlrds.gllxtourism.com",
-   "verified_label": "据多家交叉核实（中国日报网 11 月 19 日报道已点开核对；中新网贵州给出官方报名网址）"
+   "verified_label": "据多家交叉核实（中国日报网 11 月 19 日报道已点开核对；中新网贵州给出官方报名网址）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "ai-openbuild",
@@ -2651,7 +2802,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://ai-openbuild.devpost.com/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "amd-token-lab",
@@ -2668,7 +2820,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/291-amd-token-lab-10-points-free-api",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "agnes-flash-free",
@@ -2685,7 +2838,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.aipromonow.com/deals",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "aicredits-deepseek",
@@ -2702,7 +2856,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "akamai-100",
@@ -2719,7 +2874,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.linode.com/lp/free-credit-100-5000/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "anthropic-vc-100k",
@@ -2736,7 +2892,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "atlassian-startups",
@@ -2753,7 +2910,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.atlassian.com/software/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "blaxel-free-200",
@@ -2770,7 +2928,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://blaxel.ai/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "bolt-new-free",
@@ -2787,7 +2946,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "bilibili-creator-incentive",
@@ -2804,7 +2964,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.earnguide.online/2026/08/how-to-earn-money-on-bilibili-in-2026.html",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "chatgpt-student-codex",
@@ -2821,7 +2982,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "claude-guest-pass",
@@ -2838,7 +3000,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.layer3labs.io/guides/ai-free-trials",
-   "verified_label": "据第三方核对整理"
+   "verified_label": "据第三方核对整理",
+   "added_at": ""
   },
   {
    "id": "clickhouse-cloud-300",
@@ -2855,7 +3018,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://clickhouse.com/pricing",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "cockroachdb-trial-400",
@@ -2872,7 +3036,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.cockroachlabs.com/pricing/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "codex-chatgpt-free",
@@ -2889,7 +3054,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "crowllm-5",
@@ -2906,7 +3072,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/crowllm-free-api-5-usd/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "deepgram-startup",
@@ -2923,7 +3090,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://deepgram.com/startup-program",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "docker-agentic-250",
@@ -2940,7 +3108,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.docker.com/c/sbx-promo/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "elevenlabs-free",
@@ -2957,7 +3126,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "epic-bread-and-fred",
@@ -2974,7 +3144,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://gamingroute.com/free-games-this-week/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "fpt-startup-innovation",
@@ -2991,7 +3162,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://startup.fptsmartcloud.com/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "flyio-startups-15k",
@@ -3008,7 +3180,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://fly.io/pricing/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "flyio-free-plan",
@@ -3025,7 +3198,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://fly.io/changelog/introducing-the-free-plan/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "free-hosting-org",
@@ -3042,7 +3216,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.nodeseek.com/post-1044333-1",
-   "verified_label": "据论坛帖整理，未独立核实"
+   "verified_label": "据论坛帖整理，未独立核实",
+   "added_at": ""
   },
   {
    "id": "freebuff",
@@ -3059,7 +3234,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://freebuff.com",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "copilot-free",
@@ -3076,7 +3252,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://reconscribe.com/free-credits/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "gonkrouter-1m",
@@ -3093,7 +3270,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://gonkarouter.io/blog/free-ai-inference-get-up-to-167-billion-tokens-for-deepseek",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "grok-referral-trial",
@@ -3110,7 +3288,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.aipromonow.com/deals?tag=%E8%AE%A2%E9%98%85%E4%BC%98%E6%83%A0",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "decentralize-ai-hackathon-r2",
@@ -3127,7 +3306,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://hackernoon.com/compete-for-over-$51k-in-the-decentralize-ai-hackathon-by-hackernoon-nosana-arweave-and-mexc",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "hark-pro-free",
@@ -3144,7 +3324,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/p/Hark",
-   "verified_label": "据多家交叉核实（jidan+第三方评测）"
+   "verified_label": "据多家交叉核实（jidan+第三方评测）",
+   "added_at": ""
   },
   {
    "id": "hetrixtools-free",
@@ -3161,7 +3342,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.ameritech-hosting.net/how-to-check-website-uptime-and-server-response-time-for-free-6-monitoring-tools-compared/",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "hoody-free-computers",
@@ -3178,7 +3360,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://hoody.com",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "hubspot-startups",
@@ -3195,7 +3378,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://kurums.com/free-startup-credit-programs/?v=653f5ac96a69",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "ibm-powervs-2500",
@@ -3212,7 +3396,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.ibm.com/products/offers-and-discounts",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "ionos-startup-program",
@@ -3229,7 +3414,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://cloud.ionos.com/startup-program",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "ideogram",
@@ -3246,7 +3432,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.perksvalley.com/free-ai-tools-list",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "inkling-2-small",
@@ -3263,7 +3450,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/300-inkling-2-small-free-openrouter-opencode",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "instabox-free",
@@ -3280,7 +3468,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://instabox.sh",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "intercom-startups",
@@ -3297,7 +3486,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://kurums.com/free-startup-credit-programs/?v=653f5ac96a69",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "isaacus-100",
@@ -3314,7 +3504,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://jidan.si/free/348-isaacus-100-free-credits-new-users",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "jina-10m",
@@ -3331,7 +3522,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "jules-free",
@@ -3348,7 +3540,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jules.google/docs/usage-limits/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "kiro-free-plan",
@@ -3365,7 +3558,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "kiro-student",
@@ -3382,7 +3576,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "kling-ai",
@@ -3399,7 +3594,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.perksvalley.com/free-ai-tools-list",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "koyeb-startup-30k",
@@ -3416,7 +3612,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://koyeb.com/blog/koyeb-for-startups-accelerate-with-credits-for-high-performance-infrastructure",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "kryptonlab-5m",
@@ -3433,7 +3630,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/kryptonlab-glm-flash-trial-credit/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "lg-k-exaone-25",
@@ -3450,7 +3648,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://docs.exaone.ai",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "lambda-inception-1000",
@@ -3467,7 +3666,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://lambda.ai/nvidia-inception",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "liberclaw-free",
@@ -3484,7 +3684,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://liberclaw.ai/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "lightning-ai-free",
@@ -3501,7 +3702,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://lightning.ai/pricing",
-   "verified_label": "已核实（官网定价页，2026-11-29）"
+   "verified_label": "已核实（官网定价页，2026-11-29）",
+   "added_at": ""
   },
   {
    "id": "moss-nex-n26",
@@ -3518,7 +3720,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.aipromonow.com/deals",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "meshy-free",
@@ -3535,7 +3738,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/is-meshy-ai-free",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "modal-starter-30",
@@ -3552,7 +3756,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://modal.com/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "modal-startups",
@@ -3569,7 +3774,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://modal.com/resources/best-gpu-cloud-credit-programs-startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "morph-startup-1k",
@@ -3586,7 +3792,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://www.morphllm.com/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "mux-startups-500",
@@ -3603,7 +3810,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.mux.com/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "nlnet-restack-grant",
@@ -3620,7 +3828,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://nlnet.nl/propose/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "name-that-llm",
@@ -3637,7 +3846,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.kaggle.com/competitions/name-that-llm/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "nebius-builder",
@@ -3654,7 +3864,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://dev.nebius.com/builders",
-   "verified_label": "据多家交叉核实（官网 + that.promo 2026-11-28）"
+   "verified_label": "据多家交叉核实（官网 + that.promo 2026-11-28）",
+   "added_at": ""
   },
   {
    "id": "nodaroo-free-container",
@@ -3671,7 +3882,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.nodeloc.com/t/118992",
-   "verified_label": "据论坛帖整理"
+   "verified_label": "据论坛帖整理",
+   "added_at": ""
   },
   {
    "id": "nodeai-10",
@@ -3688,7 +3900,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://linux.do/t/topic/3021823",
-   "verified_label": "据论坛帖整理，未独立核实"
+   "verified_label": "据论坛帖整理，未独立核实",
+   "added_at": ""
   },
   {
    "id": "novita-sandbox",
@@ -3705,7 +3918,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/283-novita-sandbox-new-user-100-usd-credits",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "openai-datashare",
@@ -3722,7 +3936,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "openai-researcher-1000",
@@ -3739,7 +3954,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://openai.com/form/researcher-access-program/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "tidepool-alpha-free",
@@ -3756,7 +3972,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://llmperks.com/opencode",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "opencode-longcat-25",
@@ -3773,7 +3990,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/255-opencode-longcat-2-5-free",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "openrouter-startups",
@@ -3790,7 +4008,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://openrouter.ai/startups",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "oracle-always-free",
@@ -3807,7 +4026,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://kurums.com/free-developer-tools-hosting/?v=653f5ac96a69",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "oumi-free-50",
@@ -3824,7 +4044,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://perq.sh/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "parallel-free-80",
@@ -3841,7 +4062,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://platform.parallel.ai",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "particle-1",
@@ -3858,7 +4080,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/299-particle-1-free-openrouter",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "perch-starter-20",
@@ -3875,7 +4098,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "perplexity-decider-v13",
@@ -3892,7 +4116,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/293-perplexity-decider-v13-free-openrouter-week",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "pinecone-startups",
@@ -3909,7 +4134,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.pinecone.io/startup-program/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "pinecone-embedding-2x",
@@ -3926,7 +4152,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.pinecone.io/blog/integrated-embedding-openai/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "prime-gaming-nov",
@@ -3943,7 +4170,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://showgamer.com/en/news/9426-stali-izvestny-sleduyushchie-besplatnye-igry-v-epic-games-store",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "prisma-startups-10k",
@@ -3960,7 +4188,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.prisma.io/programs/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "proofline-free-month",
@@ -3977,7 +4206,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://proofline.sh/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "qnx-hackathon-2026",
@@ -3994,7 +4224,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://qnx.devpost.com",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "qoder-oss-ultra",
@@ -4011,7 +4242,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/430-qoder-developer-pass-oss-free-ultra-1-month",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "regolo-free-trial",
@@ -4028,7 +4260,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://regolo.ai/pricing/",
-   "verified_label": "据多家交叉核实（2026-12-01 三家核对定价页口径：that.promo、freellmapihub、aifree.dev）"
+   "verified_label": "据多家交叉核实（2026-12-01 三家核对定价页口径：that.promo、freellmapihub、aifree.dev）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "runway-video",
@@ -4045,7 +4278,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.perksvalley.com/free-ai-tools-list",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "rusherai-weekly",
@@ -4062,7 +4296,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/rusherai-free-weekly-50m-chat/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "slay-hacks-2026",
@@ -4079,7 +4314,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://slayy-hacks.devpost.com/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "sail-startups-10k",
@@ -4096,7 +4332,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.sailresearch.com/startups",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "saturn-cloud-free",
@@ -4113,7 +4350,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://onehack.st/t/a-free-linux-box-with-a-24gb-gpu-dessert-no-card-no-rent/327199",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "scrapfly-free",
@@ -4130,7 +4368,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://scrapfly.io/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "site24x7-free",
@@ -4147,7 +4386,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.ameritech-hosting.net/how-to-check-website-uptime-and-server-response-time-for-free-6-monitoring-tools-compared/",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "snap-learn-specs",
@@ -4164,7 +4404,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://learn-specs.devpost.com/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "snowflake-trial-400",
@@ -4181,7 +4422,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://signup.snowflake.com/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "supermemory-startups",
@@ -4198,7 +4440,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://supermemory.ai/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "tavily-startups-100k",
@@ -4215,7 +4458,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tavily.com/startups",
-   "verified_label": "据多家交叉核实（官网 + 多家聚合）"
+   "verified_label": "据多家交叉核实（官网 + 多家聚合）",
+   "added_at": ""
   },
   {
    "id": "tavily-free",
@@ -4232,7 +4476,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tavily.com/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "telnyx-pretrial",
@@ -4249,7 +4494,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://support.telnyx.com/en/articles/14327893-telnyx-pretrial-accounts",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "today-ai",
@@ -4266,7 +4512,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://todayai.cn/",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "token-harbor-free",
@@ -4283,7 +4530,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://tokenharbor.ai/pricing",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "ucloud-astraflow",
@@ -4300,7 +4548,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "upstash-box",
@@ -4317,7 +4566,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/287-upstash-box-free-tier",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "vercel-netlify-render",
@@ -4334,7 +4584,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.thetechbasket.com/free-for-developers/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "vercel-parallel-search-fast",
@@ -4351,7 +4602,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://vercel.com/changelog/parallel-web-search-is-free-on-ai-gateway-and-eve-through-january-31",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "vercel-startups",
@@ -4368,7 +4620,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://vercel.com/startups",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "wasmer-startups",
@@ -4385,7 +4638,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://wasmer.io/startup-credits",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "windsurf-free",
@@ -4402,7 +4656,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://windsurf.com/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "wiro-startups",
@@ -4419,7 +4674,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://wiro.ai",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "wiro-student-200",
@@ -4436,7 +4692,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://that.promo/free-ai-api-credits",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "x-subscription-half",
@@ -4453,7 +4710,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://whizi.io/resources/supergrok-discount/",
-   "verified_label": "据第三方核对整理"
+   "verified_label": "据第三方核对整理",
+   "added_at": ""
   },
   {
    "id": "youcom-api-100",
@@ -4470,7 +4728,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://you.com/resources/lower-search-api-cost",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "zendesk-startups",
@@ -4487,7 +4746,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://kurums.com/free-startup-credit-programs/?v=653f5ac96a69",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "zenrows-free",
@@ -4504,7 +4764,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.zenrows.com/pricing",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "zoom-ai-launchpad",
@@ -4521,7 +4782,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.zoom.ai/ai-launchpad",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "coarena-daily-5-claude",
@@ -4538,7 +4800,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://coarena.ai/",
-   "verified_label": "据论坛帖整理"
+   "verified_label": "据论坛帖整理",
+   "added_at": ""
   },
   {
    "id": "fal-sandbox",
@@ -4555,7 +4818,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/c/model",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "vyce-cloud-free-vps",
@@ -4572,7 +4836,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://vyce.cloud",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "big3-cloud-trial",
@@ -4589,7 +4854,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://reconscribe.com/free-credits/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "teleagent-web",
@@ -4606,7 +4872,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/290-teleagent-web-free-windows-cloud-pc",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "free-domains",
@@ -4623,7 +4890,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.thetechbasket.com/free-for-developers/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "free-databases",
@@ -4640,7 +4908,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://kurums.com/free-developer-tools-hosting/?v=653f5ac96a69",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "inner-mongolia-snow-voucher",
@@ -4657,7 +4926,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://finance.sina.com.cn/wm/2026-11-07/doc-inixxcwa4919594.shtml",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "startup-guarantee-loan",
@@ -4674,7 +4944,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://xxgk.jl.gov.cn/PDFfile/202601/9406523.pdf",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "nda-trusted-data-space",
@@ -4691,7 +4962,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.jc35.com/news/detail/96598.html",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "mimo-tts",
@@ -4708,7 +4980,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "xiaohongshu-tool-incentive",
@@ -4725,7 +4998,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://agihunt.info/p/1a1a14b9ceff3003e5f87d085ca",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "miit-ai-course-call",
@@ -4742,7 +5016,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tskp.cn/news/20261126f.html",
-   "verified_label": "据多家交叉核实（工企业函〔2026〕363 号，11 月 18 日发文，12 月 31 日截止）"
+   "verified_label": "据多家交叉核实（工企业函〔2026〕363 号，11 月 18 日发文，12 月 31 日截止）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "miit-agent-terminal-rule",
@@ -4759,7 +5034,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://finance.sina.cn/2026-11-07/detail-inixxcvu7980997.d.html",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "glm-coding-7day",
@@ -4776,7 +5052,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/p/智谱",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "zai-glm-flash-free",
@@ -4793,7 +5070,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/p/智谱",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "zcode-global-build",
@@ -4810,7 +5088,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://igetoken.com/deals/2026-11-zhipu-global-build-daily/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "zcode-5day",
@@ -4827,7 +5106,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/p/智谱",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "baidu-aistudio-gpu",
@@ -4844,7 +5124,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://onehack.st/t/a-free-linux-box-with-a-24gb-gpu-dessert-no-card-no-rent/327199",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "ernie-5-5-flash",
@@ -4861,7 +5142,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/303-ernie-5-5-flash-preview-free-openrouter-kilo",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "siliconflow-16",
@@ -4878,7 +5160,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://baipiao.org/free/api/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "meoo-5000",
@@ -4895,7 +5178,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/p/秒悟",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "moma-25m",
@@ -4912,7 +5196,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261106.html",
-   "verified_label": "据第三方整理"
+   "verified_label": "据第三方整理",
+   "added_at": ""
   },
   {
    "id": "workbuddy-teacher",
@@ -4929,7 +5214,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.igetoken.com/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "wechat-miniprogram-growth",
@@ -4946,7 +5232,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.nodeseek.com/post-1075538-1",
-   "verified_label": "据论坛帖整理，未独立核实"
+   "verified_label": "据论坛帖整理，未独立核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-walk-voucher",
@@ -4963,7 +5250,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://finance.sina.cn/2026-11-21/detail-iniznhsk3569194.d.html",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-startup-subsidy",
@@ -4980,7 +5268,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "http://www.leishan.gov.cn/ztzl/hmzcmbk/202601/t20260129_89354454.html",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-unionpay-voucher",
@@ -4997,7 +5286,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://news.qq.com/rain/a/20260621A04ZP600",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "guizhou-return-startup",
@@ -5014,7 +5304,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://finance.sina.cn/2026-06-26/detail-inieskuk2140902.d.html",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "guiyang-lottery-invoice",
@@ -5031,7 +5322,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://news.qq.com/rain/a/20260621A04ZP600",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "guiyang-moshugongchang",
@@ -5048,7 +5340,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://gxq.guiyang.gov.cn/wzqdh/wzqdhdzbgs/wzqdhdzbgsgzdt/202607/t20260721_90644248.html",
-   "verified_label": "已核实"
+   "verified_label": "已核实",
+   "added_at": ""
   },
   {
    "id": "scnet-maas-3",
@@ -5065,7 +5358,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.igetoken.com/",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "chongqing-compute-voucher",
@@ -5082,7 +5376,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.boaoai.cn/news/2026-11-13-ai-policy-deliverable-lists-token-pricing/",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "stepfun-step-plan",
@@ -5099,7 +5394,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://platform.stepfun.ai/step-plan/trial-rules",
-   "verified_label": "据多家交叉核实"
+   "verified_label": "据多家交叉核实",
+   "added_at": ""
   },
   {
    "id": "bailian-newcomer",
@@ -5116,7 +5412,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://developer.aliyun.com/article/1781225",
-   "verified_label": "据多家交叉核实（阿里云文章 + jidan 免费页口径一致：新人 7000 万是常驻政策）"
+   "verified_label": "据多家交叉核实（阿里云文章 + jidan 免费页口径一致：新人 7000 万是常驻政策）",
+   "added_at": "2026-12-01"
   },
   {
    "id": "sagemaker-studio-lab",
@@ -5133,7 +5430,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://aws.amazon.com/jupyter/getting-started/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "articul8-bivia-1b",
@@ -5150,7 +5448,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://articul8.ai/bivia",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "epic-strange-antiquities",
@@ -5167,7 +5466,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://gamingroute.com/free-games-this-week/",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "hoplite-free",
@@ -5184,7 +5484,8 @@
    "expiring": false,
    "needs_card": true,
    "source_url": "https://aicredits.tech/deals/hoplite-free-usage-allowance",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "huggingface-zerogpu",
@@ -5201,7 +5502,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://huggingface.co/docs/hub/en/spaces-zerogpu",
-   "verified_label": "已核实（官网）"
+   "verified_label": "已核实（官网）",
+   "added_at": ""
   },
   {
    "id": "opencode-seaglass-alpha",
@@ -5218,7 +5520,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/429-opencode-seaglass-alpha-free",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "sambacloud-free",
@@ -5235,7 +5538,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.benchleader.com/free-llm-api",
-   "verified_label": "据多家交叉核实（多家免费层追踪站 2026-11-28 核对官方限速页）"
+   "verified_label": "据多家交叉核实（多家免费层追踪站 2026-11-28 核对官方限速页）",
+   "added_at": ""
   },
   {
    "id": "migu-music-1yr",
@@ -5252,7 +5556,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://www.nodeloc.com/t/topic/117548",
-   "verified_label": "据论坛帖整理，多人确认已领到"
+   "verified_label": "据论坛帖整理，多人确认已领到",
+   "added_at": ""
   },
   {
    "id": "domestic-memberships",
@@ -5269,7 +5574,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://youhui.bacaoo.com/zixun",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "weibo-video-welcome-plan",
@@ -5286,7 +5592,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://weibo.com/2/detail/5360459152626113",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   },
   {
    "id": "gemini-decision-1",
@@ -5303,7 +5610,8 @@
    "expiring": false,
    "needs_card": false,
    "source_url": "https://jidan.si/free/285-gemini-decision-1-free-tier",
-   "verified_label": "据聚合站整理"
+   "verified_label": "据聚合站整理",
+   "added_at": ""
   }
  ],
  "claimed": [
