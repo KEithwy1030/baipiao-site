@@ -1,0 +1,32 @@
+# 白嫖雷达信息差聚合站
+
+每天更新的免费机会聚合：免费试用、免费额度、创业扶持、比赛奖金。数据底本是白嫖雷达一直在维护的 `opportunities.json`（每天早晚两轮更新），本站只展示，不另建库。
+
+## 重新生成
+
+```bash
+python3 scripts/generate.py
+```
+
+默认读 `~/workspace/baipiao/opportunities.json`，在仓库根目录生成 `index.html` + `data.json`。也可以显式传参：
+
+```bash
+python3 scripts/generate.py /path/to/opportunities.json /path/to/outdir
+```
+
+生成后提交并推送到 `main`，Vercel 自动部署上线。
+
+## 一键生成并推送
+
+```bash
+python3 scripts/publish.py
+```
+
+生成 + 推到 GitHub（经保险库 GitHub 直调通道，不走明文 token）。
+
+## 规则
+
+- 数据文件只读，绝不改它；本站只展示。
+- 每条机会必须点开来源核实过、有来源链接；要身份证、要银行卡的“免费”活动不收。
+- v1 不挂广告，不放邀请码和推广链接。
+- 部署：Vercel 免费档（Hobby），免费 `vercel.app` 域名；自定义域名等流量起来再定。
