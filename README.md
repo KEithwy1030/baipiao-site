@@ -14,7 +14,7 @@ python3 scripts/generate.py
 python3 scripts/generate.py /path/to/opportunities.json /path/to/outdir
 ```
 
-生成后提交并推送到 `main`，Vercel 自动部署上线。
+生成后提交并推送到 `main`，GitHub Pages 自动上线（推到 main 即上线）。
 
 ## 一键生成并推送
 
@@ -29,4 +29,4 @@ python3 scripts/publish.py
 - 数据文件只读，绝不改它；本站只展示。
 - 每条机会必须点开来源核实过、有来源链接；要身份证、要银行卡的“免费”活动不收。
 - v1 不挂广告，不放邀请码和推广链接。
-- 部署：Vercel 免费档（Hobby），免费 `vercel.app` 域名；自定义域名等流量起来再定。
+- 部署：GitHub Pages 免费，地址 https://keithwy1030.github.io/baipiao-site/ ；自定义域名等流量起来再定。
