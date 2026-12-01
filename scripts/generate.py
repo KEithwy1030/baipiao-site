@@ -5,7 +5,7 @@
 默认数据: ~/workspace/baipiao/opportunities.json
 默认输出: 本仓库根目录 (index.html + data.json)
 
-数据文件只读,绝不改它. 生成物是纯静态站,直接上 Vercel 免费档.
+数据文件只读,绝不改它. 生成物是纯静态站,上 GitHub Pages(免费,推代码自动上线).
 """
 import datetime
 import html
@@ -59,6 +59,7 @@ def main():
             "expiring": exp, "needs_card": bool(it.get("needs_card")),
             "source_url": it.get("source_url", ""),
             "verified_label": it.get("verified_label", ""),
+            "added_at": it.get("added_at", ""),
         })
     # 48 小时内到期排前面,其次星级,其次名字
     items.sort(key=lambda x: (not x["expiring"], -x["stars"], x["name"]))
@@ -77,6 +78,7 @@ def main():
     meta = {
         "version": d.get("version"),
         "updated_label": d.get("updated_at_label") or d.get("updated_at", ""),
+        "today": updated.strftime("%Y-%m-%d"),
         "total": len(items),
         "nocard": sum(1 for i in items if not i["needs_card"]),
         "expiring": sum(1 for i in items if i["expiring"]),
@@ -155,6 +157,8 @@ footer{color:#888;font-size:13px;margin-top:36px;border-top:1px solid #e5e0d5;pa
 <div class="stat"><b>__EXPIRING__</b><span>48 小时内到期</span></div>
 <div class="stat"><b>__CLAIMED_N__</b><span>已领到手</span></div>
 </div>
+<h2 id="new-h">今日新上</h2>
+<div id="newtoday"></div>
 <h2>已领到手</h2>
 <div id="claimed"></div>
 <h2>全部机会</h2>
@@ -196,6 +200,11 @@ function card(it){
   h += '<a class="go" href="' + esc(it.source_url) + '" target="_blank" rel="noopener">去看看 →</a></div>';
   return h;
 }
+var fresh = items.filter(function(it){ return it.added_at && it.added_at === D.meta.today; });
+fresh.sort(function(a,b){ return b.stars - a.stars; });
+var nh = document.getElementById('new-h'), nd = document.getElementById('newtoday');
+if(fresh.length){ nd.innerHTML = fresh.map(card).join(''); }
+else { nh.style.display = 'none'; nd.style.display = 'none'; }
 document.getElementById('claimed').innerHTML = D.claimed.map(function(c){
   return '<div class="card"><h3>' + esc(c.name) + '</h3><p><b>' + esc(c.value) + '</b></p>'
     + (c.use ? '<p class="why">' + esc(c.use) + '</p>' : '')
