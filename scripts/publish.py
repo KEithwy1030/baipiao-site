@@ -16,6 +16,9 @@ from gh import call
 REPO = "KEithwy1030/baipiao-site"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["README.md", "index.html", "data.json",
+         "robots.txt", "sitemap.xml", "llms.txt",
+         "ai-credits.html", "startup.html", "contest.html",
+         "cloud-dev.html", "free-tier.html", "media.html", "ai-policy.html",
          "scripts/generate.py", "scripts/publish.py"]
 
 
@@ -31,7 +34,7 @@ def main():
             sha = cur.get("sha")
         except SystemExit:
             sha = None
-        payload = {"message": "更新白嫖雷达站: %s" % rel, "content": content}
+        payload = {"message": "更新免费雷达站: %s" % rel, "content": content}
         if sha:
             payload["sha"] = sha
         r = call("PUT", "/repos/%s/contents/%s" % (REPO, rel), payload)
