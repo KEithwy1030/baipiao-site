@@ -19,6 +19,7 @@ FILES = ["README.md", "index.html", "data.json",
          "robots.txt", "sitemap.xml", "llms.txt",
          "ai-credits.html", "startup.html", "contest.html",
          "cloud-dev.html", "free-tier.html", "media.html", "ai-policy.html",
+         "dd81e904110b06ad64c3e685e72aa835.txt",
          "scripts/generate.py", "scripts/publish.py"]
 
 
