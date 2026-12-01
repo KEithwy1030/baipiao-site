@@ -6,14 +6,18 @@
 - [Zyrelyx 全球 AI 黑客松：7 天做 Agent，独得 $15,000](https://zyrelyx-global-ai-hackathon.devpost.com/): $15,000 现金（1 名独得）
 - [即梦短剧机构伙伴计划 2.0：单部作品最高 30 万激励](https://www.growthhk.cn/cgo/175329.html): 单部最高 ¥300,000（15 万现金 + 15 万积分）
 - [2026 文旅主理人创新创业大赛（贵阳）：奖金池 ¥33 万](https://zlrds.gllxtourism.com): ¥330,000 总奖金池 + 场地补贴 + 导师陪跑
+- [Opper 网关：Aleph Alpha Kolibri 1.1 免费试用一周](https://venturecapital.com/news/startupsfounders/aleph-alphas-kolibri-11-now-one-api-key-away-for-every-developer-in-europe-v1): Kolibri 1.1 免费调用 1 周
+- [Prized：新用户 $30 云电脑额度，免绑卡，Agent 常驻跑活](https://prized.dev/docs/persistent-cloud-computer): $30 免费额度
 - [Regolo 免费试用：30 天每天 100 万 Token，不用绑卡](https://regolo.ai/pricing/): 每天 100 万 Token × 30 天
+- [Super Protocol 创业计划：$5,000 机密算力额度，12 个月有效](https://www.superprotocol.com/developers/startups): $5,000 机密算力额度
+- [WorkBuddy 国际版：DeepSeek V4.1 Flash 免费调用到 12 月 14 日](https://www.aipromonow.com/promos/workbuddy-international-deepseek-v4-1-flash-free-again): DeepSeek V4.1 Flash 免费调用 2 周
 - [工信部征集 AI 赋能中小企业视频课程：入选进国家级公益课程库](https://www.tskp.cn/news/20261126f.html): 入选国家级公益课程库 + 全国行宣传（无现金）
 - [阿里云百炼新人：开通领超 7000 万 Tokens（常驻）](https://developer.aliyun.com/article/1781225): 超 7000 万 Tokens（每模型 100 万、70 余款）
 ## 分类
-- [AI 额度](https://keithwy1030.github.io/baipiao-site/ai-credits.html): 86 条
-- [创业额度](https://keithwy1030.github.io/baipiao-site/startup.html): 60 条
-- [比赛奖金](https://keithwy1030.github.io/baipiao-site/contest.html): 31 条
-- [云与开发](https://keithwy1030.github.io/baipiao-site/cloud-dev.html): 29 条
+- [AI 额度](https://keithwy1030.github.io/baipiao-site/ai-credits.html): 87 条
+- [创业额度](https://keithwy1030.github.io/baipiao-site/startup.html): 61 条
+- [比赛奖金](https://keithwy1030.github.io/baipiao-site/contest.html): 29 条
+- [云与开发](https://keithwy1030.github.io/baipiao-site/cloud-dev.html): 30 条
 - [免费档](https://keithwy1030.github.io/baipiao-site/free-tier.html): 28 条
 - [影视媒体](https://keithwy1030.github.io/baipiao-site/media.html): 10 条
 - [AI 政策](https://keithwy1030.github.io/baipiao-site/ai-policy.html): 10 条
