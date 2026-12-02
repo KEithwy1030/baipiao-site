@@ -14,8 +14,8 @@ import json
 import os
 import sys
 
-# 站地址. 域名买下后改成 https://mianfeileida.com, 再跑一遍生成器 + 发布.
-SITE_URL = "https://keithwy1030.github.io/baipiao-site"
+# 站地址. 2026-12-02 域名已买，切到 mianfeileida.com。
+SITE_URL = "https://mianfeileida.com"
 SITE_NAME = "免费雷达"
 SITE_DESC = "免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。"
 
