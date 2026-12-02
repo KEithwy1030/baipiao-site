@@ -14,4 +14,4 @@ User-agent: Googlebot
 Allow: /
 User-agent: Bingbot
 Allow: /
-Sitemap: https://keithwy1030.github.io/baipiao-site/sitemap.xml
+Sitemap: https://mianfeileida.com/sitemap.xml
