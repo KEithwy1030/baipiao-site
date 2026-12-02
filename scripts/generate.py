@@ -7,12 +7,19 @@
 
 数据文件只读,绝不改它. 生成物是纯静态站,上 GitHub Pages(免费,推代码自动上线).
 卡片是服务端直出的 HTML,爬虫不跑 JS 也能看到.
+
+设计基线(2026-12-03 改版):
+暖纸底 #F7F6F2,墨字 #17181A,品牌深青 #0F4C5C,行动绿 #0E7C5B;
+8px 间距(8/16/24/32/48);卡片默认只露标题/价值/来源/标签,详情折叠;
+首页先出列表,不做大横幅;过期统一写"截止日期 · 剩几天";
+星级已砍掉(标准不明,反而减分);站内黑话(v56/本轮/站内档)不出现.
 """
 import datetime
 import html
 import json
 import os
 import sys
+from urllib.parse import urlparse
 
 # 站地址. 2026-12-02 域名已买，切到 mianfeileida.com。
 SITE_URL = "https://mianfeileida.com"
@@ -39,42 +46,78 @@ def esc(s):
     return html.escape(str(s or ""), quote=True)
 
 
-def star(n):
-    n = int(n or 0)
-    return "★" * n + "☆" * max(0, 5 - n)
+def source_domain(url):
+    try:
+        host = urlparse(url or "").netloc
+    except Exception:
+        host = ""
+    if host.startswith("www."):
+        host = host[4:]
+    return host or "来源页"
+
+
+def expiry_info(it, updated):
+    """返回 (显示文字, 样式类). 样式: soon=48 小时内, today=今天到期, ''=普通."""
+    dl = it.get("deadline")
+    if dl:
+        try:
+            dt = datetime.datetime.fromisoformat(dl)
+        except (ValueError, TypeError):
+            dt = None
+        if dt is not None:
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone(
+                    datetime.timedelta(hours=8)))
+            secs = (dt - updated).total_seconds()
+            if secs <= 0:
+                return ("已过期", "today")
+            if secs <= 24 * 3600:
+                return ("今天截止", "today")
+            if secs <= 48 * 3600:
+                return ("剩不到 2 天", "soon")
+            days = int(secs // 86400)
+            return ("截止 %d月%d日 · 剩%d天" % (dt.month, dt.day, days), "")
+    lab = (it.get("deadline_label") or "").strip()
+    if lab:
+        return (lab, "")
+    return ("长期", "")
 
 
 def card_html(it):
-    b = '<span class="badge">' + esc(it["cat"]) + '</span>'
-    if it["expiring"]:
-        b += '<span class="badge hot">48 小时内到期</span>'
-    b += ('<span class="badge card">要绑卡</span>' if it["needs_card"]
-          else '<span class="badge free">免绑卡</span>')
-    if it["deadline_label"]:
-        b += '<span class="badge">' + esc(it["deadline_label"]) + '</span>'
+    badges = ('<span class="badge free">免绑卡</span>' if not it["needs_card"]
+              else '<span class="badge card">要绑卡</span>')
+    if it["expiry_cls"]:
+        badges += ('<span class="badge ' + it["expiry_cls"] + '">'
+                   + esc(it["expiry_text"]) + '</span>')
+    elif it["expiry_text"]:
+        badges += '<span class="badge">' + esc(it["expiry_text"]) + '</span>'
     h = ('<article class="card" data-cat="' + esc(it["category"])
          + '" data-nocard="' + ("1" if it["needs_card"] else "0")
          + '" data-exp="' + ("1" if it["expiring"] else "0") + '">')
     h += ('<h3><a href="' + esc(it["source_url"])
           + '" target="_blank" rel="noopener">' + esc(it["name"]) + '</a></h3>')
-    h += '<div class="badges">' + b + '</div>'
-    h += '<div class="stars">' + star(it["stars"]) + '</div>'
     if it["value"]:
-        h += '<p><b>' + esc(it["value"]) + '</b></p>'
+        h += '<p class="value">' + esc(it["value"]) + '</p>'
+    h += ('<p class="meta">' + esc(it["cat"]) + ' · 来源 '
+          + esc(it["source_domain"]) + ' · 已验证</p>')
+    h += '<div class="badges">' + badges + '</div>'
+    det = ""
     if it["what"]:
-        h += '<p>' + esc(it["what"]) + '</p>'
+        det += '<p>' + esc(it["what"]) + '</p>'
     if it["why"]:
-        h += '<p class="why">' + esc(it["why"]) + '</p>'
+        det += '<p class="why">' + esc(it["why"]) + '</p>'
     if it.get("how"):
-        h += '<p class="req">怎么领：' + esc(it["how"]) + '</p>'
+        det += '<p class="req">怎么领：' + esc(it["how"]) + '</p>'
     if it["requirements"]:
-        h += '<p class="req">门槛：' + esc(it["requirements"]) + '</p>'
+        det += '<p class="req">门槛：' + esc(it["requirements"]) + '</p>'
     if it["warning"]:
-        h += '<p class="warn">' + esc(it["warning"]) + '</p>'
+        det += '<p class="warn">' + esc(it["warning"]) + '</p>'
     if it["verified_label"]:
-        h += '<p class="ver">' + esc(it["verified_label"]) + '</p>'
+        det += '<p class="ver">' + esc(it["verified_label"]) + '</p>'
+    if det:
+        h += '<details><summary>展开详情</summary>' + det + '</details>'
     h += ('<a class="go" href="' + esc(it["source_url"])
-          + '" target="_blank" rel="noopener">去看看 →</a></article>')
+          + '" target="_blank" rel="noopener">去官网看看 →</a></article>')
     return h
 
 
@@ -90,15 +133,8 @@ def main():
     today = updated.strftime("%Y-%m-%d")
     items = []
     for it in d["items"]:
-        exp = False
-        dl = it.get("deadline")
-        if dl:
-            try:
-                dt = datetime.datetime.fromisoformat(dl)
-                exp = 0 < (dt - updated).total_seconds() <= 48 * 3600
-            except ValueError:
-                exp = False
         cat = CAT_MERGE.get(it.get("category", ""), it.get("category", ""))
+        ex_text, ex_cls = expiry_info(it, updated)
         items.append({
             "id": it.get("id", ""), "name": it.get("name", ""),
             "value": it.get("value", ""), "what": it.get("what", ""),
@@ -109,13 +145,18 @@ def main():
             "cat": CAT_LABELS.get(cat, cat),
             "stars": int(it.get("stars") or 0),
             "deadline_label": it.get("deadline_label", ""),
-            "expiring": exp, "needs_card": bool(it.get("needs_card")),
+            "expiry_text": ex_text, "expiry_cls": ex_cls,
+            "expiring": ex_cls in ("soon", "today"),
+            "needs_card": bool(it.get("needs_card")),
             "source_url": it.get("source_url", ""),
+            "source_domain": source_domain(it.get("source_url", "")),
             "verified_label": it.get("verified_label", ""),
             "added_at": it.get("added_at", ""),
         })
-    # 48 小时内到期排前面,其次星级,其次名字
-    items.sort(key=lambda x: (not x["expiring"], -x["stars"], x["name"]))
+    # 48 小时内到期排前面,其次最新上架,其次名字
+    items.sort(key=lambda x: x["name"])
+    items.sort(key=lambda x: x["added_at"] or "", reverse=True)
+    items.sort(key=lambda x: not x["expiring"])
 
     claimed = [{
         "name": c.get("name", ""), "value": c.get("value", ""),
@@ -144,21 +185,27 @@ def main():
         json.dump(payload, f, ensure_ascii=False, indent=1)
 
     fresh = [i for i in items if i.get("added_at") == today]
-    fresh.sort(key=lambda x: -x["stars"])
+    expiring_sec = [i for i in items
+                    if i["expiring"] and i.get("added_at") != today]
     cat_items = {}
     for c in CAT_PAGES:
         cat_items[c] = [i for i in items if i["category"] == c]
 
     # ---- 首页 ----
     if fresh:
-        newtoday = ("<h2>今日新上</h2><div>"
+        newtoday = ("<h2>今日新增</h2><div class=\"grid\">"
                     + "".join(card_html(i) for i in fresh) + "</div>")
     else:
         newtoday = ""
+    if expiring_sec:
+        expsec = ("<h2>即将过期</h2><div class=\"grid\">"
+                  + "".join(card_html(i) for i in expiring_sec) + "</div>")
+    else:
+        expsec = ""
     if claimed:
         claimed_html = "".join(
-            '<div class="card"><h3>' + esc(c["name"]) + '</h3><p><b>'
-            + esc(c["value"]) + '</b></p>'
+            '<div class="card"><h3>' + esc(c["name"]) + '</h3><p class="value">'
+            + esc(c["value"]) + '</p>'
             + ('<p class="why">' + esc(c["use"]) + '</p>' if c["use"] else '')
             + ('<p class="req">' + esc(c["status"]) + '</p>' if c["status"] else '')
             + ('<p class="ver">' + esc(c["expires"]) + '</p>' if c["expires"] else '')
@@ -166,17 +213,14 @@ def main():
     else:
         claimed_html = '<p class="empty">暂无</p>'
     # 首页筛选只留 5 个单页组；小类的东西还在列表里，搜得到、看得到
-    chips = ('<button class="chip on" data-c="all">全部</button>'
-             + "".join('<button class="chip" data-c="' + c + '">'
+    chips = ('<button class="chip on" data-c="all" type="button">全部</button>'
+             + "".join('<button class="chip" data-c="' + c + '" type="button">'
                        + esc(CAT_LABELS[c]) + '</button>' for c in CAT_PAGES))
-    catlinks = " · ".join(
-        '<a href="' + c.replace("_", "-") + '.html">' + CAT_LABELS[c] + '</a>'
-        for c in CAT_PAGES)
-    top = fresh if fresh else sorted(items, key=lambda x: -x["stars"])[:10]
+    top = fresh if fresh else items[:10]
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/",
          "description": SITE_DESC, "inLanguage": "zh-CN"},
-        {"@type": "ItemList", "name": "今日新上",
+        {"@type": "ItemList", "name": "免费机会",
          "itemListElement": [
              {"@type": "ListItem", "position": k + 1,
               "name": i["name"], "url": i["source_url"]}
@@ -184,17 +228,14 @@ def main():
     ]}
     html_out = TEMPLATE.replace("__SITE_URL__", SITE_URL)
     html_out = html_out.replace("__UPDATED__", esc(meta["updated_label"]))
-    html_out = html_out.replace("__TOTAL__", str(meta["total"]))
-    html_out = html_out.replace("__NOCARD__", str(meta["nocard"]))
     html_out = html_out.replace("__EXPIRING__", str(meta["expiring"]))
-    html_out = html_out.replace("__CLAIMED_N__", str(meta["claimed_n"]))
-    html_out = html_out.replace("__VERSION__", str(meta["version"]))
+    html_out = html_out.replace("__FRESH__", str(len(fresh)))
     html_out = html_out.replace("__JSONLD__",
                                 json.dumps(jsonld, ensure_ascii=False))
     html_out = html_out.replace("__NEWTODAY__", newtoday)
+    html_out = html_out.replace("__EXPIRINGSEC__", expsec)
     html_out = html_out.replace("__CLAIMED__", claimed_html)
     html_out = html_out.replace("__CHIPS__", chips)
-    html_out = html_out.replace("__CATLINKS__", catlinks)
     html_out = html_out.replace("__LIST__",
                                 "".join(card_html(i) for i in items))
     html_out = html_out.replace("__COUNT__", "共 %d 条" % len(items))
@@ -220,7 +261,7 @@ def main():
              ("今天新上 %d 条，都在下面列着。" % fr) if fr else
              "今天暂无新上，明天再来；每天早晚各更新一次。"),
             ("快到期的%s有几条？" % label,
-             ("%d 条 48 小时内到期，标着“48 小时内到期”的先领。" % ex)
+             ("%d 条 48 小时内到期，标着“剩不到 2 天”或“今天截止”的先领。" % ex)
              if ex else "目前没有 48 小时内到期的。"),
         ]
         page_ld = {"@context": "https://schema.org", "@graph": [
@@ -231,8 +272,7 @@ def main():
              "itemListElement": [
                  {"@type": "ListItem", "position": k + 1,
                   "name": i["name"], "url": i["source_url"]}
-                 for k, i in
-                 enumerate(sorted(lst, key=lambda x: -x["stars"])[:20])]},
+                 for k, i in enumerate(lst[:20])]},
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q,
                  "acceptedAnswer": {"@type": "Answer", "text": a}}
@@ -249,16 +289,22 @@ def main():
         page = page.replace("__ANSWER__", esc(answer))
         page = page.replace("__DESC__", esc(answer))
         page = page.replace("__UPDATED__", esc(meta["updated_label"]))
-        page = page.replace("__TOTAL__", str(len(lst)))
         page = page.replace("__JSONLD__",
                             json.dumps(page_ld, ensure_ascii=False))
         page = page.replace("__FAQ__", faq_html)
         page = page.replace("__LIST__",
                             "".join(card_html(i) for i in lst))
+        page = page.replace("__COUNT__", "共 %d 条" % len(lst))
         page = page.replace("__OTHERS__", others)
         with open(os.path.join(out_dir, slug + ".html"), "w",
                   encoding="utf-8") as f:
             f.write(page)
+
+    # ---- 收录标准页 ----
+    std = STANDARDS_TEMPLATE.replace("__SITE_URL__", SITE_URL)
+    with open(os.path.join(out_dir, "standards.html"), "w",
+              encoding="utf-8") as f:
+        f.write(std)
 
     # ---- robots.txt / sitemap.xml / llms.txt ----
     robots = ("User-agent: *\nAllow: /\n"
@@ -276,6 +322,7 @@ def main():
     for c in CAT_PAGES:
         urls.append((SITE_URL + "/" + c.replace("_", "-") + ".html",
                      today, "daily", "0.8"))
+    urls.append((SITE_URL + "/standards.html", today, "weekly", "0.5"))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for loc, lm, cf, pr in urls:
@@ -298,49 +345,124 @@ def main():
         llms += ("- [%s](%s/%s.html): %d 条\n"
                  % (CAT_LABELS[c], SITE_URL, c.replace("_", "-"),
                     len(cat_items[c])))
-    llms += ("## 页面\n- [首页](%s/)\n- [数据](%s/data.json)\n"
-             % (SITE_URL, SITE_URL))
+    llms += ("## 页面\n- [首页](%s/)\n- [收录标准](%s/standards.html)\n"
+             "- [数据](%s/data.json)\n"
+             % (SITE_URL, SITE_URL, SITE_URL))
     with open(os.path.join(out_dir, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms)
     print("generated: %d items, %d no-card, %d expiring<48h, %d claimed, "
-          "%d cat pages -> %s"
+          "%d fresh today, %d cat pages -> %s"
           % (meta["total"], meta["nocard"], meta["expiring"],
-             meta["claimed_n"], len(CAT_PAGES), out_dir))
+             meta["claimed_n"], len(fresh), len(CAT_PAGES), out_dir))
 
 
-CSS = """*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f4ef;color:#222;line-height:1.6}
-a{color:#1a5fb4}.wrap{max-width:960px;margin:0 auto;padding:0 14px 60px}
-header{padding:28px 0 10px}h1{margin:0;font-size:30px;letter-spacing:1px}
-.sub{color:#666;margin:6px 0 0;font-size:15px}
-.meta{color:#888;font-size:13px;margin-top:8px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.stat{background:#fff;border:1px solid #e5e0d5;border-radius:10px;padding:10px 14px;flex:1;min-width:120px}
-.stat b{font-size:22px;display:block}.stat span{color:#888;font-size:13px}
-h2{font-size:19px;margin:28px 0 10px;border-left:4px solid #d97706;padding-left:10px}
-.bar{position:sticky;top:0;background:#f6f4ef;padding:10px 0;z-index:5}
-.bar input{width:100%;padding:11px 12px;font-size:16px;border:1px solid #ccc;border-radius:9px;background:#fff}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chip{border:1px solid #ccc;background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
-.chip.on{background:#222;color:#fff;border-color:#222}
-.toggles{display:flex;gap:14px;margin-top:10px;font-size:14px;color:#444}
-.toggles label{display:flex;align-items:center;gap:5px;cursor:pointer}
-.count{color:#888;font-size:13px;margin:12px 0}
-.catlinks{color:#888;font-size:14px;margin:4px 0 0}
-.card{background:#fff;border:1px solid #e5e0d5;border-radius:12px;padding:16px;margin-bottom:12px}
-.card h3{margin:0 0 6px;font-size:17px}.card h3 a{color:#222;text-decoration:none}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.badge{font-size:12px;border-radius:6px;padding:2px 8px;background:#eef2f7;color:#445}
-.badge.hot{background:#fde8e8;color:#b91c1c}
-.badge.free{background:#e6f4ea;color:#137333}
-.badge.card{background:#fef3c7;color:#92400e}
-.card p{margin:6px 0;font-size:14px}
-.card .why{color:#555}.card .warn{color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:13px}
-.card .req{color:#666;font-size:13px}.card .ver{color:#999;font-size:12px}
-.go{display:inline-block;margin-top:10px;background:#1a5fb4;color:#fff;text-decoration:none;padding:8px 16px;border-radius:9px;font-size:15px}
-.stars{color:#d97706;letter-spacing:2px;font-size:13px}
-footer{color:#888;font-size:13px;margin-top:36px;border-top:1px solid #e5e0d5;padding-top:16px}
-.empty{color:#888;text-align:center;padding:30px 0}
-.faq h3{font-size:16px;margin:14px 0 4px}.faq p{margin:4px 0 10px;font-size:14px;color:#444}
+CSS = """:root{--bg:#F7F6F2;--card:#fff;--ink:#17181A;--body:#3A3D42;--secondary:#5B5F66;--meta:#6B7280;--line:#E5E2DA;--brand:#0F4C5C;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E6F4EF;--amber:#B45309;--amber-bg:#FEF3C7;--red:#B42318;--red-bg:#FEF3F2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{flex:0 0 auto}
+.search{flex:1}
+.search input{width:100%;height:44px;padding:0 14px;font-size:16px;border:1px solid #C9C4B8;border-radius:8px;background:#fff;font-family:inherit}
+.search input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+h1{margin:24px 0 0;font-size:24px;line-height:1.4}
+.sub{color:var(--secondary);margin:8px 0 0;font-size:15px;line-height:1.7}
+.fresh{font-size:13px;color:var(--meta);margin:16px 0 0}
+.fresh b{color:var(--ink)}
+h2{font-size:19px;margin:32px 0 16px;border-left:4px solid var(--brand);padding-left:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.pill{height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.pill.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk);font-weight:600}
+.count{color:var(--meta);font-size:13px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;gap:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card h3{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--brand);text-decoration:underline}
+.value{font-size:20px;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.meta{font-size:13px;color:var(--meta);margin:8px 0 0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 8px;background:#EEF2F7;color:#445;border:1px solid transparent}
+.badge.free{background:var(--cta-bg);color:var(--cta-dk)}
+.badge.card{background:var(--amber-bg);color:var(--amber)}
+.badge.soon{background:var(--amber-bg);color:var(--amber)}
+.badge.today{background:var(--red-bg);color:var(--red)}
+.card details{margin-top:8px}
+.card summary{cursor:pointer;color:var(--brand);font-size:14px;padding:8px 0}
+.card details p{margin:8px 0;font-size:15px;line-height:1.7;color:var(--body)}
+.card .why{color:var(--secondary)}
+.card .warn{color:var(--amber);background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;font-size:14px}
+.card .req{color:var(--secondary);font-size:14px}
+.card .ver{color:var(--meta);font-size:13px}
+.go{display:inline-block;margin-top:12px;color:var(--brand);text-decoration:none;font-size:14px;font-weight:600;padding:10px 0}
+.go:hover{text-decoration:underline}
+.more{display:block;width:100%;height:48px;margin:16px 0 0;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit}
+.more:hover{border-color:var(--brand);color:var(--brand)}
+footer{color:var(--meta);font-size:13px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+footer a{color:var(--brand)}
+.empty{color:var(--meta);text-align:center;padding:32px 0}
+.faq h3{font-size:16px;margin:16px 0 4px}
+.faq p{margin:4px 0 8px;font-size:15px;color:var(--body);line-height:1.7}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.12);display:none;z-index:20}
+#top.show{display:block}
+@media(max-width:480px){h1{font-size:20px}.value{font-size:18px}}
+"""
+
+LOGO_SVG = ('<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">'
+            '<circle cx="32" cy="32" r="30" fill="#0F4C5C"/>'
+            '<circle cx="32" cy="32" r="21" fill="none" stroke="#F7F6F2" stroke-width="3"/>'
+            '<circle cx="32" cy="32" r="12" fill="none" stroke="#F7F6F2" stroke-width="3"/>'
+            '<line x1="32" y1="32" x2="50" y2="16" stroke="#F7F6F2" stroke-width="3" stroke-linecap="round"/>'
+            '<circle cx="50" cy="16" r="3.5" fill="#D97706"/>'
+            '<circle cx="32" cy="32" r="4" fill="#F7F6F2"/></svg>')
+
+JS = """
+var cur='all', shown=20, vis=[];
+var cards=Array.prototype.slice.call(document.querySelectorAll('#list .card'));
+var chips=document.getElementById('chips');
+var ncBtn=document.getElementById('nocard'), exBtn=document.getElementById('exp');
+var nc=false, ex=false;
+if(chips){chips.addEventListener('click',function(e){ if(e.target.dataset&&e.target.dataset.c){cur=e.target.dataset.c; chips.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.dataset.c===cur);}); reset();}});}
+if(ncBtn){ncBtn.addEventListener('click',function(){nc=!nc; ncBtn.classList.toggle('on',nc); ncBtn.setAttribute('aria-pressed',nc); reset();});}
+if(exBtn){exBtn.addEventListener('click',function(){ex=!ex; exBtn.classList.toggle('on',ex); exBtn.setAttribute('aria-pressed',ex); reset();});}
+function reset(){shown=20; apply();}
+function apply(){
+  var q=(document.getElementById('q').value||'').trim();
+  vis=cards.filter(function(el){
+    if(cur!=='all'&&el.dataset.cat!==cur) return false;
+    if(nc&&el.dataset.nocard==='1') return false;
+    if(ex&&el.dataset.exp!=='1') return false;
+    if(q&&el.textContent.indexOf(q)===-1) return false;
+    return true;
+  });
+  paint();
+}
+function paint(){
+  cards.forEach(function(el){el.style.display='none';});
+  vis.forEach(function(el,i){ if(i<shown) el.style.display=''; });
+  var cnt=document.getElementById('count');
+  if(cnt) cnt.textContent='共 '+vis.length+' 条'+(vis.length>shown?'（已显示 '+Math.min(shown,vis.length)+' 条）':'');
+  var nr=document.getElementById('noresult');
+  if(nr) nr.style.display = vis.length===0 ? '' : 'none';
+  var more=document.getElementById('more');
+  if(more) more.style.display = vis.length>shown ? '' : 'none';
+}
+document.getElementById('q').addEventListener('input',function(){reset();});
+var more=document.getElementById('more');
+if(more){more.addEventListener('click',function(){shown+=20; paint();});}
+var topBtn=document.getElementById('top');
+window.addEventListener('scroll',function(){ if(topBtn) topBtn.classList.toggle('show', window.scrollY>800); });
+if(topBtn){topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+apply();
 """
 
 TEMPLATE = """<!DOCTYPE html>
@@ -351,79 +473,49 @@ TEMPLATE = """<!DOCTYPE html>
 <title>免费雷达 · 每天更新的免费机会</title>
 <meta name="description" content="免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。">
 <link rel="canonical" href="__SITE_URL__/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta name="theme-color" content="#F7F6F2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="免费雷达 · 每天更新的免费机会">
 <meta property="og:description" content="免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。">
 <meta property="og:url" content="__SITE_URL__/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <script type="application/ld+json">__JSONLD__</script>
 <style>""" + CSS + """</style>
 </head>
 <body>
+<div class="topbar"><div class="topbar-in">
+<a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
+<div class="search"><input id="q" type="search" placeholder="搜名字、内容、价值…" aria-label="搜索"></div>
+</div></div>
 <div class="wrap">
-<header>
-<h1>免费雷达</h1>
-<p class="sub">免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。</p>
-<p class="meta">数据截至 __UPDATED__ · v__VERSION__ 版 · 每天早晚更新</p>
-</header>
-<div class="stats">
-<div class="stat"><b>__TOTAL__</b><span>在架机会</span></div>
-<div class="stat"><b>__NOCARD__</b><span>不用绑卡</span></div>
-<div class="stat"><b>__EXPIRING__</b><span>48 小时内到期</span></div>
-<div class="stat"><b>__CLAIMED_N__</b><span>已领到手</span></div>
-</div>
-<p class="catlinks">分类单页：__CATLINKS__</p>
-__NEWTODAY__
-<h2>已领到手</h2>
-<div id="claimed">__CLAIMED__</div>
-<h2>全部机会</h2>
-<div class="bar">
-<input id="q" type="search" placeholder="搜名字、内容、价值…">
+<h1>免费试用、免费额度、创业扶持，每天上新</h1>
+<p class="fresh">今日新增 <b>__FRESH__</b> 条 · <b>__EXPIRING__</b> 条 48 小时内到期 · 每条都点开来源核实过 · 数据截至 __UPDATED__</p>
 <div class="chips" id="chips">__CHIPS__</div>
 <div class="toggles">
-<label><input type="checkbox" id="nocard"> 仅看免绑卡</label>
-<label><input type="checkbox" id="exp"> 仅看 48 小时内到期</label>
+<button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
+<button class="pill" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button>
 </div>
-</div>
+__NEWTODAY__
+__EXPIRINGSEC__
+<h2>全部机会</h2>
 <div class="count" id="count">__COUNT__</div>
-<div id="list">__LIST__</div>
+<div class="grid" id="list">__LIST__</div>
+<p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
+<button class="more" id="more" type="button">加载更多</button>
+<h2>已领到手</h2>
+<div class="grid" id="claimed">__CLAIMED__</div>
 <footer>
 <p>每天早晚更新一次。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。本站不挂广告，不放邀请码和推广链接。</p>
-<p>数据仅供参考，额度与规则以来源页面为准。</p>
+<p><a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报告过期或错误</a> · 数据仅供参考，额度与规则以来源页面为准。</p>
 </footer>
 </div>
-<script>
-var cur = 'all';
-var cards = Array.prototype.slice.call(document.querySelectorAll('#list .card'));
-var chips = document.getElementById('chips');
-chips.addEventListener('click', function(e){
-  if(e.target.dataset && e.target.dataset.c){
-    cur = e.target.dataset.c;
-    chips.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x.dataset.c === cur); });
-    render();
-  }
-});
-function render(){
-  var q = (document.getElementById('q').value || '').trim();
-  var nc = document.getElementById('nocard').checked;
-  var ex = document.getElementById('exp').checked;
-  var n = 0;
-  cards.forEach(function(el){
-    var ok = true;
-    if(cur !== 'all' && el.dataset.cat !== cur) ok = false;
-    if(nc && el.dataset.nocard === '1') ok = false;
-    if(ex && el.dataset.exp !== '1') ok = false;
-    if(ok && q && el.textContent.indexOf(q) === -1) ok = false;
-    el.style.display = ok ? '' : 'none';
-    if(ok) n++;
-  });
-  document.getElementById('count').textContent = '共 ' + n + ' 条';
-}
-document.getElementById('q').addEventListener('input', render);
-document.getElementById('nocard').addEventListener('change', render);
-document.getElementById('exp').addEventListener('change', render);
-render();
-</script>
+<button id="top" type="button" aria-label="回到顶部">↑</button>
+<script>""" + JS + """</script>
 </body>
 </html>
 """
@@ -436,30 +528,94 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <title>__LABEL__免费机会 - 免费雷达</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__SITE_URL__/__SLUG__.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta name="theme-color" content="#F7F6F2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="__LABEL__免费机会 - 免费雷达">
 <meta property="og:description" content="__DESC__">
 <meta property="og:url" content="__SITE_URL__/__SLUG__.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <script type="application/ld+json">__JSONLD__</script>
 <style>""" + CSS + """</style>
 </head>
 <body>
+<div class="topbar"><div class="topbar-in">
+<a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
+<div class="search"><input id="q" type="search" placeholder="搜名字、内容、价值…" aria-label="搜索"></div>
+</div></div>
 <div class="wrap">
-<header>
 <h1>__LABEL__免费机会</h1>
 <p class="sub">__ANSWER__</p>
-<p class="meta">数据截至 __UPDATED__ · 共 __TOTAL__ 条 · 每天早晚更新</p>
-</header>
+<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新</p>
+<div class="toggles">
+<button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
+<button class="pill" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button>
+</div>
+<div class="count" id="count">__COUNT__</div>
+<div class="grid" id="list">__LIST__</div>
+<p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
+<button class="more" id="more" type="button">加载更多</button>
 <div class="faq">
 <h2>常见问题</h2>
 __FAQ__
 </div>
-<h2>全部__LABEL__机会</h2>
-<div id="list">__LIST__</div>
 <footer>
-<p><a href="__SITE_URL__/">← 回免费雷达首页</a> · 其他分类：__OTHERS__</p>
+<p><a href="/">← 回免费雷达首页</a> · 其他分类：__OTHERS__</p>
 <p>所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
+<p><a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报告过期或错误</a></p>
+</footer>
+</div>
+<button id="top" type="button" aria-label="回到顶部">↑</button>
+<script>""" + JS + """</script>
+</body>
+</html>
+"""
+
+STANDARDS_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收录标准 - 免费雷达</title>
+<meta name="description" content="免费雷达只收录官网能验证的免费机会。规则写在这里，每条都按这个来。">
+<link rel="canonical" href="__SITE_URL__/standards.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta name="theme-color" content="#F7F6F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="收录标准 - 免费雷达">
+<meta property="og:description" content="免费雷达只收录官网能验证的免费机会。规则写在这里，每条都按这个来。">
+<meta property="og:url" content="__SITE_URL__/standards.html">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
+<style>""" + CSS + """</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
+</div></div>
+<div class="wrap">
+<h1>收录标准</h1>
+<p class="sub">免费雷达只收录官网能验证的免费机会。规则写在这里，每条都按这个来。</p>
+<h2>收什么</h2>
+<p>免费试用、免费额度、创业扶持、比赛奖金、学生优惠。只收来源页面能打开、规则写得清清楚楚的。</p>
+<h2>不收什么</h2>
+<p>要身份证、要银行卡的“免费”活动一律不收；仅限邀请、要预付押金、核心功能锁在付费后的，也不收。</p>
+<h2>怎么核实</h2>
+<p>每条上线前都点开源页，核对规则、门槛和截止时间；卡片上标的“已验证”，是核实那一刻的状态，之后以官网为准。</p>
+<h2>过期了怎么办</h2>
+<p>到期自动下架，不悄悄留着；每天早晚各更新一次，上新和下架都记在当天的数据里。</p>
+<h2>发现错误</h2>
+<p>链接打不开、规则变了、已经过期，写信给 <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a>，核实后会改。</p>
+<footer>
+<p><a href="/">← 回免费雷达首页</a></p>
+<p>本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
 </footer>
 </div>
 </body>
