@@ -1,11 +1,11 @@
 {
  "meta": {
-  "version": 55,
+  "version": 56,
   "updated_label": "2026-12-02",
   "today": "2026-12-02",
-  "total": 343,
-  "nocard": 313,
-  "expiring": 2,
+  "total": 345,
+  "nocard": 315,
+  "expiring": 3,
   "claimed_n": 10
  },
  "cats": [
@@ -80,6 +80,25 @@
  ],
  "items": [
   {
+   "id": "zhihu-hackathon-s3",
+   "name": "知乎黑客松 S3｜湾区共创季：12 万元总奖金池",
+   "value": "总奖金池 120,000 元，单项最高 30,000 元；另有每人 $800 Token 补贴、知乎实习绿卡",
+   "what": "知乎 × 魔搭黑客松，12 万现金奖池，单项最高 3 万",
+   "why": "本轮最大现金奖池的比赛，全程线上可参加",
+   "how": "魔搭报名组队（11 月 5 日–12 月 4 日），12 月 5–7 日提交作品，12 月 19 日决赛路演；单人或 1–5 人团队，全程线上，决赛可线上路演",
+   "requirements": "用知乎真实社区场景 + AI 开放能力做作品，三大主题（AI×知识与探索 / AI×陪伴与交互 / AI×出海）",
+   "warning": "报名 12 月 4 日截止，作品提交 12 月 5–7 日、决赛 12 月 19 日，时间紧；参赛要做真实作品，不是只报名就领钱",
+   "category": "contest",
+   "cat": "比赛奖金",
+   "stars": 4,
+   "deadline_label": "12 月 4 日 15:59（报名截止）",
+   "expiring": true,
+   "needs_card": false,
+   "source_url": "https://modelscope.cn/events/421/%E6%AF%94%E8%B5%9B%E4%BB%8B%E7%BB%8D?from=list",
+   "verified_label": "已核实（官网）",
+   "added_at": ""
+  },
+  {
    "id": "epic-bread-and-fred",
    "name": "Epic 下周免费：Bread and Fred（$14.99）+ Firestone",
    "value": "$14.99 + Firestone",
@@ -99,23 +118,23 @@
    "added_at": ""
   },
   {
-   "id": "epic-contractor",
-   "name": "Epic 免费：Contractor: The Clean Up Part II（$4.99）",
-   "value": "$4.99",
-   "what": "开装载机清理拆迁工地的休闲游戏 Contractor: The Clean Up Part II，Epic 限时 100% 折扣免费领，原价 $4.99",
-   "why": "本周 Epic 免费档之外另有一款可领，顺手入库",
-   "how": "Epic Games Store 上 Contractor: The Clean Up Part II 商品页领取，入库即永久拥有",
-   "requirements": "Epic 账号即可，无需订阅",
-   "warning": "这是 100% 折扣促销、不是每周免费档，12 月 2 日英国时间 10:00 结束；无 Steam 版",
-   "category": "games",
-   "cat": "游戏",
-   "stars": 2,
-   "deadline_label": "12 月 2 日 18:00（英国 10:00）",
+   "id": "l53-free-domain-2yr",
+   "name": "L53 免费域名：.ggff.net 后缀免费用 2 年",
+   "value": "1 个 .ggff.net 域名，最长 2 年免费",
+   "what": "L53 黑五活动：免费注册一个 .ggff.net 后缀域名，1 年或 2 年有效期，新老用户均可",
+   "why": "站内档：免费域名 2 年，12 月 3 日截止，明天就过期",
+   "how": "L53 官网注册账号，选 .ggff.net 后缀域名，结账时输入来源公告页的官方优惠码",
+   "requirements": "新老用户均可；限 1 个域名",
+   "warning": "仅限 .ggff.net 后缀；名额有限；优惠码不写入空间，见来源公告页",
+   "category": "ai_credits",
+   "cat": "AI 额度",
+   "stars": 3,
+   "deadline_label": "12 月 3 日截止",
    "expiring": true,
    "needs_card": false,
-   "source_url": "https://store.epicgames.com/p/contractor-the-clean-up-part-ii-1b1b57",
-   "verified_label": "据多家交叉核实",
-   "added_at": ""
+   "source_url": "https://customer.l53.net/news/black-friday-special-offer-2026-get-a-free-domain-for-up-to-2-years",
+   "verified_label": "已核实（L53 官网公告原文）",
+   "added_at": "2026-12-02"
   },
   {
    "id": "aws-activate",
@@ -1904,6 +1923,25 @@
    "added_at": ""
   },
   {
+   "id": "quadrillion-qualia-50-gpu",
+   "name": "Quadrillion Qualia：新账号送 $50 GPU 额度，自主研究 Agent",
+   "value": "$50 GPU 额度（约 50 GPU 小时，口径两说，以官网到账为准）",
+   "what": "Qualia 自主研究 Agent：自己定计划、跑实验、解读结果、提新方向，本地与云端都能跑；新账号送 $50 GPU 额度",
+   "why": "刚出隐身的新自主研究 Agent，$50 GPU 额度免绑卡可领，能接研究/扫描场景（自主跑实验、解读结果）",
+   "how": "打开 quadrillion.ai 点 Get Started with Qualia，在 app.quadrillion.ai 注册账号即领 $50 GPU 额度",
+   "requirements": "邮箱注册即可；未提绑卡",
+   "warning": "额度口径两说（$50 GPU credits / 50 GPU 小时），以官网到账为准；注册时是否绑卡未见说明，领用时以官网为准；跑实验要花 GPU 额度",
+   "category": "ai_credits",
+   "cat": "AI 额度",
+   "stars": 4,
+   "deadline_label": "未见明确截止（12-01 官宣上线、12-02 新上架，尽快领）",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://quadrillion.ai",
+   "verified_label": "已核实（官网横幅原话 + freetokens 12-02 发布 + BusinessWire 12-01 官宣）",
+   "added_at": "2026-12-02"
+  },
+  {
    "id": "reddit-game-of-day-2026",
    "name": "Reddit 每日游戏黑客松：$35,000 现金奖池，12 月 8 日截止",
    "value": "$35,000 现金奖池（最佳每日游戏 $15,000）",
@@ -2547,25 +2585,6 @@
    "needs_card": false,
    "source_url": "https://www.tgjai.cn/article/free-ai-quota-20261109.html",
    "verified_label": "据第三方日报整理",
-   "added_at": ""
-  },
-  {
-   "id": "zhihu-hackathon-s3",
-   "name": "知乎黑客松 S3｜湾区共创季：12 万元总奖金池",
-   "value": "总奖金池 120,000 元，单项最高 30,000 元；另有每人 $800 Token 补贴、知乎实习绿卡",
-   "what": "知乎 × 魔搭黑客松，12 万现金奖池，单项最高 3 万",
-   "why": "本轮最大现金奖池的比赛，全程线上可参加",
-   "how": "魔搭报名组队（11 月 5 日–12 月 4 日），12 月 5–7 日提交作品，12 月 19 日决赛路演；单人或 1–5 人团队，全程线上，决赛可线上路演",
-   "requirements": "用知乎真实社区场景 + AI 开放能力做作品，三大主题（AI×知识与探索 / AI×陪伴与交互 / AI×出海）",
-   "warning": "报名 12 月 4 日截止，作品提交 12 月 5–7 日、决赛 12 月 19 日，时间紧；参赛要做真实作品，不是只报名就领钱",
-   "category": "contest",
-   "cat": "比赛奖金",
-   "stars": 4,
-   "deadline_label": "12 月 4 日 15:59（报名截止）",
-   "expiring": false,
-   "needs_card": false,
-   "source_url": "https://modelscope.cn/events/421/%E6%AF%94%E8%B5%9B%E4%BB%8B%E7%BB%8D?from=list",
-   "verified_label": "已核实（官网）",
    "added_at": ""
   },
   {
@@ -5512,6 +5531,25 @@
    "source_url": "https://agihunt.info/p/1a1a14b9ceff3003e5f87d085ca",
    "verified_label": "据聚合站整理",
    "added_at": ""
+  },
+  {
+   "id": "miit-zhifu-wanqi",
+   "name": "工信部“智赋万企”：中小企业免费 AI 课程 + 专家团上门诊断",
+   "value": "免费 AI 专题课程 + 专家团上门诊断 + 创业支持计划（无直接发钱）",
+   "what": "工信部“智赋万企”人工智能赋能中小企业全国行：免费 AI 专题课程向中小企业开放、专家团上门做 AI 应用诊断、人工智能中小企业创业支持计划；到 2028 年底办不少于 1000 场对接、服务不少于 2 万家企业",
+   "why": "适合公司的信息差：国家层面免费给中小企业做 AI 诊断、开 AI 课、推创业支持，贵州本地落地时能直接用上；文件 11-04 发、12-02 才公开发布",
+   "how": "经中国中小企业服务网 / 优质中小企业梯度培育平台参与，地方中小企业主管部门落地；留意地方主管部门的具体报名通知",
+   "requirements": "中小企业；经地方主管部门参与",
+   "warning": "无直接发钱；各地落地时间与报名方式由地方主管部门定，须跟进本地通知",
+   "category": "startup",
+   "cat": "创业额度",
+   "stars": 3,
+   "deadline_label": "无固定截止（目标 2028 年底）",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "http://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e15e841adaf44da8a6f8f9e43539d8b.html",
+   "verified_label": "已核实（工信部官网原文，工信厅企业函〔2026〕531号）",
+   "added_at": "2026-12-02"
   },
   {
    "id": "miit-ai-course-call",
