@@ -1,24 +1,52 @@
 # 免费雷达
 > 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
 ## 今日新上
-- [Chroma Awards 第二季：AI 创意大赛，奖金池 $450,000+，报名即领 $425+ 工具额度](https://www.aipromonow.com/en/promos/chroma-awards-creator-pack-ltx-75-usd-credits): $450,000+ 奖金池；报名即领 $425+ 工具额度
-- [Deck the Pixels：谷歌 × Adobe 圣诞设计赛，总奖 $25,000](https://deckthepixels.devpost.com/): $25,000 总奖池（一等奖 $8,000）
-- [Zyrelyx 全球 AI 黑客松：7 天做 Agent，独得 $15,000](https://zyrelyx-global-ai-hackathon.devpost.com/): $15,000 现金（1 名独得）
-- [即梦短剧机构伙伴计划 2.0：单部作品最高 30 万激励](https://www.growthhk.cn/cgo/175329.html): 单部最高 ¥300,000（15 万现金 + 15 万积分）
-- [2026 文旅主理人创新创业大赛（贵阳）：奖金池 ¥33 万](https://zlrds.gllxtourism.com): ¥330,000 总奖金池 + 场地补贴 + 导师陪跑
-- [Opper 网关：Aleph Alpha Kolibri 1.1 免费试用一周](https://venturecapital.com/news/startupsfounders/aleph-alphas-kolibri-11-now-one-api-key-away-for-every-developer-in-europe-v1): Kolibri 1.1 免费调用 1 周
-- [Prized：新用户 $30 云电脑额度，免绑卡，Agent 常驻跑活](https://prized.dev/docs/persistent-cloud-computer): $30 免费额度
-- [Regolo 免费试用：30 天每天 100 万 Token，不用绑卡](https://regolo.ai/pricing/): 每天 100 万 Token × 30 天
-- [Super Protocol 创业计划：$5,000 机密算力额度，12 个月有效](https://www.superprotocol.com/developers/startups): $5,000 机密算力额度
-- [WorkBuddy 国际版：DeepSeek V4.1 Flash 免费调用到 12 月 14 日](https://www.aipromonow.com/promos/workbuddy-international-deepseek-v4-1-flash-free-again): DeepSeek V4.1 Flash 免费调用 2 周
-- [工信部征集 AI 赋能中小企业视频课程：入选进国家级公益课程库](https://www.tskp.cn/news/20261126f.html): 入选国家级公益课程库 + 全国行宣传（无现金）
-- [阿里云百炼新人：开通领超 7000 万 Tokens（常驻）](https://developer.aliyun.com/article/1781225): 超 7000 万 Tokens（每模型 100 万、70 余款）
+- [CCode 终端编程助手：免费版每月 $10 额度](https://ccode.si/docs/plans/free-plan): $10/月，常驻免费档（约 ¥70/月）
+- [Cloud9 × JetBrains 全球黑客松：$25,000 现金 + GDC 之旅，2027 年 1 月 12 日截止](https://cloud9.devpost.com/): $25,000 现金奖池（单项冠军 $6,000 + GDC 之旅）；另有参赛者人人可领的 JetBrains 2 个月免费
+- [Denvr AI Ascend：$1,000–$25,000 初始算力额度 + 最高 $500,000 奖励额度](https://thegrantindex.com/category/gpu-credits/): $1,000–$25,000 初始，+ 最高 $500,000 奖励
+- [GMI Cloud SCALE 创业计划：最高 $40,000+ 算力额度](https://thegrantindex.com/category/gpu-credits/): 最高 $40,000+
+- [Gladia：新账号送 €50 语音转文字额度，免绑卡](https://www.gladia.io/pricing): €50（约 ¥400），自注册起 1 年有效
+- [Reddit 每日游戏黑客松：$35,000 现金奖池，12 月 8 日截止](https://redditgameofday2026.devpost.com/): $35,000 现金奖池（最佳每日游戏 $15,000）
+- [ScaleDown Toolcall 免费版：工具调用只返回调用，输入输出 $0](https://openrouter.ai/scaledown/toolcall:free): Toolcall 输入输出 $0；新账号 5000 万 tokens
+- [阶跃星辰 Step Code：桌面端 Step 5 限时免费](https://jidan.si/p/%E9%98%B6%E8%B7%83%E6%98%9F%E8%BE%B0): 限时免费调用旗舰模型，未标金额
+- [2026 AI For Good 公益黑客松·秋季赛：优秀项目最高 ¥10,000](https://hackertrip.space/en/hackathon/ht-2026-ai-for-good-71daacf3): 优秀项目最高 ¥10,000 奖金 + 影响力投资机会
+- [AWS MSP AI 黑客松：$64,000 现金奖池，12 月 11 日截止](https://www.parsecailabs.com/en/blog/aws-msp-ai-hackathon-2026-bedrock-agents/): $64,000 现金奖池（单赛道一等奖 $10,000）
+- [Arbiter Hacks V1：$7,800 现金 + 云额度，12 月 21 日截止](https://arbiter-hacks-v1.devpost.com/): $7,800 现金 + 云额度（单赛道一等奖 $2,100 现金）
+- [BlueServers：非商业项目免费 VPS / 独立服务器（1 年，可续）](https://blueservers.com/cn/free-dedicated-server): 免费 VPS/独服 1 年
+- [Cloudinary 永久免费档：每月 25 credits，图片/视频处理 + CDN](https://cloudinary.com/pricing): 永久免费：每月 25 credits（图片/视频处理与 CDN）
+- [Resend 免费档：每天 100 封交易邮件 API](https://undercut.deals/?sort=value&access=signup): 免费档：每天 100 封交易邮件 API
+- [Runable for Startups：$5,000 额度](https://runable.com/programs/for-startups): $5,000
+- [TikTok AI 创作者成片激励计划：海外独家单部保底最高 $5,000，12 月 1 日起生效](https://daily.popwave.cn/daily/2026-11-28): 海外独家单部保底最高 $5,000 + 上线分成
+- [URnetwork：每天 30GB 免费多国家庭宽带](https://www.nodeloc.com/t/119074): 每天 30GB 免费流量
+- [绿联首届黑客松：AI NAS Skills 生态共创，现金 ¥34,000，12 月 7 日交初稿](https://hackertrip.space/en/hackathon/ht-ugreen-ai-nas-hackathon-2026-bff1d72b): ¥34,000 现金（冠军 ¥15,000 + AI NAS 实物）
+- [雾客松 2027 重庆跨年 AI 黑客松：总奖池超 ¥200,000，冠军 ¥80,000](https://hackertrip.space/en/hackathon/ht-2027): 总奖池超 ¥200,000（冠军 ¥80,000 现金）
+- [AI21 Labs：新账号 $10 额度，7 天，不用绑卡](https://www.ai21.com/pricing/): $10 额度，7 天
+- [B站 AI 开源先锋计划：亿级流量扶持 AI 开发者，12 月 1 日上线](https://finance.sina.com.cn/roll/2026-12-01/doc-inkaqvsp3009191.shtml): 亿级流量扶持 + AI 工程师/研究员官方认证（无现金）
+- [Cerebrium 免费 Hobby 计划：Serverless GPU 部署](https://startupperks.co/best/free-gpu-cloud-credits): 每月免费算力（金额未标）
+- [Cohere：新账号免费试用 API Key，每月 1,000 次调用](https://dashboard.cohere.com/api-keys): 试用 API Key，每月 1,000 次调用
+- [EcomGen：新账号 250 免费 credits，不用绑卡，15 天有效](https://undercut.deals/?sort=value&access=signup): 250 免费 credits（约 1 次 5 图产品拍摄）
+- [HowToFix：注册送 $50 额度，免绑卡](https://api.howtofix.id/docs): $50（约 ¥350）
+- [IPv64：永久免费二级域名 *.ipv64.net，可托管 Cloudflare](https://ipv64.net): 免费二级域名
+- [Krea 免费档：每天 100 计算单位（AI 生图/视频）](https://www.krea.ai/pricing): 免费档：每天 100 计算单位（AI 生图/视频）
+- [Krisp Pro 7 天免费试用，不用绑卡（降噪 + 会议转写 + AI 笔记）](https://undercut.deals/?sort=value&access=signup): Pro 版 7 天免费试用（降噪 + 会议转写 + AI 笔记）
+- [Lovable 免费档：每天 5 次构建（每月上限 30 次）+ 每月 20 云 credits](https://lovable.dev/): 免费档：每天 5 次构建（每月上限 30 次）+ 每月 20 云 credits
+- [MOSS API：MOSS-VL 视觉模型限时 0 Credits，至 12 月 14 日](https://www.aipromonow.com/en/promos/moss-vl-free-moss-api): 两款视觉模型限时 0 Credits 调用（至 12 月 14 日）
+- [ModelBest：MiniCPM-V 4.7 视觉模型 API 限时免费，至 12 月 7 日](https://www.aipromonow.com/en/promos/modelbest-minicpm-v-4-7-free-api): MiniCPM-V 4.7 两款视觉模型限时 0 Credits（至 12 月 7 日）
+- [NodeSeek 免费 VPS：4 核 12GB，每日打卡续命](https://www.nodeseek.com/post-1097158-1): 4C/12G/50G 免费 VPS（需每日打卡维持）
+- [Ultralytics 平台新用户 $25 云 GPU 训练额度（公司邮箱，免绑卡）](https://perq.sh/compare/gpu-inference-cloud-credits): $25（公司邮箱）
+- [V2Fun 2026 3D AI 黑客松国内赛区：现金 ¥27,000，须 12 月 12 日到上海现场](https://hackertrip.space/en/hackathon/ht-v2fun-room-cn-2026-45bc6afe): ¥27,000 现金（冠军 ¥10,000）
+- [智谱 AutoClaw 2.2.0 升级礼：5000 积分](https://autoclaw.zhipuai.cn/blog/news/autoclaw-2-2-0-upgrade-data-migration/): 5000 积分 ≈ 5000 万 Tokens
+- [百度秒哒应用搭建免费版](https://jidan.si/): 约 600–1300 秒点/首月（免费秒点 15 天有效）
+- [豆包工作入职礼：免费领 1000 额度](https://jidan.si/): 1000 工作额度 + 瑞幸券约 ¥20
+- [MixRoute：新账号 $5 免费额度，不用绑卡（250+ 模型聚合网关）](https://mixroute.ai/): $5 免费额度（250+ 模型聚合网关）
+- [Railway：新用户 $5 试用额度，30 天，不用绑卡](https://undercut.deals/?sort=value&access=signup): $5 试用额度，30 天
+- [vModel：新用户 $10 免费额度，不用绑卡](https://perq.sh/): $10 免费额度
 ## 分类
-- [AI 额度](https://keithwy1030.github.io/baipiao-site/ai-credits.html): 87 条
-- [创业额度](https://keithwy1030.github.io/baipiao-site/startup.html): 61 条
-- [比赛奖金](https://keithwy1030.github.io/baipiao-site/contest.html): 29 条
-- [云与开发](https://keithwy1030.github.io/baipiao-site/cloud-dev.html): 30 条
-- [免费档](https://keithwy1030.github.io/baipiao-site/free-tier.html): 28 条
+- [AI 额度](https://keithwy1030.github.io/baipiao-site/ai-credits.html): 98 条
+- [创业额度](https://keithwy1030.github.io/baipiao-site/startup.html): 64 条
+- [比赛奖金](https://keithwy1030.github.io/baipiao-site/contest.html): 35 条
+- [云与开发](https://keithwy1030.github.io/baipiao-site/cloud-dev.html): 35 条
+- [免费档](https://keithwy1030.github.io/baipiao-site/free-tier.html): 36 条
 - [影视媒体](https://keithwy1030.github.io/baipiao-site/media.html): 10 条
 - [AI 政策](https://keithwy1030.github.io/baipiao-site/ai-policy.html): 10 条
 ## 页面
