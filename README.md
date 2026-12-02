@@ -8,7 +8,7 @@
 python3 scripts/generate.py
 ```
 
-默认读 `~/workspace/baipiao/opportunities.json`，在仓库根目录生成 `index.html` + `data.json` + 7 个分类页 + `robots.txt` / `sitemap.xml` / `llms.txt`。也可以显式传参：
+默认读 `~/workspace/baipiao/opportunities.json`，在仓库根目录生成 `index.html` + `data.json` + 5 个分类页 + `robots.txt` / `sitemap.xml` / `llms.txt`。（2026-12-02 并组：免费档→AI 额度，AI 政策→创业额度。）也可以显式传参：
 
 ```bash
 python3 scripts/generate.py /path/to/opportunities.json /path/to/outdir
