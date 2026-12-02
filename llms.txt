@@ -6,9 +6,11 @@
 - [Denvr AI Ascend：$1,000–$25,000 初始算力额度 + 最高 $500,000 奖励额度](https://thegrantindex.com/category/gpu-credits/): $1,000–$25,000 初始，+ 最高 $500,000 奖励
 - [GMI Cloud SCALE 创业计划：最高 $40,000+ 算力额度](https://thegrantindex.com/category/gpu-credits/): 最高 $40,000+
 - [Gladia：新账号送 €50 语音转文字额度，免绑卡](https://www.gladia.io/pricing): €50（约 ¥400），自注册起 1 年有效
+- [Quadrillion Qualia：新账号送 $50 GPU 额度，自主研究 Agent](https://quadrillion.ai): $50 GPU 额度（约 50 GPU 小时，口径两说，以官网到账为准）
 - [Reddit 每日游戏黑客松：$35,000 现金奖池，12 月 8 日截止](https://redditgameofday2026.devpost.com/): $35,000 现金奖池（最佳每日游戏 $15,000）
 - [ScaleDown Toolcall 免费版：工具调用只返回调用，输入输出 $0](https://openrouter.ai/scaledown/toolcall:free): Toolcall 输入输出 $0；新账号实测到账 100 万 tokens
 - [阶跃星辰 Step Code：桌面端 Step 5 限时免费](https://jidan.si/p/%E9%98%B6%E8%B7%83%E6%98%9F%E8%BE%B0): 限时免费调用旗舰模型，未标金额
+- [L53 免费域名：.ggff.net 后缀免费用 2 年](https://customer.l53.net/news/black-friday-special-offer-2026-get-a-free-domain-for-up-to-2-years): 1 个 .ggff.net 域名，最长 2 年免费
 - [2026 AI For Good 公益黑客松·秋季赛：优秀项目最高 ¥10,000](https://hackertrip.space/en/hackathon/ht-2026-ai-for-good-71daacf3): 优秀项目最高 ¥10,000 奖金 + 影响力投资机会
 - [AWS MSP AI 黑客松：$64,000 现金奖池，12 月 11 日截止](https://www.parsecailabs.com/en/blog/aws-msp-ai-hackathon-2026-bedrock-agents/): $64,000 现金奖池（单赛道一等奖 $10,000）
 - [Arbiter Hacks V1：$7,800 现金 + 云额度，12 月 21 日截止](https://arbiter-hacks-v1.devpost.com/): $7,800 现金 + 云额度（单赛道一等奖 $2,100 现金）
@@ -18,6 +20,7 @@
 - [Runable for Startups：$5,000 额度](https://runable.com/programs/for-startups): $5,000
 - [TikTok AI 创作者成片激励计划：海外独家单部保底最高 $5,000，12 月 1 日起生效](https://daily.popwave.cn/daily/2026-11-28): 海外独家单部保底最高 $5,000 + 上线分成
 - [URnetwork：每天 30GB 免费多国家庭宽带](https://www.nodeloc.com/t/119074): 每天 30GB 免费流量
+- [工信部“智赋万企”：中小企业免费 AI 课程 + 专家团上门诊断](http://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e15e841adaf44da8a6f8f9e43539d8b.html): 免费 AI 专题课程 + 专家团上门诊断 + 创业支持计划（无直接发钱）
 - [绿联首届黑客松：AI NAS Skills 生态共创，现金 ¥34,000，12 月 7 日交初稿](https://hackertrip.space/en/hackathon/ht-ugreen-ai-nas-hackathon-2026-bff1d72b): ¥34,000 现金（冠军 ¥15,000 + AI NAS 实物）
 - [雾客松 2027 重庆跨年 AI 黑客松：总奖池超 ¥200,000，冠军 ¥80,000](https://hackertrip.space/en/hackathon/ht-2027): 总奖池超 ¥200,000（冠军 ¥80,000 现金）
 - [AI21 Labs：新账号 $10 额度，7 天，不用绑卡](https://www.ai21.com/pricing/): $10 额度，7 天
@@ -42,8 +45,8 @@
 - [Railway：新用户 $5 试用额度，30 天，不用绑卡](https://undercut.deals/?sort=value&access=signup): $5 试用额度，30 天
 - [vModel：新用户 $10 免费额度，不用绑卡](https://perq.sh/): $10 免费额度
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 134 条
-- [创业额度](https://mianfeileida.com/startup.html): 74 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 136 条
+- [创业额度](https://mianfeileida.com/startup.html): 75 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 35 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 35 条
 - [影视媒体](https://mianfeileida.com/media.html): 10 条
