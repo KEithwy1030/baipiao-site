@@ -16,7 +16,7 @@ from gh import call
 REPO = "KEithwy1030/baipiao-site"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["README.md", "index.html", "data.json",
-         "robots.txt", "sitemap.xml", "llms.txt",
+         "robots.txt", "sitemap.xml", "llms.txt", "CNAME",
          "ai-credits.html", "startup.html", "contest.html",
          "cloud-dev.html", "media.html",
          "dd81e904110b06ad64c3e685e72aa835.txt",
