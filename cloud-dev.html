@@ -110,6 +110,8 @@ footer a{color:var(--brand)}
 <script>
 var cur='all', shown=20, vis=[];
 var cards=Array.prototype.slice.call(document.querySelectorAll('#list .card'));
+var secCards=[];
+['freshSec','expSec'].forEach(function(id){var g=document.getElementById(id); if(g){secCards=secCards.concat(Array.prototype.slice.call(g.querySelectorAll('.card')));}});
 var chips=document.getElementById('chips');
 var ncBtn=document.getElementById('nocard'), exBtn=document.getElementById('exp');
 var nc=false, ex=false;
@@ -117,14 +119,24 @@ if(chips){chips.addEventListener('click',function(e){ if(e.target.dataset&&e.tar
 if(ncBtn){ncBtn.addEventListener('click',function(){nc=!nc; ncBtn.classList.toggle('on',nc); ncBtn.setAttribute('aria-pressed',nc); reset();});}
 if(exBtn){exBtn.addEventListener('click',function(){ex=!ex; exBtn.classList.toggle('on',ex); exBtn.setAttribute('aria-pressed',ex); reset();});}
 function reset(){shown=20; apply();}
+function matches(el,q){
+  if(cur!=='all'&&el.dataset.cat!==cur) return false;
+  if(nc&&el.dataset.nocard==='1') return false;
+  if(ex&&el.dataset.exp!=='1') return false;
+  if(q&&el.textContent.indexOf(q)===-1) return false;
+  return true;
+}
 function apply(){
   var q=(document.getElementById('q').value||'').trim();
-  vis=cards.filter(function(el){
-    if(cur!=='all'&&el.dataset.cat!==cur) return false;
-    if(nc&&el.dataset.nocard==='1') return false;
-    if(ex&&el.dataset.exp!=='1') return false;
-    if(q&&el.textContent.indexOf(q)===-1) return false;
-    return true;
+  vis=cards.filter(function(el){return matches(el,q);});
+  secCards.forEach(function(el){el.style.display=matches(el,q)?'':'none';});
+  ['freshSec','expSec'].forEach(function(id){
+    var g=document.getElementById(id); if(!g) return;
+    var any=false;
+    Array.prototype.slice.call(g.querySelectorAll('.card')).forEach(function(el){if(el.style.display!=='none') any=true;});
+    var h=g.previousElementSibling;
+    if(h&&h.tagName==='H2') h.style.display=any?'':'none';
+    g.style.display=any?'':'none';
   });
   paint();
 }
