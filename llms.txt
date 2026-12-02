@@ -42,13 +42,11 @@
 - [Railway：新用户 $5 试用额度，30 天，不用绑卡](https://undercut.deals/?sort=value&access=signup): $5 试用额度，30 天
 - [vModel：新用户 $10 免费额度，不用绑卡](https://perq.sh/): $10 免费额度
 ## 分类
-- [AI 额度](https://keithwy1030.github.io/baipiao-site/ai-credits.html): 98 条
-- [创业额度](https://keithwy1030.github.io/baipiao-site/startup.html): 64 条
+- [AI 额度](https://keithwy1030.github.io/baipiao-site/ai-credits.html): 134 条
+- [创业额度](https://keithwy1030.github.io/baipiao-site/startup.html): 74 条
 - [比赛奖金](https://keithwy1030.github.io/baipiao-site/contest.html): 35 条
 - [云与开发](https://keithwy1030.github.io/baipiao-site/cloud-dev.html): 35 条
-- [免费档](https://keithwy1030.github.io/baipiao-site/free-tier.html): 36 条
 - [影视媒体](https://keithwy1030.github.io/baipiao-site/media.html): 10 条
-- [AI 政策](https://keithwy1030.github.io/baipiao-site/ai-policy.html): 10 条
 ## 页面
 - [首页](https://keithwy1030.github.io/baipiao-site/)
 - [数据](https://keithwy1030.github.io/baipiao-site/data.json)
