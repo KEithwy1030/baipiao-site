@@ -7,7 +7,7 @@
 - [GMI Cloud SCALE 创业计划：最高 $40,000+ 算力额度](https://thegrantindex.com/category/gpu-credits/): 最高 $40,000+
 - [Gladia：新账号送 €50 语音转文字额度，免绑卡](https://www.gladia.io/pricing): €50（约 ¥400），自注册起 1 年有效
 - [Reddit 每日游戏黑客松：$35,000 现金奖池，12 月 8 日截止](https://redditgameofday2026.devpost.com/): $35,000 现金奖池（最佳每日游戏 $15,000）
-- [ScaleDown Toolcall 免费版：工具调用只返回调用，输入输出 $0](https://openrouter.ai/scaledown/toolcall:free): Toolcall 输入输出 $0；新账号 5000 万 tokens
+- [ScaleDown Toolcall 免费版：工具调用只返回调用，输入输出 $0](https://openrouter.ai/scaledown/toolcall:free): Toolcall 输入输出 $0；新账号实测到账 100 万 tokens
 - [阶跃星辰 Step Code：桌面端 Step 5 限时免费](https://jidan.si/p/%E9%98%B6%E8%B7%83%E6%98%9F%E8%BE%B0): 限时免费调用旗舰模型，未标金额
 - [2026 AI For Good 公益黑客松·秋季赛：优秀项目最高 ¥10,000](https://hackertrip.space/en/hackathon/ht-2026-ai-for-good-71daacf3): 优秀项目最高 ¥10,000 奖金 + 影响力投资机会
 - [AWS MSP AI 黑客松：$64,000 现金奖池，12 月 11 日截止](https://www.parsecailabs.com/en/blog/aws-msp-ai-hackathon-2026-bedrock-agents/): $64,000 现金奖池（单赛道一等奖 $10,000）
