@@ -29,8 +29,10 @@ CAT_LABELS = {
     "travel": "出行旅游",
 }
 # 只给条数够的分类做单页,太薄的页不做(2-3 条的页搜不到也留不住人)
-CAT_PAGES = ["ai_credits", "startup", "contest", "cloud_dev",
-             "free_tier", "media", "ai_policy"]
+# 2026-12-02 老k点头并组：免费档并进 AI 额度，AI 政策并进创业额度。
+# 数据里的旧分类不动，生成时改映射；新条目落在旧分类也会自动并进组。
+CAT_MERGE = {"free_tier": "ai_credits", "ai_policy": "startup"}
+CAT_PAGES = ["ai_credits", "startup", "contest", "cloud_dev", "media"]
 
 
 def esc(s):
@@ -96,14 +98,15 @@ def main():
                 exp = 0 < (dt - updated).total_seconds() <= 48 * 3600
             except ValueError:
                 exp = False
+        cat = CAT_MERGE.get(it.get("category", ""), it.get("category", ""))
         items.append({
             "id": it.get("id", ""), "name": it.get("name", ""),
             "value": it.get("value", ""), "what": it.get("what", ""),
             "why": it.get("why", ""), "how": it.get("how", ""),
             "requirements": it.get("requirements", ""),
             "warning": it.get("warning", ""),
-            "category": it.get("category", ""),
-            "cat": CAT_LABELS.get(it.get("category", ""), it.get("category", "")),
+            "category": cat,
+            "cat": CAT_LABELS.get(cat, cat),
             "stars": int(it.get("stars") or 0),
             "deadline_label": it.get("deadline_label", ""),
             "expiring": exp, "needs_card": bool(it.get("needs_card")),
@@ -162,9 +165,10 @@ def main():
             + '</div>' for c in claimed)
     else:
         claimed_html = '<p class="empty">暂无</p>'
+    # 首页筛选只留 5 个单页组；小类的东西还在列表里，搜得到、看得到
     chips = ('<button class="chip on" data-c="all">全部</button>'
-             + "".join('<button class="chip" data-c="' + esc(a) + '">'
-                       + esc(b) + '</button>' for a, b in cats))
+             + "".join('<button class="chip" data-c="' + c + '">'
+                       + esc(CAT_LABELS[c]) + '</button>' for c in CAT_PAGES))
     catlinks = " · ".join(
         '<a href="' + c.replace("_", "-") + '.html">' + CAT_LABELS[c] + '</a>'
         for c in CAT_PAGES)
