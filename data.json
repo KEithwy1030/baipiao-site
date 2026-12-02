@@ -1,12 +1,12 @@
 {
  "meta": {
-  "version": 54,
+  "version": 55,
   "updated_label": "2026-12-02",
   "today": "2026-12-02",
   "total": 343,
   "nocard": 313,
   "expiring": 2,
-  "claimed_n": 8
+  "claimed_n": 10
  },
  "cats": [
   [
@@ -2028,12 +2028,12 @@
   {
    "id": "scaledown-december-free",
    "name": "ScaleDown Toolcall 免费版：工具调用只返回调用，输入输出 $0",
-   "value": "Toolcall 输入输出 $0；新账号 5000 万 tokens",
-   "what": "Toolcall (free) 12 月 1 日上架 OpenRouter，输入输出全 $0，1M 上下文，只返回工具调用、不生成文本；另新账号送 5000 万 tokens（约值 $2.5）；Summarize/Extract/Classify/Compress 四款输入 $0.04/百万、输出 $0",
+   "value": "Toolcall 输入输出 $0；新账号实测到账 100 万 tokens",
+   "what": "Toolcall (free) 12 月 1 日上架 OpenRouter，输入输出全 $0，1M 上下文，只返回工具调用、不生成文本；新账号实测到账 100 万 tokens（聚合站说的 5000 万不实）；Summarize/Extract/Classify/Compress 四款输入 $0.04/百万、输出 $0",
    "why": "能直接接进 Agent 链路：Toolcall 做工具调用层、Compress 压长上下文成本、Extract 做雷达/筛查的结构化抽取",
    "how": "ScaleDown 官网注册建 API Key 直接调；或走 OpenRouter 模型 scaledown/toolcall:free",
    "requirements": "邮箱注册；免绑卡",
-   "warning": "“五款 12 月全免费”为聚合站说法未核实：OpenRouter 上 Summarize/Extract/Classify-1 输入 $0.04/百万，只有 Toolcall (free) 输入输出全 $0；小厂新服务（10 月才上线），无公开限速与状态页，条款里数据留存口径不明，只适合非核心链路先试用",
+   "warning": "“五款 12 月全免费”为聚合站说法未核实：OpenRouter 上 Summarize/Extract/Classify-1 输入 $0.04/百万，只有 Toolcall (free) 输入输出全 $0；小厂新服务（10 月才上线），无公开限速与状态页，条款里数据留存口径不明，只适合非核心链路先试用；2026-12-02 实测：Credits 页记一笔 Signup grant 100 万 tokens，但 TOKENS AVAILABLE 计数器显示 0（重刷仍 0），到账口径待确认；Key 调 /v1/models 返回 200，Toolcall 实调三次没回音（一次 90 秒超时无返回），先当未验通。",
    "category": "ai_credits",
    "cat": "AI 额度",
    "stars": 4,
@@ -6661,6 +6661,20 @@
    "use": "给雷达去重/语义检索、GeoSeen 语义匹配接 embeddings；rerank-3 同样前 2 亿免费，可做重排",
    "status": "已验通：embeddings 调 voyage-4-lite 返回 200，1 条向量、1024 维，用 1 Token",
    "expires": "免费额度无截止；用完后须加付款方式才能继续，未绑卡不会自动扣费"
+  },
+  {
+   "name": "Gladia：新账号送 €50 语音转文字额度，免绑卡",
+   "value": "€50（约 ¥400），自注册起 1 年有效",
+   "use": "语音转文字：会议/通话/视频转文字、电视管家语音链路；Deepgram $200 之外的第二路同类额度",
+   "status": "已领到手（2026-12-02）：账号 hugo@，Billing 页确认 €50；Key 已建（Production），值没取回（云浏览器复制不出），下次进浏览器时取回或新建 Key",
+   "expires": "自注册起 1 年有效"
+  },
+  {
+   "name": "ScaleDown Toolcall 免费版：工具调用只返回调用，输入输出 $0",
+   "value": "Toolcall 输入输出 $0（12 月全免费）；新账号实测到账 100 万 tokens（聚合站说的 5000 万不实）",
+   "use": "Agent 链路工具调用层、Compress 压长上下文、Extract 做结构化抽取",
+   "status": "已领到手（2026-12-02）：账号 hugo@，Key 已建（Production）；Key 调 /v1/models 返回 200；Toolcall 实调三次没回音（一次 90 秒超时无返回），模型可能冷启动慢或接口不稳，先当未验通",
+   "expires": "12 月全免费；100 万 tokens 到账日 2026-12-02"
   }
  ],
  "pending": [
