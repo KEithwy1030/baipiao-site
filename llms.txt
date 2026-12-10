@@ -1,10 +1,14 @@
 # 免费雷达
 > 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
+## 今日新上
+- [Chunkify：新账号 $10 视频处理额度，免绑卡](https://chunkify.dev/): $10 迎新额度
+- [Entrim：新账号 $10 免费推理额度，免绑卡](https://entrim.ai/): $10 免费额度
+- [Epic 假日免费：Skull and Bones 豪华版（$39.99）](https://store.epicgames.com/en-US/free-games): 豪华版原价 $39.99，免费领，领了永久进库
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 132 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 133 条
 - [创业额度](https://mianfeileida.com/startup.html): 74 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 27 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 35 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 24 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 36 条
 - [影视媒体](https://mianfeileida.com/media.html): 10 条
 ## 页面
 - [首页](https://mianfeileida.com/)
