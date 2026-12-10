@@ -1,13 +1,18 @@
 # 免费雷达
 > 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
 ## 今日新上
+- [Manus Slides：每天免费做 1 套完整演示](https://help.manus.im/vi/articles/18947375-ưu-dai-slides-miễn-phi-trong-thời-gian-giới-hạn-hoạt-dộng-như-thế-nao): 72 小时内每天 1 套完整演示免积分（每任务最多 3,000 积分保护额度）
 - [Chunkify：新账号 $10 视频处理额度，免绑卡](https://chunkify.dev/): $10 迎新额度
 - [Entrim：新账号 $10 免费推理额度，免绑卡](https://entrim.ai/): $10 免费额度
 - [Epic 假日免费：Skull and Bones 豪华版（$39.99）](https://store.epicgames.com/en-US/free-games): 豪华版原价 $39.99，免费领，领了永久进库
+- [Merry Shipmas 圣诞黑客松：奖金 $10,000+](https://luma.com/5623x3ae): 奖金 $10,000+，另有合作方 starter credits
+- [Muse Ember 1.1：免费调到 12 月 15 日](https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free): 免费到 12 月 15 日，1M 上下文，之后 $0.07/$0.35 每百万 Token
+- [SubQ Savant 1.4：免费到 12 月 13 日](https://subquadratic.ai/): 4M 上下文免费窗口，之后 $0.10/$0.50 每百万 Token
+- [You.com 新账号 $100 API 额度](https://you.com/product/answer-api): $100（约 2 万次 Answer API 调用，$5/千次；Web Search API 每天另有 100 次免费）
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 133 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 137 条
 - [创业额度](https://mianfeileida.com/startup.html): 74 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 24 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 25 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 36 条
 - [影视媒体](https://mianfeileida.com/media.html): 10 条
 ## 页面
