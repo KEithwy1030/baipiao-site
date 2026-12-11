@@ -3,26 +3,31 @@
 ## 今日新上
 - [Manus Slides：每天免费做 1 套完整演示](https://help.manus.im/vi/articles/18947375-ưu-dai-slides-miễn-phi-trong-thời-gian-giới-hạn-hoạt-dộng-như-thế-nao): 72 小时内每天 1 套完整演示免积分（每任务最多 3,000 积分保护额度）
 - [AIGC 赏金猎人计划·第二期：奖金池 4,000 元](https://modelscope.cn/events): 奖金池 4,000 元，6 个获奖名额
+- [Asari AI：新用户 $20 推理额度（据聚合站，官方未证）](https://www.aipromonow.com/en/promos/asari-ai-20-usd-free-deepseek-v4-1-flash-credits): $20 API 额度
 - [Chunkify：新账号 $10 视频处理额度，免绑卡](https://chunkify.dev/): $10 迎新额度
 - [Entrim：新账号 $10 免费推理额度，免绑卡](https://entrim.ai/): $10 免费额度
 - [Epic 假日免费：Skull and Bones 豪华版（$39.99）](https://store.epicgames.com/en-US/free-games): 豪华版原价 $39.99，免费领，领了永久进库
 - [Epic 假日神秘游戏：每天一款免费，至 2027 年 1 月 7 日](https://beebom.com/epic-games-holiday-free-games-2026/): 每天一款游戏免费领，领了永久进库
 - [Gemini Team Standard：30 天免费试用（最多 5 席）](https://www.aipromonow.com/en/promos/gemini-team-standard-30-day-free-trial): 30 天试用，5 席约值 $100
+- [Google Maps Demo Key：每个 API 每天免费 100 次，免绑卡](https://developers.google.com/maps/demo-key): 每 API 100 次/天
 - [Grok for Builders：免费 Ultra + Grok Build/API](https://grok.com/builders): 免费 Ultra（平时 $200/月）+ Grok Build + API
 - [Merry Shipmas 圣诞黑客松：奖金 $10,000+](https://luma.com/5623x3ae): 奖金 $10,000+，另有合作方 starter credits
 - [Muse Ember 1.1：免费调到 12 月 15 日](https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free): 免费到 12 月 15 日，1M 上下文，之后 $0.07/$0.35 每百万 Token
+- [SandBase：每天免费 100 次数据 API 调用，免绑卡](https://www.sandbase.ai/): 每天 100 次免费调用
 - [Speechmatics：新用户 $100 语音额度，不用绑卡](https://docs.speechmatics.com/administration/plans): $100 额度，约 400 小时语音转文字
 - [SubQ Savant 1.4：免费到 12 月 13 日](https://subquadratic.ai/): 4M 上下文免费窗口，之后 $0.10/$0.50 每百万 Token
 - [You.com 新账号 $100 API 额度](https://you.com/product/answer-api): $100（约 2 万次 Answer API 调用，$5/千次；Web Search API 每天另有 100 次免费）
+- [fal 免费生成：Nano Banana 3 五张图 + HappyWan 两段视频](https://fal.ai/nano-banana-3): 5 张图 + 2 段视频
 - [netcup EOS 新云平台：每月 €200 免费额度](https://serverkueche.de/en/tutorials/netcup-eos-review/): 每月 €200 额度，至 2027 年正式上线前
 - [云深处 山猫S10开源悬赏：单个问题 1–2 万元](https://modelscope.cn/events): 首批三项，总奖金 45,000 元
+- [商汤小浣熊：新用户三端登录送 9,000 积分](https://linux.do/t/topic/3332143): 9,000 积分 + 每日 300
 - [女娲 Nuwax：免费送一台 8G AI 云电脑](https://linux.do/t/topic/3333026): 8G 内存云电脑 + 每天 1000 积分
 - [魔搭社区 AI 开源上机能力考试：赢手办、冲锋衣](https://modelscope.cn/events): 手办（价值 240 元）、冲锋衣、记忆颈枕等周边
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 140 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 144 条
 - [创业额度](https://mianfeileida.com/startup.html): 74 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 28 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 38 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 27 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 39 条
 - [影视媒体](https://mianfeileida.com/media.html): 10 条
 ## 页面
 - [首页](https://mianfeileida.com/)
