@@ -1,12 +1,12 @@
 {
  "meta": {
-  "version": 62,
+  "version": 63,
   "updated_label": "2026-12-11",
   "today": "2026-12-11",
   "total": 342,
   "nocard": 312,
   "expiring": 3,
-  "claimed_n": 11
+  "claimed_n": 12
  },
  "cats": [
   [
@@ -351,7 +351,7 @@
    "why": "语音 API 里给得大方的一家，$100 免绑卡；能接进 Awan 配音、GeoSeen 语音讲解这些真活",
    "how": "speechmatics.com 注册免费账号，控制台建 API Key 调接口",
    "requirements": "邮箱注册即可，不用绑卡",
-   "warning": "注册卡在设密码一步（2026-12-11 09:16）：hugo@ 是 Zoho 邮箱、没有 Google 账号，Google 登录只列出 keithwyong@gmail.com、改不回 hugo@；须他本人在安全页上为 hugo@ 设密码（至少 12 位，含大小写字母、数字、符号）后再继续领。未绑卡未付费。",
+   "warning": "我们已领到手（2026-12-11）：$100 额度到账、没绑卡，邮箱注册验证后在控制台建 API Key 即可用。",
    "category": "ai_credits",
    "cat": "AI 额度",
    "stars": 4,
@@ -7681,6 +7681,13 @@
    "use": "搜索与答案 API，接雷达扫描、找客、审计的搜索活；Key 在平台 API Keys 页（掩码 ydc-sk-82db…bf1f），完整值仅创建时显示一次、未另存，需调用时从平台重新生成（免费）或届时再取",
    "status": "已验通：最小调用 200（Web Search，query=hello，345ms），Usage 扣 $0.01，Total calls 1",
    "expires": "无官方截止日"
+  },
+  {
+   "name": "Speechmatics 新用户 $100 语音额度",
+   "value": "$100（约 400 小时录音转写）",
+   "use": "语音转文字，接 Awan 配音、GeoSeen 语音讲解、会议/视频转写；Key 名 hugo-default（掩码 mHtM…MZS，Active、无过期），完整值仅创建时显示一次、未另存，需调用时从平台重新生成",
+   "status": "已到账：Billing 页显示 100 credits available（1 credit = $1），Free plan、无卡；portal 在线转写试了一通成功；API Key 本身未做直调（portal 试用走登录会话、无填 Key 入口）",
+   "expires": "额度注册起 12 个月内有效（约至 2027-12-11）"
   }
  ],
  "pending": [
