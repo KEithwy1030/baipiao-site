@@ -7,7 +7,7 @@
 - [Apart Research Agent Attribution Sprint：参赛即得 $500 额度，另有 $10,000 现金奖池](https://apartresearch.com/sprints/agent-attribution-2026): $500 Adaption 额度（参赛即得）+ 现金奖机会
 - [Archil 假日黑客松：加入即得 $100 额度](https://archil.com/holiday-hackathon): $100 Archil 额度（有效期 1 个月）
 - [AssemblyAI 免费档：新账号 $50 语音转文字额度](https://www.assemblyai.com/blog/the-top-free-speech-to-text-apis-and-open-source-engines): $50（约 185 小时录音转写）
-- [Cloudflare Workers AI：每天 10,000 Neurons 免费推理](https://jidan.si/deals/free-api): 每日免费推理，UTC 0 点重置
+- [Cloudflare Workers AI：每天 10,000 Neurons 免费推理](https://developers.cloudflare.com/workers-ai/platform/pricing): 每日免费推理，UTC 0 点重置
 - [Crawl4AI Cloud 免费档：每月 1,000 credits 抓取 API](https://perq.sh/compare/agent-sandbox-credits-e2b-vs-daytona): 1,000 credits/月
 - [Enhanced Radar 新账号 $1,000：北美航空实时数据 API](https://enhancedradar.com/api): $1,000 免费额度
 - [Enzonic 免费计划：$0 免绑卡，150GB 流量/月 + 10 个数据库](https://www.nodeloc.com/en/t/121099): 免费托管一档
@@ -26,7 +26,7 @@
 - [Nimble 创业计划：最高 $20,000 网页数据额度](https://www.nimbleway.com/startups): 最高 $20,000（批准 $2,500 + 首个生产 workflow +$7,500 + scale 计划最高 +$10,000）
 - [Onyxcine PDF & OG 卡 API：每月 50 次免费渲染](https://onyxcine.com/pdf): 每月 50 次，未用可滚存至 2 倍
 - [Paperspace Gradient 免费 GPU：M4000 笔记本免费档](https://www.paperspace.com/pricing): 免费 M4000 GPU（8GB 显存）常驻
-- [River 新账号 $25 推理额度（Flash 档）](https://jidan.si/deals/free-api): $25
+- [River 新账号 $25 推理额度（Flash 档）](https://console.river.ai): $25
 - [Rixl 媒体基础设施免费档：$0/月](https://rixl.com): 免费档 $0/月
 - [Serper.dev 搜索 API：新账号一次性 2,500 次免费查询](https://exa.ai/blog/best-free-web-search-apis): 2,500 次（折合约 $2.5）
 - [Turso 免费档：100 个数据库、5GB、每月 5 亿行读](https://www.thetechbasket.com/free-for-developers/): 永久免费档
@@ -35,7 +35,7 @@
 - [上海乐购上海妆点新春消费券：满 1000 元享 85–9 折，最高立减 1000 元](https://www.shanghai.gov.cn/nw17239/20261201/5dc99ad64be6428092bd0268f4e8ce50.html): 满 1000 元约减 100–150 元，单笔最高立减 1000 元
 - [免费 eSIM 汇总：Eskimo 500MB、Nomad 1GB/3 天、Jetpac 100MB 等](https://www.nodeseek.com/post-1106693-1): 小额流量，出行应急
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 155 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 152 条
 - [创业额度](https://mianfeileida.com/startup.html): 79 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 32 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 40 条
