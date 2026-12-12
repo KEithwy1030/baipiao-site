@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": 67,
+  "version": 68,
   "updated_label": "2026-12-12",
   "today": "2026-12-12",
   "total": 374,
@@ -8414,6 +8414,11 @@
    "name": "Nimble 创业计划：最高 $20,000 网页数据额度",
    "value": "批准 $2,500，最高 $20,000",
    "status": "已提交（2026-12-12 早间，hugo@kaimomedia.com / Kaimo Media / auditlab.site），页面确认 Application submitted，等邮件审核；批准先得 $2,500，未绑卡未付费"
+  },
+  {
+   "name": "Exa 创业计划",
+   "value": "批准后起始 $2,500，最高 $15,000",
+   "status": "2026-12-12 已提交（hugo@kaimomedia.com / Kaimo Media / auditlab.site），审核中，结果邮件通知 hugo@；未绑卡未付费"
   }
  ]
 }
