@@ -501,6 +501,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <script type="application/ld+json">__JSONLD__</script>
 <style>""" + CSS + """</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -557,6 +558,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <script type="application/ld+json">__JSONLD__</script>
 <style>""" + CSS + """</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -612,6 +614,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <style>""" + CSS + """</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
