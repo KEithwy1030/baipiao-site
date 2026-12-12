@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": 65,
+  "version": 66,
   "updated_label": "2026-12-12",
   "today": "2026-12-12",
   "total": 377,
@@ -8475,6 +8475,11 @@
    "name": "Grok for Builders：免费 Ultra + Grok Build/API",
    "value": "免费 Ultra（平时 $200/月）",
    "status": "已提交（2026-12-06 14:12，在老k Chrome 里提交，云浏览器打不开 grok.com，他 Chrome 登着 Grok）；确认页口径：合适才发邮件到 keith.wyong@gmail.com，滚动审核；截至 2026-12-11 未见回信，属正常等待，不要重复提交、不要再推老k去登 X 提交"
+  },
+  {
+   "name": "Nimble 创业计划：最高 $20,000 网页数据额度",
+   "value": "批准 $2,500，最高 $20,000",
+   "status": "已提交（2026-12-12 早间，hugo@kaimomedia.com / Kaimo Media / auditlab.site），页面确认 Application submitted，等邮件审核；批准先得 $2,500，未绑卡未付费"
   }
  ]
 }
