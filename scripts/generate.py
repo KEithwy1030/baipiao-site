@@ -39,7 +39,8 @@ CAT_LABELS = {
 # 2026-12-02 老k点头并组：免费档并进 AI 额度，AI 政策并进创业额度。
 # 数据里的旧分类不动，生成时改映射；新条目落在旧分类也会自动并进组。
 CAT_MERGE = {"free_tier": "ai_credits", "ai_policy": "startup"}
-CAT_PAGES = ["ai_credits", "startup", "contest", "cloud_dev", "media"]
+CAT_PAGES = ["ai_credits", "startup", "contest", "cloud_dev", "media",
+             "creator", "saas", "subsidy", "student"]
 
 
 def esc(s):
@@ -236,9 +237,11 @@ def main():
     html_out = html_out.replace("__EXPIRINGSEC__", expsec)
     html_out = html_out.replace("__CLAIMED__", claimed_html)
     html_out = html_out.replace("__CHIPS__", chips)
+    # 首页只直出最新 120 条控体积(全量 377 条时首页 561KB);全量在分类页与 data.json
     html_out = html_out.replace("__LIST__",
-                                "".join(card_html(i) for i in items))
-    html_out = html_out.replace("__COUNT__", "共 %d 条" % len(items))
+                                "".join(card_html(i) for i in items[:120]))
+    html_out = html_out.replace(
+        "__COUNT__", "共 %d 条 · 首页显示最新 120 条，全部见上方分类页" % len(items))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_out)
 
