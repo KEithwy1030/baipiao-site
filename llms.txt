@@ -40,6 +40,10 @@
 - [比赛奖金](https://mianfeileida.com/contest.html): 32 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 40 条
 - [影视媒体](https://mianfeileida.com/media.html): 11 条
+- [创作者](https://mianfeileida.com/creator.html): 8 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 9 条
+- [政府补贴](https://mianfeileida.com/subsidy.html): 7 条
+- [学生](https://mianfeileida.com/student.html): 6 条
 ## 页面
 - [首页](https://mianfeileida.com/)
 - [收录标准](https://mianfeileida.com/standards.html)
