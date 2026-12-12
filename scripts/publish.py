@@ -21,6 +21,7 @@ FILES = ["README.md", "index.html", "data.json",
          "BingSiteAuth.xml", "google2ab7b5c1e083b8f5.html",
          "ai-credits.html", "startup.html", "contest.html",
          "cloud-dev.html", "media.html", "standards.html",
+         "creator.html", "saas.html", "subsidy.html", "student.html",
          "favicon.svg", "og-image.png", "icon-512.png",
          "dd81e904110b06ad64c3e685e72aa835.txt",
          "scripts/generate.py", "scripts/publish.py"]
