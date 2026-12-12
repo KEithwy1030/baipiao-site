@@ -1,10 +1,10 @@
 # 免费雷达
 > 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
 ## 今日新上
+- [Apart Research Agent Attribution Sprint：参赛即得 $500 额度，另有 $10,000 现金奖池](https://apartresearch.com/sprints/agent-attribution-2026): $500 Adaption 额度（参赛即得）+ 现金奖机会
 - [Qoder × MiniMax M4：每日免费额度，今天最后一天](https://docs.qoder.com/events/minimax-m4-discount): MiniMax M4 每日免费调用（次数以产品内为准）
 - [Xbox Free Play Days：EA SPORTS 全家桶限时免费试玩](https://gamingroute.com/free-games-this-week/): 限时试玩（非永久领取）
 - [49 国单方面免签延期至 2028 年底：普通护照来华 30 天免办签证](https://www.nia.gov.cn/n794014/n1050181/n1050484/c1829757/content.html): 省签证费与办理时间（金额页面未写）
-- [Apart Research Agent Attribution Sprint：参赛即得 $500 额度，另有 $10,000 现金奖池](https://apartresearch.com/sprints/agent-attribution-2026): $500 Adaption 额度（参赛即得）+ 现金奖机会
 - [Archil 假日黑客松：加入即得 $100 额度](https://archil.com/holiday-hackathon): $100 Archil 额度（有效期 1 个月）
 - [AssemblyAI 免费档：新账号 $50 语音转文字额度](https://www.assemblyai.com/blog/the-top-free-speech-to-text-apis-and-open-source-engines): $50（约 185 小时录音转写）
 - [Cloudflare Workers AI：每天 10,000 Neurons 免费推理](https://developers.cloudflare.com/workers-ai/platform/pricing): 每日免费推理，UTC 0 点重置
@@ -12,16 +12,19 @@
 - [Enhanced Radar 新账号 $1,000：北美航空实时数据 API](https://enhancedradar.com/api): $1,000 免费额度
 - [Enzonic 免费计划：$0 免绑卡，150GB 流量/月 + 10 个数据库](https://www.nodeloc.com/en/t/121099): 免费托管一档
 - [Exa 创业计划：最高 $15,000 搜索 API 额度](https://exa.ai/startups): 最高 $15,000（起始额度 + 充值 1:1 匹配最高 $5,000，Partner 档最高 $15,000）
+- [Fireworks 免费训练 Inkling 2 Small / GLM-5.3-Flash 至 1 月 7 日](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5-3-flash-for-free): 训练+采样全免（每模型同时 1 个免费任务，空闲算力排队）
 - [Gcore 创业计划：€18,000+/年免费基础设施包](https://gcore.com/go/startups-apply-program): €18,000+/年（最长 12 个月）
 - [Google AI Pro 隐藏试用：首阶段免费 6–12 个月（资格未核实）](https://linux.do/t/topic/3325819): Pro 若领到约 $120–$240（$19.99/月 × 6–12）；Plus 约 $5–$60
 - [Google Fonts 免费商用字体库：1,961 个字体家族](https://fonts.google.com): 免费商用字体库
 - [HackTheFashion Global'26：AI 试衣应用赛，奖金 $5,000](https://hackthefashion-global-26.devpost.com/): $5,000 现金（一等 $2,500、二等 $2,000、三等 $500）
 - [IPGeolocation.io 免费档：每天 1,000 credits 终身免费](https://ipgeolocation.io/pricing.html): 每天 1,000 credits
 - [LogFunnel 事件告警免费档：每月 3,000 事件](https://logfunnel.com): 每月 3,000 事件、7 天历史、1 个告警通道
+- [Logits 创业计划：自筹公司 $5,000 推理额度](https://logits.com/startups): Build（pre-seed/自筹）$5,000；Launch（种子轮）$25,000；Scale $25,000+$25,000 配比
 - [MLH Global Hack Week: Agents（2027 年 2 月 5–11 日）](https://ghw.mlh.com/events/agents): 免费线上开发者周，合作方福利未公布
 - [MLH Global Hack Week: Beginners（2027 年 1 月 8–15 日）](https://ghw.mlh.com/events/beginners-week2): 免费线上开发者周，合作方福利未公布
 - [MOSS-Live-1.1 限时免费：实时音视频对话模型 0 credits](https://platform.moss.cn/en/docs/models/moss-live-1.1): 限时全免费
 - [Mapmira 地图 API：每月免费额度含商用](https://mapmira.com/pricing/): 每月 25,000 map loads 等
+- [Monid 免费社交 API：YouTube 字幕/评论 $0/次](https://monid.ai/free-youtube-transcript-api): 50 次/小时、200 次/天免费（与其他免费社交端点共享）
 - [NHN Cloud 创业成长支持：最高 5,400 万韩元云额度](https://info.nhncloud.com/promotion/startup): ₩10M 起、最高 ₩54M（约 $41K）
 - [Nimble 创业计划：最高 $20,000 网页数据额度](https://www.nimbleway.com/startups): 最高 $20,000（批准 $2,500 + 首个生产 workflow +$7,500 + scale 计划最高 +$10,000）
 - [Onyxcine PDF & OG 卡 API：每月 50 次免费渲染](https://onyxcine.com/pdf): 每月 50 次，未用可滚存至 2 倍
@@ -35,8 +38,8 @@
 - [上海乐购上海妆点新春消费券：满 1000 元享 85–9 折，最高立减 1000 元](https://www.shanghai.gov.cn/nw17239/20261201/5dc99ad64be6428092bd0268f4e8ce50.html): 满 1000 元约减 100–150 元，单笔最高立减 1000 元
 - [免费 eSIM 汇总：Eskimo 500MB、Nomad 1GB/3 天、Jetpac 100MB 等](https://www.nodeseek.com/post-1106693-1): 小额流量，出行应急
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 152 条
-- [创业额度](https://mianfeileida.com/startup.html): 79 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 153 条
+- [创业额度](https://mianfeileida.com/startup.html): 80 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 32 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 40 条
 - [影视媒体](https://mianfeileida.com/media.html): 11 条
