@@ -1,53 +1,9 @@
 # 免费雷达
 > 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
 ## 今日新上
-- [115 生活 18 周年：免费领长期空间最高 205TB](https://news.mydrivers.com/1/1172/1172501.htm): 年限空间最高 90TB + 付费支持最高 115TB
-- [All8AI 注册送 200 credits：可试 Seedance/Kling/Veo/Sora 生视频](https://all8ai.com/): 200 credits
-- [Bright Data MCP 免费档：每月 5,000 次请求](https://brightdata.com/pricing/mcp-server): 每月 5,000 次搜索/抓取请求
-- [ChatGPT Plus 年付（仅 App Store）：菲律宾约 ¥1,042/年](https://apppriceatlas.com/subscriptions/chatgpt-plus-monthly/): 美区 App Store $200/年约 ¥1,336，省约 17%
-- [ChatGPT Plus 菲律宾区约 ¥104/月（现最低）](https://geosub.org/en/ai-pricing/chatgpt/plus): 美区 $20/月约 ¥134
-- [ChatGPT Pro 低价区：200 档菲律宾约 ¥1,042/月](https://geosub.org/en/ai-pricing/chatgpt): 美区 Pro 200 $200/月约 ¥1,336
-- [Claude Max/Ultra 在官网买，别在 App Store 买（贵约 25%）](https://support.claude.com/en/articles/11049741-what-is-the-max-plan): Max $100/月≈¥668，Ultra $200/月≈¥1,336
-- [Claude Pro 官网年付 $200/年，等效约 ¥114/月（最省的正规法）](https://claude.com/): 月付 $20≈¥134，年付省 15%
-- [Cursor Plus 年付 $80/年（约 ¥45/月）](https://startupcredits.fyi/blog/cursor-pricing/): 月付 $8/月约 ¥53
-- [Devin 独立游戏开发者额度：起步 $1,337](https://devin.ai/gaming-credits): $1,337 起，最高 $65K
-- [Firmable 开发者 API：注册送 $100，每月再 +$10](https://developer.firmable.ai/pricing): $100 注册额度 + 每月 $10
-- [Gamma 免费档：注册送 400 credits](https://aicredits.tech/blog/free-ai-credits-claim-december-2026): 400 credits 一次性
-- [GoLXC 永久免费 NAT VPS：1 核 256MB](https://www.nodeloc.com/t/121588): 永久免费小鸡
-- [Google AI Pro 低价区：巴西/印尼/菲律宾/埃及约 ¥112–116/月](https://geosub.org/en/ai-pricing/gemini/pro): 现最低一档，美区约 ¥134/月
-- [Google AI Pro 土耳其区官方网页价 TRY 869.99/月（约 ¥114）](https://one.google.com/intl/tr_tr/about/google-ai-plans/): 比美区 $19.99/月约 ¥134 便宜约 ¥20/月
-- [Google AI Pro 土耳其区新人价：前 3 个月 TRY 219.99/月（约 ¥29/月）](https://linux.do/t/topic/3307345?page=2): 3 个月合计约 ¥86，美区原价 $19.99/月约 ¥134
-- [Google AI Pro 官方家庭共享：6 人摊约 ¥22/人/月](https://aionx.co/gemini-advanced-reviews/google-ai-pro-family-sharing/): 一份订阅共享最多 5 位家庭成员
-- [Google AI Pro 美国学生免费 12 个月（2026-12-31 前兑换）](https://support.google.com/googleone?hl=en-CV&p=ai_student_G1YT_countries): 省 $239.88，之后 $19.99/月约 ¥134
-- [Google AI Ultra 低价区：5x 印度约 ¥470/月，20x 玻利维亚约 ¥775/月](https://pricelatitude.com/ai-pricing/gemini?currency=USD&store=vendor_website&billing=month&plan=Google+AI+Ultra+20x&compare=US&history=1): 美区 5x $99.99≈¥668、20x $199.99≈¥1,336
-- [Google AI 学生方案（美国以外）：印度 Pro 约 ¥35/月，日本 Pro 约 ¥30/月](https://blog.google/intl/en-in/products/start-the-academic-year-with-one-year-of-gemini-on-us/): 印度学生 Pro INR 489/月，日本学生 Pro JPY 720/月（原价 2,900）
-- [Google Antigravity 科学家计划：首批 1 万名已分完，现只剩候补](https://antigravity.google/use-cases/science/): Gemini 旗舰模型最高用量档免费 6 个月
-- [Midjourney 年付 8 折（唯一确定折扣）](https://gravity.fast/blog/midjourney-pricing-explained/): Basic 年付 $96/年约 ¥53/月，月付 $10
-- [Muse 学生免费（Student Developer Pack）](https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses): 原价 Pro $10/月约 ¥67
-- [NamesLink 免费 .xyz 域名 1 年](https://www.nameslink.com/promotion/freedomain): 首年 $0（原价 $0.87）
-- [Notion 初创公司免费 Business（含完整 AI），最高 6 个月](https://www.notion.com/help/notion-for-startups): Business 年付 $20/席位/月约 ¥134
-- [Notion 教育版免费（学生/教师），但不含完整 AI](https://www.aistudypilot.com/articles/notion-free-for-students): 单人工作区 Plus 级功能免费
-- [OpenCode Iceman Free：限时免费不限量](https://www.aipromonow.com/en/deals/opencode): 262K 上下文，限时免费
-- [OpusClip：7 天 Pro 试用 + 免费档 60 credits/月](https://aicredits.tech/deals/opusclip-free-pro-trial-7-days): 7 天试用 + 每月 60 credits
-- [Parasail 创业计划：最高 $50,000 推理额度](https://www.parasail.io/startups): 最高 $50,000，6 个月有效
-- [Perplexity Education Pro 教育半价 $10/月（约 ¥67）](https://ryza.si/guides/is-perplexity-free-for-students): 原价 $20/月约 ¥134
-- [Perplexity Pro 菲律宾区约 ¥105/月，官方年付约 ¥111/月](https://aimap.page/en/models/subscriptions/global/perplexity-pro/): 美区 $20/月约 ¥134
-- [PyAI 创业计划：最高 $100,000 语音 AI 额度（12 个月）](https://pyai.com/startups): $5,000–$100,000 产品额度
-- [Qoder QBot 限时免费试用：1,000 Credits](https://docs.qoder.com/events/qbot): 1,000 QBot Credits
-- [Revolut 付费套餐送 ChatGPT Go（3–12 个月）](https://www.revolut.com/news/revolut_partners_with_openai_to_bring_chatgpt_go_to_millions_of_customers/): Ultra/Metal 送 12 个月，Premium 6 个月，Standard 3 个月
-- [Runway 学生/教师 75 折 + 年付 8 折](https://help.runwayml.com/hc/en-us/articles/48154114602259-Student-and-Educator-Discounts): Standard 年付 $12/月约 ¥80，学生折后约 ¥60/月
-- [Sakana AI 创业计划：最高 $1,500 API 额度（仅 Antler 组合公司）](https://explainx.ai/blog/sakana-startup-program-antler-api-credits-december-2026): 最高 $1,500，6 个月
-- [Spotify Premium 低价区：尼日利亚约 ¥8/月，印度约 ¥10/月，土耳其约 ¥15/月](https://geonode.com/blog/spotify-premium-prices-by-country): 美区个人 $12.99/月约 ¥87，学生 $6.99 约 ¥47
-- [Suno Pro 年付 $96/年（约 ¥53/月，含商用权）](https://fruitpunch.ai/review/suno): 月付 $10/月约 ¥67；Premier 年付 $288/年约 ¥160/月
-- [Vmake 免费档：每天 20 credits](https://aicredits.tech/coupons/vmake-promo-code): 每天 20 credits
-- [WorkBuddy 国内版混元 Hy4 Flash 限免延期至 12-31](https://www.ithome.com/1/034/565.htm): Flash 档客户端内免费
-- [YouTube Premium 低价区：尼日利亚约 ¥8/月，印度约 ¥11/月](https://www.regionpricing.com/youtube-premium/): 美区月付 $15.99 约 ¥107，年付约 ¥89/月
-- [云知声 U2-Decision 限时免费 API：输入输出均 ¥0](https://maas.unisound.com/model-hub/u2-decision): 限时 ¥0/M tokens
-- [华为 DevEco Code 免费 DeepSeek V4.1 Flash](https://aipromonow.com/): 每天约 5 亿 Token（聚合站口径）
-- [广东暖冬文旅消费券：总额 5,000 万元，12 月 15 日开领](https://www.gd.gov.cn/gdywdt/bmdt/content/post_4983306.html): 5,000 万元消费券池（单笔减额以各平台活动页为准）
-- [超算互联网 SCNet：每日领 3000 万 Token + 新人 1 亿](https://forum.naixi.net/thread-16884-1-1.html): 每日 3000 万（7 天有效）+ 新人 1 亿
+- [Jarvis 公益站：首签 $300 + 每天签到 $300 起，GPT-6.3 Astra 每天另送 $100 额度](https://jarvisai.to/register): 首签 $300，每日签到 $300–$420，Astra 每日额度 $100
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 161 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 162 条
 - [创业额度](https://mianfeileida.com/startup.html): 83 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 32 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 41 条
