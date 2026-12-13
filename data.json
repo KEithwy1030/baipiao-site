@@ -311,7 +311,7 @@
    "why": "顶级模型免费使用权：每天 $300+ 余额加 $100 Astra 额度，不绑卡不充值",
    "how": "官网注册页邮箱注册，邮箱验证码验证后进福利页签到，密钥页建 API Key，按教程页把两个文件放进 ~/.codex/ 重启 Codex",
    "requirements": "邮箱域名只收 gmail/qq/163/126/yeah 等；不用邀请码；不绑卡",
-   "warning": "站方明说保存会话内容、部分提供给第三方用于研究，敏感信息和私有代码不要发；公益站随时可能关停，额度别囤；实际 API 调用尚未实测",
+   "warning": "站方明说保存会话内容、部分提供给第三方用于研究，敏感信息和私有代码不要发；公益站随时可能关停，额度别囤；2026-12-14 实测可调通，默认不思考简单题会算错，开思考档位正常",
    "category": "ai_credits",
    "cat": "AI 额度",
    "stars": 5,
@@ -322,7 +322,7 @@
    "needs_card": false,
    "source_url": "https://jarvisai.to/register",
    "source_domain": "jarvisai.to",
-   "verified_label": "注册实测：2026-12-14 账号建成、首签 $300 到账、Key 已建",
+   "verified_label": "注册+调用实测（2026-12-14）：首签 $300 到账，gpt-6.3-astra 调通",
    "added_at": "2026-12-14"
   },
   {
@@ -9413,7 +9413,7 @@
    "name": "Jarvis 公益站 GPT-6.3 Astra 免费额度",
    "value": "首签 $300 + 每日签到 $300–$420 + Astra 每日 $100",
    "use": "Codex 调用 gpt-6.3-astra / gpt-6-astra / gpt-6.1-sol，base_url https://jarvisai.to/v1；站方保存会话，敏感内容不发",
-   "status": "已到账：2026-12-14 02:00 首签 $300 到账，余额 $300.00；API Key「Codex」已建（掩码 sk-379...1140，永久有效），完整值在密钥页点复制取；实际 API 调用未实测",
+   "status": "已到账并实测通：2026-12-14 首签 $300，API 实测 gpt-6.3-astra 可调（high 思考档模运算答对、7.5万 token 长文找回埋点、Manacher 代码一次写对、5 并发全通）；Key 已存保险库连接器 custom.jarvis；测完余额 $299.37、Astra 当日额度剩 $99.39/100；默认不思考简单题会算错，用时开思考档；每次请求站方塞约3456 token 系统指令（有缓存）；每日自动签到已排",
    "expires": "每日签到 $300 起、断签清零；Astra 每日 $100 额度当日重置"
   }
  ],
