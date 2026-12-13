@@ -2,6 +2,7 @@
 > 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
 ## 今日新上
 - [115 生活 18 周年：免费领长期空间最高 205TB](https://news.mydrivers.com/1/1172/1172501.htm): 年限空间最高 90TB + 付费支持最高 115TB
+- [All8AI 注册送 200 credits：可试 Seedance/Kling/Veo/Sora 生视频](https://all8ai.com/): 200 credits
 - [Bright Data MCP 免费档：每月 5,000 次请求](https://brightdata.com/pricing/mcp-server): 每月 5,000 次搜索/抓取请求
 - [ChatGPT Plus 年付（仅 App Store）：菲律宾约 ¥1,042/年](https://apppriceatlas.com/subscriptions/chatgpt-plus-monthly/): 美区 App Store $200/年约 ¥1,336，省约 17%
 - [ChatGPT Plus 菲律宾区约 ¥104/月（现最低）](https://geosub.org/en/ai-pricing/chatgpt/plus): 美区 $20/月约 ¥134
@@ -41,14 +42,16 @@
 - [Vmake 免费档：每天 20 credits](https://aicredits.tech/coupons/vmake-promo-code): 每天 20 credits
 - [WorkBuddy 国内版混元 Hy4 Flash 限免延期至 12-31](https://www.ithome.com/1/034/565.htm): Flash 档客户端内免费
 - [YouTube Premium 低价区：尼日利亚约 ¥8/月，印度约 ¥11/月](https://www.regionpricing.com/youtube-premium/): 美区月付 $15.99 约 ¥107，年付约 ¥89/月
+- [云知声 U2-Decision 限时免费 API：输入输出均 ¥0](https://maas.unisound.com/model-hub/u2-decision): 限时 ¥0/M tokens
 - [华为 DevEco Code 免费 DeepSeek V4.1 Flash](https://aipromonow.com/): 每天约 5 亿 Token（聚合站口径）
+- [广东暖冬文旅消费券：总额 5,000 万元，12 月 15 日开领](https://www.gd.gov.cn/gdywdt/bmdt/content/post_4983306.html): 5,000 万元消费券池（单笔减额以各平台活动页为准）
 - [超算互联网 SCNet：每日领 3000 万 Token + 新人 1 亿](https://forum.naixi.net/thread-16884-1-1.html): 每日 3000 万（7 天有效）+ 新人 1 亿
 ## 分类
 - [AI 额度](https://mianfeileida.com/ai-credits.html): 161 条
 - [创业额度](https://mianfeileida.com/startup.html): 83 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 32 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 41 条
-- [影视媒体](https://mianfeileida.com/media.html): 13 条
+- [影视媒体](https://mianfeileida.com/media.html): 14 条
 - [创作者](https://mianfeileida.com/creator.html): 8 条
 - [SaaS 工具](https://mianfeileida.com/saas.html): 10 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 7 条
