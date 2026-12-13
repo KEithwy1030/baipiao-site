@@ -1,50 +1,32 @@
 # 免费雷达
 > 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
 ## 今日新上
-- [Apart Research Agent Attribution Sprint：参赛即得 $500 额度，另有 $10,000 现金奖池](https://apartresearch.com/sprints/agent-attribution-2026): $500 Adaption 额度（参赛即得）+ 现金奖机会
-- [Qoder × MiniMax M4：每日免费额度，今天最后一天](https://docs.qoder.com/events/minimax-m4-discount): MiniMax M4 每日免费调用（次数以产品内为准）
-- [Xbox Free Play Days：EA SPORTS 全家桶限时免费试玩](https://gamingroute.com/free-games-this-week/): 限时试玩（非永久领取）
-- [49 国单方面免签延期至 2028 年底：普通护照来华 30 天免办签证](https://www.nia.gov.cn/n794014/n1050181/n1050484/c1829757/content.html): 省签证费与办理时间（金额页面未写）
-- [Archil 假日黑客松：加入即得 $100 额度](https://archil.com/holiday-hackathon): $100 Archil 额度（有效期 1 个月）
-- [AssemblyAI 免费档：新账号 $50 语音转文字额度](https://www.assemblyai.com/blog/the-top-free-speech-to-text-apis-and-open-source-engines): $50（约 185 小时录音转写）
-- [Cloudflare Workers AI：每天 10,000 Neurons 免费推理](https://developers.cloudflare.com/workers-ai/platform/pricing): 每日免费推理，UTC 0 点重置
-- [Crawl4AI Cloud 免费档：每月 1,000 credits 抓取 API](https://perq.sh/compare/agent-sandbox-credits-e2b-vs-daytona): 1,000 credits/月
-- [Enhanced Radar 新账号 $1,000：北美航空实时数据 API](https://enhancedradar.com/api): $1,000 免费额度
-- [Enzonic 免费计划：$0 免绑卡，150GB 流量/月 + 10 个数据库](https://www.nodeloc.com/en/t/121099): 免费托管一档
-- [Exa 创业计划：最高 $15,000 搜索 API 额度](https://exa.ai/startups): 最高 $15,000（起始额度 + 充值 1:1 匹配最高 $5,000，Partner 档最高 $15,000）
-- [Fireworks 免费训练 Inkling 2 Small / GLM-5.3-Flash 至 1 月 7 日](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5-3-flash-for-free): 训练+采样全免（每模型同时 1 个免费任务，空闲算力排队）
-- [Gcore 创业计划：€18,000+/年免费基础设施包](https://gcore.com/go/startups-apply-program): €18,000+/年（最长 12 个月）
-- [Google AI Pro 隐藏试用：首阶段免费 6–12 个月（资格未核实）](https://linux.do/t/topic/3325819): Pro 若领到约 $120–$240（$19.99/月 × 6–12）；Plus 约 $5–$60
-- [Google Fonts 免费商用字体库：1,961 个字体家族](https://fonts.google.com): 免费商用字体库
-- [HackTheFashion Global'26：AI 试衣应用赛，奖金 $5,000](https://hackthefashion-global-26.devpost.com/): $5,000 现金（一等 $2,500、二等 $2,000、三等 $500）
-- [IPGeolocation.io 免费档：每天 1,000 credits 终身免费](https://ipgeolocation.io/pricing.html): 每天 1,000 credits
-- [LogFunnel 事件告警免费档：每月 3,000 事件](https://logfunnel.com): 每月 3,000 事件、7 天历史、1 个告警通道
-- [Logits 创业计划：自筹公司 $5,000 推理额度](https://logits.com/startups): Build（pre-seed/自筹）$5,000；Launch（种子轮）$25,000；Scale $25,000+$25,000 配比
-- [MLH Global Hack Week: Agents（2027 年 2 月 5–11 日）](https://ghw.mlh.com/events/agents): 免费线上开发者周，合作方福利未公布
-- [MLH Global Hack Week: Beginners（2027 年 1 月 8–15 日）](https://ghw.mlh.com/events/beginners-week2): 免费线上开发者周，合作方福利未公布
-- [MOSS-Live-1.1 限时免费：实时音视频对话模型 0 credits](https://platform.moss.cn/en/docs/models/moss-live-1.1): 限时全免费
-- [Mapmira 地图 API：每月免费额度含商用](https://mapmira.com/pricing/): 每月 25,000 map loads 等
-- [Monid 免费社交 API：YouTube 字幕/评论 $0/次](https://monid.ai/free-youtube-transcript-api): 50 次/小时、200 次/天免费（与其他免费社交端点共享）
-- [NHN Cloud 创业成长支持：最高 5,400 万韩元云额度](https://info.nhncloud.com/promotion/startup): ₩10M 起、最高 ₩54M（约 $41K）
-- [Nimble 创业计划：最高 $20,000 网页数据额度](https://www.nimbleway.com/startups): 最高 $20,000（批准 $2,500 + 首个生产 workflow +$7,500 + scale 计划最高 +$10,000）
-- [Onyxcine PDF & OG 卡 API：每月 50 次免费渲染](https://onyxcine.com/pdf): 每月 50 次，未用可滚存至 2 倍
-- [Paperspace Gradient 免费 GPU：M4000 笔记本免费档](https://www.paperspace.com/pricing): 免费 M4000 GPU（8GB 显存）常驻
-- [River 新账号 $25 推理额度（Flash 档）](https://console.river.ai): $25
-- [Rixl 媒体基础设施免费档：$0/月](https://rixl.com): 免费档 $0/月
-- [Serper.dev 搜索 API：新账号一次性 2,500 次免费查询](https://exa.ai/blog/best-free-web-search-apis): 2,500 次（折合约 $2.5）
-- [Turso 免费档：100 个数据库、5GB、每月 5 亿行读](https://www.thetechbasket.com/free-for-developers/): 永久免费档
-- [Twilio Voice AI 黑客松：$30,000 现金奖池](https://twilio.devpost.com/): $30,000 现金（两赛道各一等 $7,500、二等 $3,000，另 6 个荣誉奖各 $1,500）
-- [bunny.net HopStart 第六期：最高 $50,000 CDN 额度（1 月开放申请）](https://thegrantindex.com/g/bunny-net-hopstart): $10,000–$50,000 一年期额度（每期选 3 队）
-- [上海乐购上海妆点新春消费券：满 1000 元享 85–9 折，最高立减 1000 元](https://www.shanghai.gov.cn/nw17239/20261201/5dc99ad64be6428092bd0268f4e8ce50.html): 满 1000 元约减 100–150 元，单笔最高立减 1000 元
-- [免费 eSIM 汇总：Eskimo 500MB、Nomad 1GB/3 天、Jetpac 100MB 等](https://www.nodeseek.com/post-1106693-1): 小额流量，出行应急
+- [115 生活 18 周年：免费领长期空间最高 205TB](https://news.mydrivers.com/1/1172/1172501.htm): 年限空间最高 90TB + 付费支持最高 115TB
+- [Bright Data MCP 免费档：每月 5,000 次请求](https://brightdata.com/pricing/mcp-server): 每月 5,000 次搜索/抓取请求
+- [Devin 独立游戏开发者额度：起步 $1,337](https://devin.ai/gaming-credits): $1,337 起，最高 $65K
+- [Firmable 开发者 API：注册送 $100，每月再 +$10](https://developer.firmable.ai/pricing): $100 注册额度 + 每月 $10
+- [Gamma 免费档：注册送 400 credits](https://aicredits.tech/blog/free-ai-credits-claim-december-2026): 400 credits 一次性
+- [GoLXC 永久免费 NAT VPS：1 核 256MB](https://www.nodeloc.com/t/121588): 永久免费小鸡
+- [Google Antigravity 科学家计划：首批 1 万名已分完，现只剩候补](https://antigravity.google/use-cases/science/): Gemini 旗舰模型最高用量档免费 6 个月
+- [NamesLink 免费 .xyz 域名 1 年](https://www.nameslink.com/promotion/freedomain): 首年 $0（原价 $0.87）
+- [OpenCode Iceman Free：限时免费不限量](https://www.aipromonow.com/en/deals/opencode): 262K 上下文，限时免费
+- [OpusClip：7 天 Pro 试用 + 免费档 60 credits/月](https://aicredits.tech/deals/opusclip-free-pro-trial-7-days): 7 天试用 + 每月 60 credits
+- [Parasail 创业计划：最高 $50,000 推理额度](https://www.parasail.io/startups): 最高 $50,000，6 个月有效
+- [PyAI 创业计划：最高 $100,000 语音 AI 额度（12 个月）](https://pyai.com/startups): $5,000–$100,000 产品额度
+- [Qoder QBot 限时免费试用：1,000 Credits](https://docs.qoder.com/events/qbot): 1,000 QBot Credits
+- [Sakana AI 创业计划：最高 $1,500 API 额度（仅 Antler 组合公司）](https://explainx.ai/blog/sakana-startup-program-antler-api-credits-december-2026): 最高 $1,500，6 个月
+- [Vmake 免费档：每天 20 credits](https://aicredits.tech/coupons/vmake-promo-code): 每天 20 credits
+- [WorkBuddy 国内版混元 Hy4 Flash 限免延期至 12-31](https://www.ithome.com/1/034/565.htm): Flash 档客户端内免费
+- [华为 DevEco Code 免费 DeepSeek V4.1 Flash](https://aipromonow.com/): 每天约 5 亿 Token（聚合站口径）
+- [超算互联网 SCNet：每日领 3000 万 Token + 新人 1 亿](https://forum.naixi.net/thread-16884-1-1.html): 每日 3000 万（7 天有效）+ 新人 1 亿
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 153 条
-- [创业额度](https://mianfeileida.com/startup.html): 80 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 161 条
+- [创业额度](https://mianfeileida.com/startup.html): 83 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 32 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 40 条
-- [影视媒体](https://mianfeileida.com/media.html): 11 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 41 条
+- [影视媒体](https://mianfeileida.com/media.html): 13 条
 - [创作者](https://mianfeileida.com/creator.html): 8 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 9 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 10 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 7 条
 - [学生](https://mianfeileida.com/student.html): 6 条
 ## 页面
