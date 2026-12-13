@@ -33,14 +33,14 @@ CAT_LABELS = {
     "games": "游戏", "media": "影视媒体", "monitor": "监控运维",
     "referral": "邀请福利", "saas": "SaaS 工具", "small": "小羊毛",
     "startup": "创业额度", "student": "学生", "subsidy": "政府补贴",
-    "travel": "出行旅游",
+    "travel": "出行旅游", "cheap_sub": "便宜订阅",
 }
 # 只给条数够的分类做单页,太薄的页不做(2-3 条的页搜不到也留不住人)
 # 2026-12-02 老k点头并组：免费档并进 AI 额度，AI 政策并进创业额度。
 # 数据里的旧分类不动，生成时改映射；新条目落在旧分类也会自动并进组。
 CAT_MERGE = {"free_tier": "ai_credits", "ai_policy": "startup"}
 CAT_PAGES = ["ai_credits", "startup", "contest", "cloud_dev", "media",
-             "creator", "saas", "subsidy", "student"]
+             "creator", "saas", "subsidy", "student", "cheap_sub"]
 
 
 def esc(s):
