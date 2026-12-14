@@ -1,0 +1,113 @@
+"""Editorial notes for the three calculators. Re-check source pages before dating a revision."""
+
+# The comparison pages have separate review dates from the twice-daily opportunity feed.
+# Only numeric inputs travel in a shared fragment. Each row has a quota and a unit.
+GUIDES = {
+    'free-search-api': {
+        'calculator': 'monthly_requests',
+        'reviewed': '2026-12-14',
+        'short': '搜索 API', 'icon': 'search',
+        'title': '免费搜索 API 对比与用量计算器｜Tavily、Keenable、Serper',
+        'heading': '免费搜索 API，每月够用吗？',
+        'description': '按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。',
+        'teaser': '1,000 积分能搜几次？',
+        'intro': '先算应用实际发出的请求数。一个问题如果要搜索两次，额度用得也会快一倍。',
+        'inputs': [('每天提问数', '个', 20, 1, 1000000), ('每问搜索次数', '次', 2, 1, 100), ('每月使用天数', '天', 30, 1, 31)],
+        'presets': [('个人查资料', [10, 1, 20]), ('双路搜索', [20, 2, 30]), ('批量周报', [500, 3, 4])],
+        'formula': '月请求数 = 每天提问数 × 每问搜索次数 × 使用天数。重试和翻页如果另发请求，也要计入。',
+        'unit': '次', 'metric': '每月搜索请求',
+        'rows': [
+            ('Tavily Basic', 1000, '每月', '每次 1 积分，和高级搜索共用 1,000 积分。', 'https://docs.tavily.com/documentation/api-credits'),
+            ('Tavily Advanced', 500, '每月', '每次 2 积分。这里假设所有请求都选高级搜索。', 'https://docs.tavily.com/documentation/api-credits'),
+            ('Keenable', 100000, '每月', '注册免费账号并使用密钥。超额按量价为每千次 4 美元，先核对付费设置。', 'https://keenable.ai/pricing'),
+            ('Serper', 2500, '新用户试用', '按新账号全额估算。官网未承诺按月补充，第二个月请先查余额。', 'https://serper.dev/'),
+        ],
+        'hint': '这三家都写明注册试用免信用卡。对比只计网页搜索，未计抓取、摘要、研究任务或模型费用。',
+        'sections': [
+            ('混用基础和高级搜索，怎样控制预算？', [
+                '同一个 Tavily 账号如果每月搜 800 次，其中 200 次选高级，600 × 1 + 200 × 2 = 1,000 积分，正好用完。再把 1 次基础改成高级就会超出。',
+                '先对比相同问题的首屏结果。若普通查询已经能找到出处，就把高级搜索留给需要多来源核对的问题。再从后台取一周实际请求数，算上重试。',
+            ]),
+            ('从 Google Custom Search JSON API 迁移，先查三件事', [
+                'Google 公告列出的服务终止日为 2027 年 1 月 1 日，已停止接收新客户。旧方案每天 100 次免费查询，若每天用满，30 天就是 3,000 次。',
+                '① 先分清要搜指定站点、整个网页还是图片。对不超过 50 个域名的场景，Google 也列出了 Vertex AI Search，费用另核。',
+                '② 取 10 条不含客户信息的典型查询，分别核对前 5 条中有用的中文来源数、发布日期、域名过滤和翻页结果。③ 比对返回字段、缓存许可和超额处理后再切换。这里的三家服务需要分别适配。',
+            ]),
+        ],
+        'sources': [('Google 迁移公告', 'https://developers.google.com/custom-search/v1/overview?hl=zh-CN'),
+                    ('Tavily 积分规则', 'https://docs.tavily.com/documentation/api-credits'),
+                    ('Keenable 定价', 'https://keenable.ai/pricing'), ('Serper 试用', 'https://serper.dev/')],
+        'related': ['tavily-free', 'keenable-free', 'serper-free-2500'],
+        'category': 'ai_credits',
+    },
+    'cloudflare-free': {
+        'calculator': 'daily_request_capacity',
+        'reviewed': '2026-12-14',
+        'short': 'Cloudflare', 'icon': 'cloud',
+        'title': 'Cloudflare Workers 和 D1 免费额度计算器｜请求数、读写行数',
+        'heading': 'Cloudflare 免费版，哪一项先用完？',
+        'description': '估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。',
+        'teaser': '请求没超，D1 先超了？',
+        'intro': '接口只返回一行，也可能扫描上千行。用 D1 实际读写行数，和 Workers 请求数分开算。',
+        'inputs': [('每天动态请求', '次', 10000, 1, 10000000), ('每次平均读', '行', 600, 0, 1000000), ('每次平均写', '行', 1, 0, 1000000)],
+        'presets': [('纯动态请求', [10000, 0, 0]), ('扫描整表', [10000, 600, 1]), ('缩小扫描', [10000, 6, 2])],
+        'formula': '每日读取或写入行数 = 动态请求数 × 单次平均读或写的行数。单次有多条查询时，先合计。',
+        'unit': '次', 'metric': '按此负载每天最多请求',
+        'rows': [
+            ('Workers 动态请求', 100000, '每天', '直接命中静态资源的请求可排除。若先调用 Worker，仍计动态请求。', 'https://developers.cloudflare.com/workers/platform/limits/'),
+            ('D1 读取行数', 5000000, '每天', '按实际扫描的行数统计。数据库只返回一行，也可能扫描整张表。', 'https://developers.cloudflare.com/d1/platform/pricing/'),
+            ('D1 写入行数', 100000, '每天', '插入、更新、删除都计入。修改带索引的列还可能增加索引写入。', 'https://developers.cloudflare.com/d1/platform/pricing/'),
+        ],
+        'hint': '只考虑这三项，假设账号额度全给本项目。UTC 零点（北京时间 08:00）重置。还需核对单次 CPU、存储和其他项目用量。',
+        'sections': [
+            ('一万次请求为什么能读掉六百万行？', [
+                '一张 600 行的表，每次请求都扫一遍。每天 10,000 次请求只占 Workers 日额度的 10%，但 D1 已经要读 6,000,000 行，超出 1,000,000 行。按每次 600 行，最多能完整处理 8,333 次。',
+                '如果通过缩小查询范围把每次扫描降到 6 行，日读数会变成 60,000 行。点“缩小扫描”可以看多一次索引写入对结果的影响。这是算例，具体变化需测量。',
+            ]),
+            ('怎样得到自己的读写行数？', [
+                '打开 D1 控制台的 Metrics → Row Metrics，选一个完整的 UTC 日。用当日行数除以同一时段的动态请求数，定时任务和其他项目要单独留预算。也可查看查询返回的 meta.rows_read 与 meta.rows_written。',
+                '免费计划触及每日读写上限后，继续查 D1 会报错。先核对最频繁的查询和索引，再考虑升级。存储总量另有 5 GB 上限，不能靠每日重置解决。',
+            ]),
+        ],
+        'sources': [('Workers 资源限制', 'https://developers.cloudflare.com/workers/platform/limits/'),
+                    ('D1 计量与超限行为', 'https://developers.cloudflare.com/d1/platform/pricing/'),
+                    ('静态资源计费', 'https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/')],
+        'related': ['cloudflare-pages-workers', 'prisma-postgres-free', 'cloudflare-workers-ai-free'],
+        'category': 'cloud_dev',
+    },
+    'speech-to-text': {
+        'calculator': 'transcription_hours',
+        'reviewed': '2026-12-14',
+        'short': '录音转文字', 'icon': 'audio',
+        'title': '语音转文字 API 免费时长计算器｜Gladia 与 AssemblyAI 对比',
+        'heading': '录音转文字，试用额度够转几期？',
+        'description': '按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。',
+        'teaser': '一笔试用能转几期播客？',
+        'intro': '只填录音长度和频率，不用上传文件。分别看录好再转、边说边转两种方式的时长预算。',
+        'inputs': [('每期时长', '分钟', 45, 1, 1440), ('每月期数', '期', 20, 1, 10000), ('预计使用', '个月', 12, 1, 12)],
+        'presets': [('每周播客', [60, 4, 12]), ('工作日会议', [45, 20, 12]), ('访谈存档', [90, 150, 1])],
+        'formula': '总时长 = 每期分钟数 × 每月期数 × 月数 ÷ 60。按单声道、全新额度、无额外功能估算。',
+        'unit': '小时', 'metric': '共需转写',
+        'rows': [
+            ('Gladia 录音转写', 294, '约 · 一年内', 'Solaria-3 异步转写。新账号获 €50，按每小时 €0.17 起估算。', 'https://www.gladia.io/pricing'),
+            ('Gladia 实时转写', 142, '约 · 一年内', 'Solaria-3 实时转写每小时 €0.35 起。与录音转写共用同一笔 €50。', 'https://www.gladia.io/pricing'),
+            ('AssemblyAI 录音转写', 185, '试用上限', '官网 FAQ 的预录音频上限。免信用卡，实际可用时长随模型和附加项变化。', 'https://www.assemblyai.com/pricing'),
+            ('AssemblyAI 实时转写', 333, '试用上限', '官网 FAQ 的流式上限。先查所选模型单价、语种和免费额度余额。', 'https://www.assemblyai.com/pricing'),
+        ],
+        'hint': '按各自官网列出的整小时试用量分别估算。同一平台两种模式不能相加，不按月重置。请在上传录音前确认授权和留存设置。',
+        'sections': [
+            ('每月 20 场会议，试用够一年吗？', [
+                '每次 45 分钟，一年 240 场，共 180 小时。按 Gladia 的 Solaria-3 起价，录好后再转约 €30.60，实时转约 €63。相同内容，只有前一种在 €50 之内。',
+                '如果只在开会时需要实时字幕，可保留部分预算。60 小时实时加 120 小时录音，按上述单价合计 €41.40。翻译等附加功能另算。',
+            ]),
+            ('录音能否交给云服务？', [
+                '先用一段取得授权、不含敏感内容的短录音试转。核对人名、数字、断句、说话人和字幕时间戳，再决定是否处理整批文件。',
+                'Gladia 免费档默认允许训练，官网说明可以在 Data retention 中退出，变更仅影响之后发送的音频。AssemblyAI 多声道模式按声道计时，双声道独立转写可能消耗双倍时长。不能上传的录音请留在本地。',
+            ]),
+        ],
+        'sources': [('Gladia 定价、有效期与数据设置', 'https://www.gladia.io/pricing'),
+                    ('AssemblyAI 试用上限与声道计费', 'https://www.assemblyai.com/pricing')],
+        'related': ['assemblyai-50', 'gladia-50eur', 'speechmatics-100'],
+        'category': 'media',
+    },
+}
