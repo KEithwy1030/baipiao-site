@@ -10,6 +10,8 @@ import os
 import subprocess
 import sys
 
+from guides import GUIDES
+
 sys.path.insert(0, "/home/hatch/workspace/custom-connectors/custom.legacy-github-pat/bin")
 from gh import call
 
@@ -25,7 +27,8 @@ FILES = ["README.md", "index.html", "data.json", "feed.xml",
          "other.html",
          "favicon.svg", "og-image.png", "icon-512.png",
          "dd81e904110b06ad64c3e685e72aa835.txt",
-         "scripts/generate.py", "scripts/publish.py"]
+         "scripts/generate.py", "scripts/guides.py", "scripts/publish.py"]
+FILES.extend(slug + ".html" for slug in GUIDES)
 
 
 def main():
