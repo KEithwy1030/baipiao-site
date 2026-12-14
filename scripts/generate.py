@@ -18,11 +18,17 @@ import datetime
 import email.utils
 import html
 import json
+import math
 import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import quote, urlparse
+
+try:
+    from .guides import GUIDES
+except ImportError:
+    from guides import GUIDES
 
 # 站地址. 2026-12-02 域名已买，切到 mianfeileida.com。
 SITE_URL = "https://mianfeileida.com"
@@ -270,7 +276,142 @@ def card_html(it, anchor=False):
     return h
 
 
+def guide_inputs_html(inputs):
+    return "".join(
+        '<label class="guide-input">' + esc(label) + ' <span>' + esc(unit)
+        + '</span><input type="number" min="' + str(low)
+        + '" max="' + str(high) + '" value="' + str(default)
+        + '" step="1" required data-guide-input></label>'
+        for label, unit, default, low, high in inputs)
+
+
+def guide_presets_html(presets):
+    return "".join('<button type="button" class="guide-preset" data-values="'
+                       + esc(",".join(map(str, values))) + '">' + esc(name)
+                       + '</button>' for name, values in presets)
+
+
+def guide_estimate(guide, values):
+    """Render the same default estimate that the browser updates after edits."""
+    def number(value):
+        return format(value, ",.2f").rstrip("0").rstrip(".")
+
+    results = []
+    if guide["calculator"] == "daily_request_capacity":
+        limits = [guide["rows"][0][1]] + [
+            row[1] / consumption if consumption else math.inf
+            for row, consumption in zip(guide["rows"][1:], values[1:])]
+        summary = "按此负载每天最多约 %s 次动态请求（当前输入 %s 次）。" % (
+            number(math.floor(min(limits))), number(values[0]))
+        for limit in limits:
+            if math.isinf(limit):
+                results.append("不消耗此项额度")
+            else:
+                results.append("最多 %s 次/天 · %s" % (
+                    number(math.floor(limit)),
+                    "在额度内" if values[0] <= limit else "超出额度"))
+    else:
+        demand = math.prod(values)
+        if guide["calculator"] == "transcription_hours":
+            demand /= 60
+            summary = "预计共需转写 %s 小时。" % number(demand)
+        else:
+            summary = "预计每月搜索 %s 次。" % number(demand)
+        for row in guide["rows"]:
+            quota = row[1]
+            results.append(("够用" if demand <= quota else "超出")
+                           + " · 用量 " + number(demand / quota * 100) + "%")
+    return summary, results
+
+
+def guide_rows_html(guide, results):
+    return "".join('<tr data-guide-row><th scope="row">' + esc(name)
+                   + '</th><td>' + format(quota, ",") + ' ' + esc(
+                       ("次", "行", "行")[i] if guide["calculator"] == "daily_request_capacity"
+                       else guide["unit"])
+                   + '<small>' + esc(period) + '</small></td><td data-result>'
+                   + esc(results[i]) + '</td><td>'
+                   + esc(note) + '</td><td><a data-guide-source href="' + esc(url)
+                   + '" target="_blank" rel="noopener">来源</a></td></tr>'
+                   for i, (name, quota, period, note, url) in enumerate(guide["rows"]))
+
+
+def guide_sections_html(sections):
+    return "".join('<h2>' + esc(title) + '</h2>' +
+                       "".join('<p>' + esc(p) + '</p>' for p in paragraphs)
+                       for title, paragraphs in sections)
+
+
+def guide_sources_html(sources):
+    return " · ".join('<a data-guide-source href="' + esc(url) + '" target="_blank" rel="noopener">'
+                         + esc(name) + '</a>' for name, url in sources)
+
+
+def related_offers_html(related):
+    if not related:
+        return '<p class="empty">当前数据没有匹配的相关机会。</p>'
+    return "".join('<article class="card"><h3><a data-guide-related href="/' + slug
+                       + '.html#offer-' + esc(item["id"]) + '">'
+                       + esc(item["name"]) + '</a></h3><p class="value">'
+                       + esc(item["value"]) + '</p><p class="meta">'
+                       + esc(item["cat"]) + ' · ' + esc(item["source_domain"])
+                       + '</p></article>' for item, slug in related)
+
+
+def guide_client_data(slug, guide):
+    return {"slug": slug, "calculator": guide["calculator"],
+            "unit": guide["unit"],
+            "rows": [{"name": row[0], "quota": row[1]}
+                       for row in guide["rows"]]}
+
+
+def guide_cards(guides):
+    return "".join('<article class="card"><h3><a data-guide-link="' + esc(slug) + '" href="/' + esc(slug)
+                       + '.html">' + esc(guide["heading"]) + '</a></h3>'
+                       + '<p class="value">' + esc(guide["teaser"])
+                       + '</p><p class="meta">' + esc(guide["short"])
+                       + ' · 更新于 ' + esc(guide["reviewed"]) + '</p></article>'
+                       for slug, guide in guides.items())
+
+
+def guide_nav(current=None):
+    return '<nav class="guide-nav" aria-label="实用指南">' + "".join(
+        '<a data-guide-link="' + esc(slug) + '" href="/' + esc(slug) + '.html"'
+        + (' aria-current="page"' if slug == current else '') + '>'
+        + esc(guide["short"]) + '计算器</a>' for slug, guide in GUIDES.items()) + '</nav>'
+
+
+def validate_guides():
+    for slug, guide in GUIDES.items():
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError("Invalid guide slug: " + slug)
+        datetime.date.fromisoformat(guide["reviewed"])
+        if guide["calculator"] not in (
+                "monthly_requests", "daily_request_capacity", "transcription_hours"):
+            raise ValueError("Unknown guide calculator: " + slug)
+        if len(guide["inputs"]) != 3:
+            raise ValueError("A guide calculator needs three inputs: " + slug)
+        for label, unit, default, low, high in guide["inputs"]:
+            if not all(type(value) is int for value in (default, low, high)) or not low <= default <= high:
+                raise ValueError("Invalid guide input range: " + slug)
+        for name, values in guide["presets"]:
+            if len(values) != len(guide["inputs"]) or any(
+                    type(value) is not int or not field[3] <= value <= field[4]
+                    for value, field in zip(values, guide["inputs"])):
+                raise ValueError("Invalid guide preset: " + slug)
+        if guide["calculator"] == "daily_request_capacity" and len(guide["rows"]) != 3:
+            raise ValueError("Daily capacity requires request, read and write quotas: " + slug)
+        for name, quota, period, note, url in guide["rows"]:
+            if not isinstance(quota, (int, float)) or not math.isfinite(quota) or quota <= 0:
+                raise ValueError("Invalid guide quota: " + slug)
+            if not is_http_url(url):
+                raise ValueError("Invalid guide source URL: " + slug)
+        if any(not is_http_url(url) for name, url in guide["sources"]):
+            raise ValueError("Invalid guide source URL: " + slug)
+
+
 def main():
+    validate_guides()
     data_path = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
         "~/workspace/baipiao/opportunities.json")
     out_dir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
@@ -386,6 +527,8 @@ def main():
     html_out = html_out.replace("__NEWTODAY__", newtoday)
     html_out = html_out.replace("__EXPIRINGSEC__", expsec)
     html_out = html_out.replace("__CHIPS__", chips)
+    html_out = html_out.replace("__GUIDES__", guide_cards(GUIDES))
+    html_out = html_out.replace("__GUIDE_NAV__", guide_nav())
     # 首页只直出最新 120 条控制体积；完整机会在分类页与 data.json。
     html_out = html_out.replace("__LIST__",
                                 "".join(card_html(i) for i in items[:120]))
@@ -457,6 +600,8 @@ def main():
         page = page.replace("__COUNT__", "共 %d 条" % len(lst))
         page = page.replace("__TOTAL__", str(len(lst)))
         page = page.replace("__OTHERS__", others)
+        page = page.replace("__GUIDES__", guide_cards(GUIDES))
+        page = page.replace("__GUIDE_NAV__", guide_nav())
         with open(os.path.join(out_dir, slug + ".html"), "w",
                   encoding="utf-8") as f:
             f.write(page)
@@ -466,6 +611,48 @@ def main():
     with open(os.path.join(out_dir, "standards.html"), "w",
               encoding="utf-8") as f:
         f.write(std)
+
+    item_by_id = {item["id"]: item for item in items}
+    for guide_slug, guide in GUIDES.items():
+        default_summary, default_results = guide_estimate(
+            guide, [field[2] for field in guide["inputs"]])
+        related = []
+        for item_id in guide["related"]:
+            item = item_by_id.get(item_id)
+            if item:
+                page_slug = item["category"] if item["category"] in CAT_PAGES else "other"
+                related.append((item, page_slug.replace("_", "-")))
+        page = GUIDE_TEMPLATE.replace("__SITE_URL__", SITE_URL)
+        replacements = {
+            "__GUIDE_SLUG__": esc(guide_slug),
+            "__GUIDE_TITLE__": esc(guide["title"]),
+            "__GUIDE_DESCRIPTION__": esc(guide["description"]),
+            "__GUIDE_HEADING__": esc(guide["heading"]),
+            "__GUIDE_INTRO__": esc(guide["intro"]),
+            "__GUIDE_REVIEWED__": esc(guide["reviewed"]),
+            "__GUIDE_INPUTS__": guide_inputs_html(guide["inputs"]),
+            "__GUIDE_PRESETS__": guide_presets_html(guide["presets"]),
+            "__GUIDE_FORMULA__": esc(guide["formula"]),
+            "__GUIDE_RESULT__": esc(default_summary),
+            "__GUIDE_ROWS__": guide_rows_html(guide, default_results),
+            "__GUIDE_HINT__": esc(guide["hint"]),
+            "__GUIDE_SECTIONS__": guide_sections_html(guide["sections"]),
+            "__GUIDE_SOURCES__": guide_sources_html(guide["sources"]),
+            "__GUIDE_RELATED__": related_offers_html(related),
+            "__GUIDE_DATA__": json_for_script(guide_client_data(guide_slug, guide)),
+            "__GUIDE_NAV__": guide_nav(guide_slug),
+            "__GUIDE_JSONLD__": json_for_script({
+                "@context": "https://schema.org", "@type": "WebPage",
+                "name": guide["title"], "description": guide["description"],
+                "url": SITE_URL + "/" + guide_slug + ".html",
+                "dateModified": guide["reviewed"], "inLanguage": "zh-CN",
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"},
+            }),
+        }
+        for token, value in replacements.items():
+            page = page.replace(token, value)
+        with open(os.path.join(out_dir, guide_slug + ".html"), "w", encoding="utf-8") as f:
+            f.write(page)
 
     # ---- robots.txt / sitemap.xml / llms.txt ----
     robots = ("User-agent: *\nAllow: /\n"
@@ -484,6 +671,9 @@ def main():
         urls.append((SITE_URL + "/" + c.replace("_", "-") + ".html",
                      today, "daily", "0.8"))
     urls.append((SITE_URL + "/standards.html", today, "weekly", "0.5"))
+    for guide_slug, guide in GUIDES.items():
+        urls.append((SITE_URL + "/" + guide_slug + ".html",
+                     guide["reviewed"], "weekly", "0.7"))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for loc, lm, cf, pr in urls:
@@ -505,6 +695,10 @@ def main():
         llms += ("- [%s](%s/%s.html): %d 条\n"
                  % (CAT_LABELS[c], SITE_URL, c.replace("_", "-"),
                     len(cat_items[c])))
+    llms += "## 实用指南\n"
+    for guide_slug, guide in GUIDES.items():
+        llms += "- [%s](%s/%s.html): %s\n" % (
+            guide["heading"], SITE_URL, guide_slug, guide["description"])
     llms += ("## 页面\n- [首页](%s/)\n- [收录标准](%s/standards.html)\n"
              "- [RSS 订阅](%s/feed.xml)\n"
              "- [数据](%s/data.json)\n"
@@ -512,9 +706,9 @@ def main():
     with open(os.path.join(out_dir, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms)
     print("generated: %d items, %d no-card, %d expiring<48h, %d fresh today, "
-          "%d cat pages, %d internal fields omitted -> %s"
+          "%d cat pages, %d guides, %d internal fields omitted -> %s"
           % (meta["total"], meta["nocard"], meta["expiring"],
-             len(fresh), len(page_ids), redacted_fields, out_dir))
+             len(fresh), len(page_ids), len(GUIDES), redacted_fields, out_dir))
 
 
 CSS = """:root{--bg:#F7F6F2;--card:#fff;--ink:#17181A;--body:#3A3D42;--secondary:#5B5F66;--meta:#6B7280;--line:#E5E2DA;--brand:#0F4C5C;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E6F4EF;--amber:#B45309;--amber-bg:#FEF3C7;--red:#B42318;--red-bg:#FEF3F2}
@@ -538,6 +732,9 @@ h2{font-size:19px;margin:32px 0 16px;border-left:4px solid var(--brand);padding-
 .chips::-webkit-scrollbar{display:none}
 .chip{display:inline-flex;align-items:center;flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none}
 .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.guide-nav a{display:inline-block;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;text-decoration:none}
+.guide-nav a:hover,.guide-nav a[aria-current="page"]{border-color:var(--brand);background:var(--cta-bg)}
 .toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .pill{height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
 .pill.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk);font-weight:600}
@@ -635,6 +832,11 @@ function paint(){
 }
 document.getElementById('q').addEventListener('input',function(){reset();});
 document.addEventListener('click',function(event){
+  var guideLink=event.target.closest('[data-guide-link]');
+  if(guideLink&&typeof gtag==='function'){
+    gtag('event','guide_open',{guide_id:guideLink.dataset.guideLink});
+    return;
+  }
   var share=event.target.closest('.share');
   if(share){
     var shareData={title:share.dataset.shareTitle,url:share.dataset.shareUrl};
@@ -689,6 +891,8 @@ apply();
 if(fragmentTarget) window.setTimeout(function(){fragmentTarget.scrollIntoView();},0);
 """
 
+REQUEST_LOG_JS = """(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();"""
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -721,6 +925,7 @@ TEMPLATE = """<!DOCTYPE html>
 <div class="wrap">
 <h1>免费试用、限时免费、免费额度与创业扶持</h1>
 <p class="fresh">今日新增 <b>__FRESH__</b> 条 · <b>__EXPIRING__</b> 条 48 小时内到期 · 条目标注来源与核实口径 · 数据截至 __UPDATED__ · <a href="/feed.xml">订阅更新</a></p>
+__GUIDE_NAV__
 <div class="chips" id="chips">__CHIPS__</div>
 <div class="toggles">
 <button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
@@ -733,6 +938,8 @@ __EXPIRINGSEC__
 <div class="grid" id="list">__LIST__</div>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
 <button class="more" id="more" type="button">加载更多</button>
+<h2>实用指南与计算器</h2>
+<div class="grid">__GUIDES__</div>
 <footer>
 <p>每天早晚更新。条目标注来源和核实口径，领取前请核对官网规则；要身份证、要银行卡的活动不收录。本站不挂广告，不放邀请码和推广链接。</p>
 <p><a href="/feed.xml">RSS 订阅</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报告过期或错误</a> · 数据仅供参考，额度与规则以来源页面为准。</p>
@@ -740,7 +947,7 @@ __EXPIRINGSEC__
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
 <script>""" + JS + """</script>
-<script>(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+<script>""" + REQUEST_LOG_JS + """</script>
 </body>
 </html>
 """
@@ -778,6 +985,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <h1>__SEO_HEADING__</h1>
 <p class="sub">__ANSWER__</p>
 <p class="fresh">数据截至 __UPDATED__ · 每天早晚更新</p>
+__GUIDE_NAV__
 <div class="toggles">
 <button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
 <button class="pill" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button>
@@ -786,6 +994,8 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <div class="grid" id="list">__LIST__</div>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
 <button class="more" id="more" type="button">加载更多</button>
+<h2>实用指南与计算器</h2>
+<div class="grid">__GUIDES__</div>
 <div class="faq">
 <h2>常见问题</h2>
 __FAQ__
@@ -798,7 +1008,7 @@ __FAQ__
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
 <script>""" + JS + """</script>
-<script>(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+<script>""" + REQUEST_LOG_JS + """</script>
 </body>
 </html>
 """
@@ -848,7 +1058,178 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <p>本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
 </footer>
 </div>
-<script>(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+<script>""" + REQUEST_LOG_JS + """</script>
+</body>
+</html>
+"""
+
+GUIDE_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__GUIDE_TITLE__</title>
+<meta name="description" content="__GUIDE_DESCRIPTION__">
+<link rel="canonical" href="__SITE_URL__/__GUIDE_SLUG__.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="__GUIDE_TITLE__">
+<meta property="og:description" content="__GUIDE_DESCRIPTION__">
+<meta property="og:url" content="__SITE_URL__/__GUIDE_SLUG__.html">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
+<link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<script type="application/ld+json">__GUIDE_JSONLD__</script>
+<style>""" + CSS + """
+.guide-page{max-width:900px}
+.guide-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.guide-input{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.guide-input span{font-size:12px;color:var(--meta);font-weight:400}
+.guide-input input{height:44px;padding:0 12px;border:1px solid #C9C4B8;border-radius:8px;font:inherit;background:white}
+.guide-presets{display:flex;flex-wrap:wrap;gap:8px}
+.guide-preset,.guide-share{min-height:42px;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+.guide-preset:hover,.guide-share:hover{border-color:var(--brand);color:var(--brand)}
+.guide-result{margin:16px 0;padding:14px 16px;background:var(--cta-bg);border-left:4px solid var(--cta);border-radius:8px;font-size:18px;font-weight:700}
+.guide-input input:focus-visible,.guide-share:focus-visible,.guide-preset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.guide-input input[aria-invalid="true"]{border-color:var(--red)}
+.guide-share-url{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px}
+.guide-share-url[hidden]{display:none}
+.guide-table tr.over-budget td[data-result]{color:var(--red);font-weight:600}
+.guide-formula,.guide-hint{padding:12px 14px;background:white;border:1px solid var(--line);border-radius:8px;color:var(--body)}
+.guide-table-wrap{overflow-x:auto;margin-top:16px}
+.guide-table{width:100%;border-collapse:collapse;background:white;font-size:14px}
+.guide-table th,.guide-table td{padding:10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.guide-table small{display:block;color:var(--meta);font-weight:400}
+.guide-article{margin-top:32px}
+.guide-article p{color:var(--body);line-height:1.8}
+.guide-links{line-height:2}
+@media(max-width:600px){.guide-table{min-width:700px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a></div></div>
+<main class="wrap guide-page">
+<p class="fresh"><a href="/">← 免费雷达首页</a> · <a href="/__GUIDE_SLUG__.html">实用指南</a> · 数据复核于 __GUIDE_REVIEWED__</p>
+__GUIDE_NAV__
+<h1>__GUIDE_HEADING__</h1>
+<p class="sub">__GUIDE_INTRO__</p>
+<section aria-labelledby="calc-title">
+<h2 id="calc-title">按你的用量估算</h2>
+<div class="guide-inputs">__GUIDE_INPUTS__</div>
+<div class="guide-presets" aria-label="常见用量预设">__GUIDE_PRESETS__</div>
+<p class="guide-result" id="guide-result" aria-live="polite">__GUIDE_RESULT__</p>
+<noscript><p>以上按默认输入估算。修改用量或分享计算结果需要启用 JavaScript。</p></noscript>
+<button class="guide-share" id="guide-share" type="button">复制当前计算链接</button>
+<input class="guide-share-url" id="guide-share-url" type="text" readonly hidden aria-label="当前计算的分享链接">
+<p id="guide-share-status" role="status"></p>
+<p class="guide-formula"><strong>计算口径：</strong>__GUIDE_FORMULA__</p>
+<div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">服务</th><th scope="col">免费额度与周期</th><th scope="col">按当前用量估算</th><th scope="col">规则说明</th><th scope="col">来源</th></tr></thead>
+<tbody>__GUIDE_ROWS__</tbody></table></div>
+<p class="guide-hint">__GUIDE_HINT__</p>
+</section>
+<article class="guide-article">__GUIDE_SECTIONS__</article>
+<section><h2>相关免费机会</h2><div class="grid">__GUIDE_RELATED__</div></section>
+<section><h2>来源</h2><p class="guide-links">__GUIDE_SOURCES__</p></section>
+<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards.html">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
+</main>
+<script type="application/json" id="guide-config">__GUIDE_DATA__</script>
+<script>
+(function(){
+  var cfg=JSON.parse(document.getElementById('guide-config').textContent);
+  var fields=Array.prototype.slice.call(document.querySelectorAll('[data-guide-input]'));
+  var rows=Array.prototype.slice.call(document.querySelectorAll('[data-guide-row]'));
+  var result=document.getElementById('guide-result');
+  var shareButton=document.getElementById('guide-share');
+  var shareField=document.getElementById('guide-share-url');
+  var shareStatus=document.getElementById('guide-share-status');
+  var formatter=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
+  function track(name,props){if(typeof gtag==='function')gtag('event',name,Object.assign({guide_id:cfg.slug},props||{}));}
+  function values(){
+    var valid=true;
+    var numbers=fields.map(function(field){
+      var n=Number(field.value);
+      var ok=field.value!==''&&Number.isSafeInteger(n)&&n>=Number(field.min)&&n<=Number(field.max);
+      field.setAttribute('aria-invalid',String(!ok));
+      if(!ok)valid=false;
+      return n;
+    });
+    return valid?numbers:null;
+  }
+  function update(writeHash){
+    var v=values(), demand, limits=[];
+    shareField.hidden=true;
+    shareStatus.textContent='';
+    shareButton.disabled=!v;
+    if(!v){
+      result.textContent='请为每项输入范围内的整数。';
+      rows.forEach(function(row){row.querySelector('[data-result]').textContent='等待有效输入';row.classList.remove('over-budget');});
+      return false;
+    }
+    if(cfg.calculator==='monthly_requests'){demand=v[0]*v[1]*v[2];result.textContent='预计每月搜索 '+formatter.format(demand)+' 次。';}
+    else if(cfg.calculator==='transcription_hours'){demand=v[0]*v[1]*v[2]/60;result.textContent='预计共需转写 '+formatter.format(demand)+' 小时。';}
+    else{
+      demand=v[0];
+      limits=cfg.rows.map(function(row,i){if(i===0)return row.quota;if(i===1)return v[1]>0?row.quota/v[1]:Infinity;return v[2]>0?row.quota/v[2]:Infinity;});
+      var maxRequests=Math.floor(Math.min.apply(Math,limits));
+      result.textContent='按此负载每天最多约 '+formatter.format(maxRequests)+' 次动态请求（当前输入 '+formatter.format(demand)+' 次）。';
+    }
+    rows.forEach(function(row,i){
+      var out=row.querySelector('[data-result]'), quota=cfg.rows[i].quota;
+      if(cfg.calculator==='daily_request_capacity'){
+        var cap=limits[i];
+        out.textContent=Number.isFinite(cap)?'最多 '+formatter.format(Math.floor(cap))+' 次/天 · '+(demand<=cap?'在额度内':'超出额度'):'不消耗此项额度';
+        row.classList.toggle('over-budget',demand>cap);
+      }else{
+        var pct=demand/quota*100;
+        out.textContent=(demand<=quota?'够用':'超出')+' · 用量 '+formatter.format(pct)+'%';
+        row.classList.toggle('over-budget',demand>quota);
+      }
+    });
+    if(writeHash){history.replaceState(null,'',location.pathname+location.search+'#v='+v.join(','));}
+    return true;
+  }
+  fields.forEach(function(field){
+    field.addEventListener('input',function(){update(true);});
+    field.addEventListener('change',function(){if(values())track('guide_calculate');});
+  });
+  document.querySelectorAll('.guide-preset').forEach(function(button){button.addEventListener('click',function(){
+    button.dataset.values.split(',').forEach(function(value,i){fields[i].value=value;});
+    if(update(true)){track('guide_preset_click',{preset:button.textContent});track('guide_calculate');}
+  });});
+  shareButton.addEventListener('click',function(){
+    if(!update(true))return;
+    var url=new URL(document.querySelector('link[rel="canonical"]').href);
+    url.hash='v='+values().join(',');
+    function manualCopy(){shareField.value=url.href;shareField.hidden=false;shareField.focus();shareField.select();shareStatus.textContent='请复制下方链接。';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url.href).then(function(){shareStatus.textContent='链接已复制，打开后会恢复这组用量。';}).catch(manualCopy);
+    }else{manualCopy();}
+    track('guide_share_click');
+  });
+  document.addEventListener('click',function(event){
+    var guideLink=event.target.closest('[data-guide-link]');
+    if(guideLink){track('guide_open',{guide_id:guideLink.dataset.guideLink});return;}
+    if(event.target.closest('a[href="/feed.xml"]')){track('rss_feed_open');return;}
+    var link=event.target.closest('[data-guide-source],[data-guide-related]');
+    if(link)track(link.hasAttribute('data-guide-related')?'guide_related_click':'guide_source_click',{destination_domain:new URL(link.href).hostname});
+  });
+  function restoreShared(){
+    if(location.hash.indexOf('#v=')!==0)return;
+    var fragment=location.hash.slice(3);
+    if(!/^[0-9]+(,[0-9]+){2}$/.test(fragment))return;
+    var shared=fragment.split(',').map(Number);
+    if(shared.some(function(n,i){return !Number.isSafeInteger(n)||n<Number(fields[i].min)||n>Number(fields[i].max);}))return;
+    shared.forEach(function(n,i){fields[i].value=n;});
+  }
+  window.addEventListener('hashchange',function(){restoreShared();update(false);});
+  restoreShared();
+  update(false);
+})();
+</script>
+<script>""" + REQUEST_LOG_JS + """</script>
 </body>
 </html>
 """
