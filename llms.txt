@@ -3,7 +3,7 @@
 ## 今日新上
 - [Jarvis 公益站：首签 $300 + 每天签到 $300 起，GPT-6.3 Astra 每天另送 $100 额度](https://jarvisai.to/register): 首签 $300，每日签到 $300–$420，Astra 每日额度 $100
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 162 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 160 条
 - [创业额度](https://mianfeileida.com/startup.html): 83 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 32 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 41 条
@@ -13,6 +13,7 @@
 - [政府补贴](https://mianfeileida.com/subsidy.html): 7 条
 - [学生](https://mianfeileida.com/student.html): 6 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub.html): 24 条
+- [其他分类](https://mianfeileida.com/other.html): 32 条
 ## 页面
 - [首页](https://mianfeileida.com/)
 - [收录标准](https://mianfeileida.com/standards.html)
