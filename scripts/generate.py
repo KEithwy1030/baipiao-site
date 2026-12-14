@@ -34,6 +34,7 @@ CAT_LABELS = {
     "referral": "邀请福利", "saas": "SaaS 工具", "small": "小羊毛",
     "startup": "创业额度", "student": "学生", "subsidy": "政府补贴",
     "travel": "出行旅游", "cheap_sub": "便宜订阅",
+    "other": "其他分类",
 }
 # 只给条数够的分类做单页,太薄的页不做(2-3 条的页搜不到也留不住人)
 # 2026-12-02 老k点头并组：免费档并进 AI 额度，AI 政策并进创业额度。
@@ -44,7 +45,22 @@ CAT_PAGES = ["ai_credits", "startup", "contest", "cloud_dev", "media",
 
 
 def esc(s):
-    return html.escape(str(s or ""), quote=True)
+    return html.escape("" if s is None else str(s), quote=True)
+
+
+def json_for_script(value):
+    """Serialize JSON safely inside an HTML script element."""
+    return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def is_http_url(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = urlparse(value)
+    except (TypeError, ValueError):
+        return False
+    return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
 
 
 def source_domain(url):
@@ -58,7 +74,7 @@ def source_domain(url):
 
 
 def expiry_info(it, updated):
-    """返回 (显示文字, 样式类). 样式: soon=48 小时内, today=今天到期, ''=普通."""
+    """返回截止显示文案和样式类。"""
     dl = it.get("deadline")
     if dl:
         try:
@@ -67,13 +83,17 @@ def expiry_info(it, updated):
             dt = None
         if dt is not None:
             if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=datetime.timezone(
+                dt = dt.replace(tzinfo=updated.tzinfo or datetime.timezone(
                     datetime.timedelta(hours=8)))
+            elif updated.tzinfo is not None:
+                dt = dt.astimezone(updated.tzinfo)
             secs = (dt - updated).total_seconds()
             if secs <= 0:
-                return ("已过期", "today")
-            if secs <= 24 * 3600:
+                return ("已过期", "expired")
+            if dt.date() == updated.date():
                 return ("今天截止", "today")
+            if secs <= 24 * 3600:
+                return ("剩不到 24 小时", "today")
             if secs <= 48 * 3600:
                 return ("剩不到 2 天", "soon")
             days = int(secs // 86400)
@@ -131,11 +151,20 @@ def main():
         d = json.load(f)
 
     updated = datetime.datetime.fromisoformat(d["updated_at"])
+    if updated.tzinfo is None:
+        updated = updated.replace(tzinfo=datetime.timezone(
+            datetime.timedelta(hours=8)))
     today = updated.strftime("%Y-%m-%d")
     items = []
-    for it in d["items"]:
+    for index, it in enumerate(d["items"]):
+        source_url = it.get("source_url", "")
+        if not is_http_url(source_url):
+            print("WARN skip items[%d] bad source_url: %r" % (index, source_url))
+            continue
         cat = CAT_MERGE.get(it.get("category", ""), it.get("category", ""))
         ex_text, ex_cls = expiry_info(it, updated)
+        if ex_cls == "expired":
+            continue
         items.append({
             "id": it.get("id", ""), "name": it.get("name", ""),
             "value": it.get("value", ""), "what": it.get("what", ""),
@@ -149,8 +178,8 @@ def main():
             "expiry_text": ex_text, "expiry_cls": ex_cls,
             "expiring": ex_cls in ("soon", "today"),
             "needs_card": bool(it.get("needs_card")),
-            "source_url": it.get("source_url", ""),
-            "source_domain": source_domain(it.get("source_url", "")),
+            "source_url": source_url,
+            "source_domain": source_domain(source_url),
             "verified_label": it.get("verified_label", ""),
             "added_at": it.get("added_at", ""),
         })
@@ -182,6 +211,7 @@ def main():
     payload = {"meta": meta, "cats": [[a, b] for a, b in cats],
                "items": items, "claimed": claimed, "pending": pending}
 
+    os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "data.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
 
@@ -191,6 +221,8 @@ def main():
     cat_items = {}
     for c in CAT_PAGES:
         cat_items[c] = [i for i in items if i["category"] == c]
+    cat_items["other"] = [i for i in items if i["category"] not in CAT_PAGES]
+    page_ids = CAT_PAGES + ["other"]
 
     # ---- 首页 ----
     if fresh:
@@ -213,10 +245,12 @@ def main():
             + '</div>' for c in claimed)
     else:
         claimed_html = '<p class="empty">暂无</p>'
-    # 首页筛选只留 5 个单页组；小类的东西还在列表里，搜得到、看得到
+    # 首页只放主分类筛选，小类通过“其他分类”页查看。
     chips = ('<button class="chip on" data-c="all" type="button">全部</button>'
              + "".join('<button class="chip" data-c="' + c + '" type="button">'
-                       + esc(CAT_LABELS[c]) + '</button>' for c in CAT_PAGES))
+                       + esc(CAT_LABELS[c]) + '</button>' for c in CAT_PAGES)
+             + '<a class="chip" href="/other.html">其他分类（%d）</a>'
+             % len(cat_items["other"]))
     top = fresh if fresh else items[:10]
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/",
@@ -232,21 +266,22 @@ def main():
     html_out = html_out.replace("__EXPIRING__", str(meta["expiring"]))
     html_out = html_out.replace("__FRESH__", str(len(fresh)))
     html_out = html_out.replace("__JSONLD__",
-                                json.dumps(jsonld, ensure_ascii=False))
+                                json_for_script(jsonld))
     html_out = html_out.replace("__NEWTODAY__", newtoday)
     html_out = html_out.replace("__EXPIRINGSEC__", expsec)
     html_out = html_out.replace("__CLAIMED__", claimed_html)
     html_out = html_out.replace("__CHIPS__", chips)
-    # 首页只直出最新 120 条控体积(全量 377 条时首页 561KB);全量在分类页与 data.json
+    # 首页只直出最新 120 条控制体积；完整机会在分类页与 data.json。
     html_out = html_out.replace("__LIST__",
                                 "".join(card_html(i) for i in items[:120]))
     html_out = html_out.replace(
         "__COUNT__", "共 %d 条 · 首页显示最新 120 条，全部见上方分类页" % len(items))
+    html_out = html_out.replace("__TOTAL__", str(len(items)))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_out)
 
     # ---- 分类页 ----
-    for c in CAT_PAGES:
+    for c in page_ids:
         lst = cat_items[c]
         slug = c.replace("_", "-")
         label = CAT_LABELS[c]
@@ -264,7 +299,7 @@ def main():
              ("今天新上 %d 条，都在下面列着。" % fr) if fr else
              "今天暂无新上，明天再来；每天早晚各更新一次。"),
             ("快到期的%s有几条？" % label,
-             ("%d 条 48 小时内到期，标着“剩不到 2 天”或“今天截止”的先领。" % ex)
+             ("%d 条 48 小时内到期，标着“剩不到 24 小时”“剩不到 2 天”或“今天截止”的先领。" % ex)
              if ex else "目前没有 48 小时内到期的。"),
         ]
         page_ld = {"@context": "https://schema.org", "@graph": [
@@ -285,7 +320,7 @@ def main():
                            for q, a in faqs)
         others = " · ".join(
             '<a href="' + o.replace("_", "-") + '.html">' + CAT_LABELS[o] + '</a>'
-            for o in CAT_PAGES if o != c)
+            for o in page_ids if o != c)
         page = CAT_TEMPLATE.replace("__SITE_URL__", SITE_URL)
         page = page.replace("__SLUG__", slug)
         page = page.replace("__LABEL__", esc(label))
@@ -293,11 +328,12 @@ def main():
         page = page.replace("__DESC__", esc(answer))
         page = page.replace("__UPDATED__", esc(meta["updated_label"]))
         page = page.replace("__JSONLD__",
-                            json.dumps(page_ld, ensure_ascii=False))
+                            json_for_script(page_ld))
         page = page.replace("__FAQ__", faq_html)
         page = page.replace("__LIST__",
                             "".join(card_html(i) for i in lst))
         page = page.replace("__COUNT__", "共 %d 条" % len(lst))
+        page = page.replace("__TOTAL__", str(len(lst)))
         page = page.replace("__OTHERS__", others)
         with open(os.path.join(out_dir, slug + ".html"), "w",
                   encoding="utf-8") as f:
@@ -322,7 +358,7 @@ def main():
     with open(os.path.join(out_dir, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
     urls = [(SITE_URL + "/", today, "daily", "1.0")]
-    for c in CAT_PAGES:
+    for c in page_ids:
         urls.append((SITE_URL + "/" + c.replace("_", "-") + ".html",
                      today, "daily", "0.8"))
     urls.append((SITE_URL + "/standards.html", today, "weekly", "0.5"))
@@ -344,7 +380,7 @@ def main():
             llms += "- [%s](%s): %s\n" % (i["name"], i["source_url"],
                                            i["value"] or i["what"])
     llms += "## 分类\n"
-    for c in CAT_PAGES:
+    for c in page_ids:
         llms += ("- [%s](%s/%s.html): %d 条\n"
                  % (CAT_LABELS[c], SITE_URL, c.replace("_", "-"),
                     len(cat_items[c])))
@@ -356,7 +392,7 @@ def main():
     print("generated: %d items, %d no-card, %d expiring<48h, %d claimed, "
           "%d fresh today, %d cat pages -> %s"
           % (meta["total"], meta["nocard"], meta["expiring"],
-             meta["claimed_n"], len(fresh), len(CAT_PAGES), out_dir))
+             meta["claimed_n"], len(fresh), len(page_ids), out_dir))
 
 
 CSS = """:root{--bg:#F7F6F2;--card:#fff;--ink:#17181A;--body:#3A3D42;--secondary:#5B5F66;--meta:#6B7280;--line:#E5E2DA;--brand:#0F4C5C;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E6F4EF;--amber:#B45309;--amber-bg:#FEF3C7;--red:#B42318;--red-bg:#FEF3F2}
@@ -378,7 +414,7 @@ h1{margin:24px 0 0;font-size:24px;line-height:1.4}
 h2{font-size:19px;margin:32px 0 16px;border-left:4px solid var(--brand);padding-left:10px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.chip{display:inline-flex;align-items:center;flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none}
 .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .pill{height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
@@ -465,7 +501,12 @@ function paint(){
   cards.forEach(function(el){el.style.display='none';});
   vis.forEach(function(el,i){ if(i<shown) el.style.display=''; });
   var cnt=document.getElementById('count');
-  if(cnt) cnt.textContent='共 '+vis.length+' 条'+(vis.length>shown?'（已显示 '+Math.min(shown,vis.length)+' 条）':'');
+  if(cnt){
+    var total=Number(cnt.dataset.total||cards.length);
+    var scope=cards.length;
+    cnt.textContent=(total>scope?'全站 '+total+' 条；首页仅检索最新 '+scope+' 条，匹配 '+vis.length+' 条':'共 '+vis.length+' 条')
+      +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
+  }
   var nr=document.getElementById('noresult');
   if(nr) nr.style.display = vis.length===0 ? '' : 'none';
   var more=document.getElementById('more');
@@ -519,7 +560,7 @@ TEMPLATE = """<!DOCTYPE html>
 __NEWTODAY__
 __EXPIRINGSEC__
 <h2>全部机会</h2>
-<div class="count" id="count">__COUNT__</div>
+<div class="count" id="count" data-total="__TOTAL__">__COUNT__</div>
 <div class="grid" id="list">__LIST__</div>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
 <button class="more" id="more" type="button">加载更多</button>
@@ -573,7 +614,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
 <button class="pill" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button>
 </div>
-<div class="count" id="count">__COUNT__</div>
+<div class="count" id="count" data-total="__TOTAL__">__COUNT__</div>
 <div class="grid" id="list">__LIST__</div>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
 <button class="more" id="more" type="button">加载更多</button>
