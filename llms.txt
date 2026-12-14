@@ -1,18 +1,58 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
+- [A7s 免费网站分析：5 站/10 万 PV，含 AI 爬虫拆分](https://a7s.ai/): $0 常驻免费档
+- [AgentRouter 公益站：注册送额度 + 每日签到 $25（口径不一）](https://github.com/ttys0102/ai-coding-free-sites): 注册约 $75–100，每日签到 $25
+- [Algolia 创业计划：最高 $10,000 搜索额度（12 个月）](https://www.algolia.com/policies/startup-program-terms): 最高 $10,000
+- [Apple Music 学生 $6.99/月（约 ¥47，含 Apple TV）](https://offers.applemusic.apple/student-offer): $6.99/月，首月免费
+- [BEACON.HOST 永久免费托管：无限静态站 + 25 Workers](https://www.nodeseek.com/post-1088062-1): $0 永久免费
+- [Browserbase 免费档：1 浏览器小时/月 + 1,000 Search + 1,000 Fetch](https://www.browserbase.com/pricing): $0 常驻免费档
+- [BytePlus V-Start 创业计划：$2,000 无门槛模型额度 + 最高 $100,000](https://thegrantindex.com/g/byteplus-v-start-ai-startups-accelerator): $2,000 起，最高 $100,000
+- [ChatGPT Go 低价区：印尼约 ¥27/月，印度约 ¥29/月](https://aimap.page/en/models/subscriptions/global/chatgpt-go/): 印尼 Rp 75,000/月起
+- [Composio 创业计划：Pro 免费 6 个月（2,000+ 工具集成）](https://composio.dev/startups): Pro 6 个月（标价 $29/月）
+- [FlatInbox 自有域名免费企业邮箱：不限人数，10GB](https://flatinbox.com/): $0 常驻免费档
+- [ForgeHacks 2026 年 12 月赛（学生限定）：参赛领 $100 Momen credits](https://forgehacks-december-2026.devpost.com/): 总奖 $29,961+（多为非现金）
+- [Freestyle 免费 VM：每月 200 vCPU 小时 + 400 GiB 内存小时](https://www.freestyle.sh/docs/vms/pricing-and-limits): $0/月常驻免费档
+- [GameArtAI 公益站：注册送 50 + 每日签到 50，gpt-6.1-sol 0.01x](https://gameartai.top): 注册 50 + 签到 50/天（0.01x 倍率）
+- [Google AI Plus $4.99/月（约 ¥33/月）：最便宜正规 Gemini 付费档](https://one.google.com/about/google-ai-plans/): $4.99/月
+- [Grafana Cloud 免费档：10k series + 各 50GB 日志/链路](https://grafana.com/pricing/): $0 长期免费档
 - [Jarvis 公益站：首签 $300 + 每天签到 $300 起，GPT-6.3 Astra 每天另送 $100 额度](https://jarvisai.to/register): 首签 $300，每日签到 $300–$420，Astra 每日额度 $100
+- [Keenable 创业计划：一次性 $5,000 搜索 API 额度（6 个月）](https://thegrantindex.com/g/keenable-ai-startups-program): $5,000（约 125 万次搜索）
+- [Landbase 新账号：1,000 credits 做 B2B 客户开发（免绑卡）](https://www.landbase.com/blog/builtwith-alternatives): 1,000 credits
+- [Microsoft 365 Personal 学生半价 $4.99/月（约 ¥33，含 Copilot）](https://www.microsoft.com/en-my/microsoft-365/college-student-pricing): $4.99/月（原价 $9.99）
+- [Mistral Vibe Pro 学生价 $5.99/月（约 ¥40/月）](https://fruitpunch.ai/review/mistral-vibe-formerly-le-chat): $5.99/月（原价 $14.99）
+- [Nace.AI/Drex 注册送 $5 + 每月 $5（不结转）](https://console.nace.ai/docs/drex/reference/pricing): $5 + $5/月
+- [OpenMinds 公益站：每天 $200 额度（0 点重置），用得多最高升 $500/天](https://openminds.one): 每日 $200，最高 $500/天
+- [Penguin Go：注册送 ¥50 + 每日签到 ¥100 Gemini 额度](https://go.penguin.ooo/): 注册 ¥50，签到 ¥100/天（Gemini 专用）
+- [PlanVortex 社媒发布 API 免费档：2 账号无限发帖](https://planvortex.com/): $0 永久免费档
+- [Revecto HTML 转 PDF API 免费档：500 份/月](https://revecto.dev/): $0 常驻免费档
+- [Runable 免费档：每天 1,500 credits 做网站/幻灯片/报告](https://runable.com/blogs/runable-2-0-agent): 每天 1,500 credits
+- [Ryze Hacks 2026（学生限定）：参赛每人 $130 Momen credit](https://ryzehacks.devpost.com/): 总奖 $3,260+（多为非现金）
+- [Sentry 创业计划：最高 $5,000 额度（1 年）](https://reconscribe.com/free-credits/startups/#p-algolia-startup-program): 最高 $5,000
+- [SoftBank/Y!mobile/LINEMO 用户 Perplexity Pro 前 6 个月免费](https://madeinjapan.dev/guides/ai-subscriptions-comparison-us-japan/): 6 个月免费，之后 ¥2,950/月
+- [Solta 免费发站：AI 生成页面一键发公开链接，2 个在线站](https://solta.now/): $0 常驻免费档
+- [SpecStream 搜索 API 新账号送 $2（约 2,000 次搜索）](https://specstream.ai/migrate/you): $2 一次性
+- [Speechmatics 创业计划：最高 $50,000 语音用量额度](https://thegrantindex.com/g/speechmatics-startup-program): 最高 $50,000
+- [Spotify Premium 新人 3 个月 $0（美区，12-31 前开通）](https://www.spotify.com/us/premium/): 3 个月 $0，之后 $12.99/月
+- [Steel 新账号：一次性 $30 credits（约 300 浏览器小时，90 天）](https://steel.dev/docs/platform/pricing): $30 一次性
+- [Verizon 套餐附带 Google AI Pro：前 6 个月免费，之后 $10/月](https://www.verizon.com/digital/nsa/nos/ui/products/producthub/newpdp/googleaipro_perk): 6 个月免费，之后 $10/月
+- [ZZ 公益站：Linux.do 登录送 5 额度 + 每日签到](https://linux.do/t/topic/3292295?tl=en): 注册 5 + 签到（数额未写）
+- [keyruo 公益站：Linux.do 登录注册送 100 额度，gpt-6.3-astra 可用](https://linux.do/t/topic/3353826): 注册送 100，抽奖 20 位×300（12-18 截止）
+- [创想云「造物有光2026」评选：年度最佳最高 ¥10,000 现金](https://www.zcool.com.cn/work/ZNzQ0OTIzMjA=.html): 最高 ¥10,000 + 30 台 3D 打印机
+- [星驰API公益站：注册领 1000 元兑换码 + 每日签到送额度](https://xingchiapi.com): 注册 1000 元兑换码，签到另送
+- [购机附带 Google AI Pro 6 个月免费（Pixel 11 Pro / Galaxy 新机）](https://support.google.com/gemini/answer/13529884?hl=en-GB): 6 个月免费，之后 $19.99/月
+- [魔搭魔粒体系：开发者每日领 250 魔粒换免费算力](https://finance.sina.com.cn/jjxw/2026-12-13/doc-inkcypvh4617067.shtml): 每日 250 魔粒
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 160 条
-- [创业额度](https://mianfeileida.com/startup.html): 83 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 32 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 41 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 177 条
+- [创业额度](https://mianfeileida.com/startup.html): 89 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 35 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 44 条
 - [影视媒体](https://mianfeileida.com/media.html): 14 条
 - [创作者](https://mianfeileida.com/creator.html): 8 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 10 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 12 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 7 条
 - [学生](https://mianfeileida.com/student.html): 6 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 24 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 33 条
 - [其他分类](https://mianfeileida.com/other.html): 32 条
 ## 页面
 - [首页](https://mianfeileida.com/)
