@@ -58,6 +58,10 @@
 - [学生](https://mianfeileida.com/student.html): 6 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub.html): 34 条
 - [其他分类](https://mianfeileida.com/other.html): 33 条
+## 实用指南
+- [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
+- [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
+- [录音转文字，试用额度够转几期？](https://mianfeileida.com/speech-to-text.html): 按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。
 ## 页面
 - [首页](https://mianfeileida.com/)
 - [收录标准](https://mianfeileida.com/standards.html)
