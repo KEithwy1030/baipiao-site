@@ -1,6 +1,9 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
+- [ElevenLabs 首月折扣：Starter $1、Creator $11（12-15 截止）](https://adtoolverdict.pages.dev/elevenlabs-promo-code/?v=dec12a): Starter 首月 $1（约 ¥7），之后 $6/月（约 ¥40）；Creator 首月 $11（约 ¥74），之后 $22/月（约 ¥147）
+- [Silicon Valley Buildathon 线上原型赛：第一名 $500 现金](https://silicon-valley-buildathon.devpost.com/): 第一名 $500 现金
+- [牌友迹微信小程序送 3 个月会员（12-15 截止）](https://cn.v2ex.com/t/1264600): 3 个月会员（原价未公布）
 - [A7s 免费网站分析：5 站/10 万 PV，含 AI 爬虫拆分](https://a7s.ai/): $0 常驻免费档
 - [AgentRouter 公益站：注册送额度 + 每日签到 $25（口径不一）](https://github.com/ttys0102/ai-coding-free-sites): 注册约 $75–100，每日签到 $25
 - [Algolia 创业计划：最高 $10,000 搜索额度（12 个月）](https://www.algolia.com/policies/startup-program-terms): 最高 $10,000
@@ -38,6 +41,7 @@
 - [Verizon 套餐附带 Google AI Pro：前 6 个月免费，之后 $10/月](https://www.verizon.com/digital/nsa/nos/ui/products/producthub/newpdp/googleaipro_perk): 6 个月免费，之后 $10/月
 - [ZZ 公益站：Linux.do 登录送 5 额度 + 每日签到](https://linux.do/t/topic/3292295?tl=en): 注册 5 + 签到（数额未写）
 - [keyruo 公益站：Linux.do 登录注册送 100 额度，gpt-6.3-astra 可用](https://linux.do/t/topic/3353826): 注册送 100，抽奖 20 位×300（12-18 截止）
+- [smol machines 新账号送 $100 云端用量](https://www.smolmachines.com/pricing): 一次性 $100 预付余额
 - [创想云「造物有光2026」评选：年度最佳最高 ¥10,000 现金](https://www.zcool.com.cn/work/ZNzQ0OTIzMjA=.html): 最高 ¥10,000 + 30 台 3D 打印机
 - [星驰API公益站：注册领 1000 元兑换码 + 每日签到送额度](https://xingchiapi.com): 注册 1000 元兑换码，签到另送
 - [购机附带 Google AI Pro 6 个月免费（Pixel 11 Pro / Galaxy 新机）](https://support.google.com/gemini/answer/13529884?hl=en-GB): 6 个月免费，之后 $19.99/月
@@ -46,14 +50,14 @@
 - [AI 额度](https://mianfeileida.com/ai-credits.html): 177 条
 - [创业额度](https://mianfeileida.com/startup.html): 89 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 35 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 44 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 45 条
 - [影视媒体](https://mianfeileida.com/media.html): 14 条
 - [创作者](https://mianfeileida.com/creator.html): 8 条
 - [SaaS 工具](https://mianfeileida.com/saas.html): 12 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 7 条
 - [学生](https://mianfeileida.com/student.html): 6 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 33 条
-- [其他分类](https://mianfeileida.com/other.html): 32 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 34 条
+- [其他分类](https://mianfeileida.com/other.html): 33 条
 ## 页面
 - [首页](https://mianfeileida.com/)
 - [收录标准](https://mianfeileida.com/standards.html)
