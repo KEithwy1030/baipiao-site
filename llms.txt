@@ -7,7 +7,7 @@
 - [Apple Music 学生 $6.99/月（约 ¥47，含 Apple TV）](https://offers.applemusic.apple/student-offer): $6.99/月，首月免费
 - [BEACON.HOST 永久免费托管：无限静态站 + 25 Workers](https://www.nodeseek.com/post-1088062-1): $0 永久免费
 - [Browserbase 免费档：1 浏览器小时/月 + 1,000 Search + 1,000 Fetch](https://www.browserbase.com/pricing): $0 常驻免费档
-- [BytePlus V-Start 创业计划：$2,000 无门槛模型额度 + 最高 $100,000](https://thegrantindex.com/g/byteplus-v-start-ai-startups-accelerator): $2,000 起，最高 $100,000
+- [BytePlus V-Start 创业计划：$2,000 无门槛模型额度 + 最高 $100,000](https://www.byteplus.com/en/activity/vstart): $2,000 起，最高 $100,000
 - [ChatGPT Go 低价区：印尼约 ¥27/月，印度约 ¥29/月](https://aimap.page/en/models/subscriptions/global/chatgpt-go/): 印尼 Rp 75,000/月起
 - [Composio 创业计划：Pro 免费 6 个月（2,000+ 工具集成）](https://composio.dev/startups): Pro 6 个月（标价 $29/月）
 - [FlatInbox 自有域名免费企业邮箱：不限人数，10GB](https://flatinbox.com/): $0 常驻免费档
