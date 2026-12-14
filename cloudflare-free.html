@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare Workers 和 D1 免费额度计算器｜请求数、读写行数</title>
+<meta name="description" content="估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。">
+<link rel="canonical" href="https://mianfeileida.com/cloudflare-free.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cloudflare Workers 和 D1 免费额度计算器｜请求数、读写行数">
+<meta property="og:description" content="估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。">
+<meta property="og:url" content="https://mianfeileida.com/cloudflare-free.html">
+<meta property="og:image" content="https://mianfeileida.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mianfeileida.com/og-image.png">
+<link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="https://mianfeileida.com/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cloudflare Workers 和 D1 免费额度计算器｜请求数、读写行数", "description": "估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。", "url": "https://mianfeileida.com/cloudflare-free.html", "dateModified": "2026-12-14", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "免费雷达", "url": "https://mianfeileida.com/"}}</script>
+<style>:root{--bg:#F7F6F2;--card:#fff;--ink:#17181A;--body:#3A3D42;--secondary:#5B5F66;--meta:#6B7280;--line:#E5E2DA;--brand:#0F4C5C;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E6F4EF;--amber:#B45309;--amber-bg:#FEF3C7;--red:#B42318;--red-bg:#FEF3F2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{flex:0 0 auto}
+.search{flex:1}
+.search input{width:100%;height:44px;padding:0 14px;font-size:16px;border:1px solid #C9C4B8;border-radius:8px;background:#fff;font-family:inherit}
+.search input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+h1{margin:24px 0 0;font-size:24px;line-height:1.4}
+.sub{color:var(--secondary);margin:8px 0 0;font-size:15px;line-height:1.7}
+.fresh{font-size:13px;color:var(--meta);margin:16px 0 0}
+.fresh b{color:var(--ink)}
+h2{font-size:19px;margin:32px 0 16px;border-left:4px solid var(--brand);padding-left:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.guide-nav a{display:inline-block;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;text-decoration:none}
+.guide-nav a:hover,.guide-nav a[aria-current="page"]{border-color:var(--brand);background:var(--cta-bg)}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.pill{height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.pill.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk);font-weight:600}
+.count{color:var(--meta);font-size:13px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;gap:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card h3{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--brand);text-decoration:underline}
+.value{font-size:20px;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.meta{font-size:13px;color:var(--meta);margin:8px 0 0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 8px;background:#EEF2F7;color:#445;border:1px solid transparent}
+.badge.free{background:var(--cta-bg);color:var(--cta-dk)}
+.badge.card{background:var(--amber-bg);color:var(--amber)}
+.badge.soon{background:var(--amber-bg);color:var(--amber)}
+.badge.today{background:var(--red-bg);color:var(--red)}
+.card details{margin-top:8px}
+.card summary{cursor:pointer;color:var(--brand);font-size:14px;padding:8px 0}
+.card details p{margin:8px 0;font-size:15px;line-height:1.7;color:var(--body)}
+.card .why{color:var(--secondary)}
+.card .warn{color:var(--amber);background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;font-size:14px}
+.card .req{color:var(--secondary);font-size:14px}
+.card .ver{color:var(--meta);font-size:13px}
+.go{display:inline-block;margin-top:12px;color:var(--brand);text-decoration:none;font-size:14px;font-weight:600;padding:10px 0}
+.go:hover{text-decoration:underline}
+.share{margin:12px 0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--brand);font:inherit;font-size:14px;cursor:pointer}
+.share:hover{border-color:var(--brand)}
+.more{display:block;width:100%;height:48px;margin:16px 0 0;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit}
+.more:hover{border-color:var(--brand);color:var(--brand)}
+footer{color:var(--meta);font-size:13px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+footer a{color:var(--brand)}
+.empty{color:var(--meta);text-align:center;padding:32px 0}
+.faq h3{font-size:16px;margin:16px 0 4px}
+.faq p{margin:4px 0 8px;font-size:15px;color:var(--body);line-height:1.7}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.12);display:none;z-index:20}
+#top.show{display:block}
+@media(max-width:480px){h1{font-size:20px}.value{font-size:18px}}
+
+.guide-page{max-width:900px}
+.guide-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.guide-input{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.guide-input span{font-size:12px;color:var(--meta);font-weight:400}
+.guide-input input{height:44px;padding:0 12px;border:1px solid #C9C4B8;border-radius:8px;font:inherit;background:white}
+.guide-presets{display:flex;flex-wrap:wrap;gap:8px}
+.guide-preset,.guide-share{min-height:42px;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+.guide-preset:hover,.guide-share:hover{border-color:var(--brand);color:var(--brand)}
+.guide-result{margin:16px 0;padding:14px 16px;background:var(--cta-bg);border-left:4px solid var(--cta);border-radius:8px;font-size:18px;font-weight:700}
+.guide-input input:focus-visible,.guide-share:focus-visible,.guide-preset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.guide-input input[aria-invalid="true"]{border-color:var(--red)}
+.guide-share-url{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px}
+.guide-share-url[hidden]{display:none}
+.guide-table tr.over-budget td[data-result]{color:var(--red);font-weight:600}
+.guide-formula,.guide-hint{padding:12px 14px;background:white;border:1px solid var(--line);border-radius:8px;color:var(--body)}
+.guide-table-wrap{overflow-x:auto;margin-top:16px}
+.guide-table{width:100%;border-collapse:collapse;background:white;font-size:14px}
+.guide-table th,.guide-table td{padding:10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.guide-table small{display:block;color:var(--meta);font-weight:400}
+.guide-article{margin-top:32px}
+.guide-article p{color:var(--body);line-height:1.8}
+.guide-links{line-height:2}
+@media(max-width:600px){.guide-table{min-width:700px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0F4C5C"/><circle cx="32" cy="32" r="21" fill="none" stroke="#F7F6F2" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#F7F6F2" stroke-width="3"/><line x1="32" y1="32" x2="50" y2="16" stroke="#F7F6F2" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="16" r="3.5" fill="#D97706"/><circle cx="32" cy="32" r="4" fill="#F7F6F2"/></svg>免费雷达</a></div></div>
+<main class="wrap guide-page">
+<p class="fresh"><a href="/">← 免费雷达首页</a> · <a href="/cloudflare-free.html">实用指南</a> · 数据复核于 2026-12-14</p>
+<nav class="guide-nav" aria-label="实用指南"><a data-guide-link="free-search-api" href="/free-search-api.html">搜索 API计算器</a><a data-guide-link="cloudflare-free" href="/cloudflare-free.html" aria-current="page">Cloudflare计算器</a><a data-guide-link="speech-to-text" href="/speech-to-text.html">录音转文字计算器</a></nav>
+<h1>Cloudflare 免费版，哪一项先用完？</h1>
+<p class="sub">接口只返回一行，也可能扫描上千行。用 D1 实际读写行数，和 Workers 请求数分开算。</p>
+<section aria-labelledby="calc-title">
+<h2 id="calc-title">按你的用量估算</h2>
+<div class="guide-inputs"><label class="guide-input">每天动态请求 <span>次</span><input type="number" min="1" max="10000000" value="10000" step="1" required data-guide-input></label><label class="guide-input">每次平均读 <span>行</span><input type="number" min="0" max="1000000" value="600" step="1" required data-guide-input></label><label class="guide-input">每次平均写 <span>行</span><input type="number" min="0" max="1000000" value="1" step="1" required data-guide-input></label></div>
+<div class="guide-presets" aria-label="常见用量预设"><button type="button" class="guide-preset" data-values="10000,0,0">纯动态请求</button><button type="button" class="guide-preset" data-values="10000,600,1">扫描整表</button><button type="button" class="guide-preset" data-values="10000,6,2">缩小扫描</button></div>
+<p class="guide-result" id="guide-result" aria-live="polite">按此负载每天最多约 8,333 次动态请求（当前输入 10,000 次）。</p>
+<noscript><p>以上按默认输入估算。修改用量或分享计算结果需要启用 JavaScript。</p></noscript>
+<button class="guide-share" id="guide-share" type="button">复制当前计算链接</button>
+<input class="guide-share-url" id="guide-share-url" type="text" readonly hidden aria-label="当前计算的分享链接">
+<p id="guide-share-status" role="status"></p>
+<p class="guide-formula"><strong>计算口径：</strong>每日读取或写入行数 = 动态请求数 × 单次平均读或写的行数。单次有多条查询时，先合计。</p>
+<div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">服务</th><th scope="col">免费额度与周期</th><th scope="col">按当前用量估算</th><th scope="col">规则说明</th><th scope="col">来源</th></tr></thead>
+<tbody><tr data-guide-row><th scope="row">Workers 动态请求</th><td>100,000 次<small>每天</small></td><td data-result>最多 100,000 次/天 · 在额度内</td><td>直接命中静态资源的请求可排除。若先调用 Worker，仍计动态请求。</td><td><a data-guide-source href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener">来源</a></td></tr><tr data-guide-row><th scope="row">D1 读取行数</th><td>5,000,000 行<small>每天</small></td><td data-result>最多 8,333 次/天 · 超出额度</td><td>按实际扫描的行数统计。数据库只返回一行，也可能扫描整张表。</td><td><a data-guide-source href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="noopener">来源</a></td></tr><tr data-guide-row><th scope="row">D1 写入行数</th><td>100,000 行<small>每天</small></td><td data-result>最多 100,000 次/天 · 在额度内</td><td>插入、更新、删除都计入。修改带索引的列还可能增加索引写入。</td><td><a data-guide-source href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="noopener">来源</a></td></tr></tbody></table></div>
+<p class="guide-hint">只考虑这三项，假设账号额度全给本项目。UTC 零点（北京时间 08:00）重置。还需核对单次 CPU、存储和其他项目用量。</p>
+</section>
+<article class="guide-article"><h2>一万次请求为什么能读掉六百万行？</h2><p>一张 600 行的表，每次请求都扫一遍。每天 10,000 次请求只占 Workers 日额度的 10%，但 D1 已经要读 6,000,000 行，超出 1,000,000 行。按每次 600 行，最多能完整处理 8,333 次。</p><p>如果通过缩小查询范围把每次扫描降到 6 行，日读数会变成 60,000 行。点“缩小扫描”可以看多一次索引写入对结果的影响。这是算例，具体变化需测量。</p><h2>怎样得到自己的读写行数？</h2><p>打开 D1 控制台的 Metrics → Row Metrics，选一个完整的 UTC 日。用当日行数除以同一时段的动态请求数，定时任务和其他项目要单独留预算。也可查看查询返回的 meta.rows_read 与 meta.rows_written。</p><p>免费计划触及每日读写上限后，继续查 D1 会报错。先核对最频繁的查询和索引，再考虑升级。存储总量另有 5 GB 上限，不能靠每日重置解决。</p></article>
+<section><h2>相关免费机会</h2><div class="grid"><article class="card"><h3><a data-guide-related href="/ai-credits.html#offer-cloudflare-pages-workers">Cloudflare Pages + Workers：最能打的免费托管</a></h3><p class="value">无限带宽</p><p class="meta">AI 额度 · thetechbasket.com</p></article><article class="card"><h3><a data-guide-related href="/ai-credits.html#offer-prisma-postgres-free">Prisma Postgres 免费计划：永久免费托管 PostgreSQL</a></h3><p class="value">$0/月（每月 20 万次操作、2GB、50 个库）</p><p class="meta">AI 额度 · prisma.io</p></article><article class="card"><h3><a data-guide-related href="/ai-credits.html#offer-cloudflare-workers-ai-free">Cloudflare Workers AI：每天 10,000 Neurons 免费推理</a></h3><p class="value">每日免费推理，UTC 0 点重置</p><p class="meta">AI 额度 · developers.cloudflare.com</p></article></div></section>
+<section><h2>来源</h2><p class="guide-links"><a data-guide-source href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener">Workers 资源限制</a> · <a data-guide-source href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="noopener">D1 计量与超限行为</a> · <a data-guide-source href="https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/" target="_blank" rel="noopener">静态资源计费</a></p></section>
+<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards.html">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
+</main>
+<script type="application/json" id="guide-config">{"slug": "cloudflare-free", "calculator": "daily_request_capacity", "unit": "次", "rows": [{"name": "Workers 动态请求", "quota": 100000}, {"name": "D1 读取行数", "quota": 5000000}, {"name": "D1 写入行数", "quota": 100000}]}</script>
+<script>
+(function(){
+  var cfg=JSON.parse(document.getElementById('guide-config').textContent);
+  var fields=Array.prototype.slice.call(document.querySelectorAll('[data-guide-input]'));
+  var rows=Array.prototype.slice.call(document.querySelectorAll('[data-guide-row]'));
+  var result=document.getElementById('guide-result');
+  var shareButton=document.getElementById('guide-share');
+  var shareField=document.getElementById('guide-share-url');
+  var shareStatus=document.getElementById('guide-share-status');
+  var formatter=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
+  function track(name,props){if(typeof gtag==='function')gtag('event',name,Object.assign({guide_id:cfg.slug},props||{}));}
+  function values(){
+    var valid=true;
+    var numbers=fields.map(function(field){
+      var n=Number(field.value);
+      var ok=field.value!==''&&Number.isSafeInteger(n)&&n>=Number(field.min)&&n<=Number(field.max);
+      field.setAttribute('aria-invalid',String(!ok));
+      if(!ok)valid=false;
+      return n;
+    });
+    return valid?numbers:null;
+  }
+  function update(writeHash){
+    var v=values(), demand, limits=[];
+    shareField.hidden=true;
+    shareStatus.textContent='';
+    shareButton.disabled=!v;
+    if(!v){
+      result.textContent='请为每项输入范围内的整数。';
+      rows.forEach(function(row){row.querySelector('[data-result]').textContent='等待有效输入';row.classList.remove('over-budget');});
+      return false;
+    }
+    if(cfg.calculator==='monthly_requests'){demand=v[0]*v[1]*v[2];result.textContent='预计每月搜索 '+formatter.format(demand)+' 次。';}
+    else if(cfg.calculator==='transcription_hours'){demand=v[0]*v[1]*v[2]/60;result.textContent='预计共需转写 '+formatter.format(demand)+' 小时。';}
+    else{
+      demand=v[0];
+      limits=cfg.rows.map(function(row,i){if(i===0)return row.quota;if(i===1)return v[1]>0?row.quota/v[1]:Infinity;return v[2]>0?row.quota/v[2]:Infinity;});
+      var maxRequests=Math.floor(Math.min.apply(Math,limits));
+      result.textContent='按此负载每天最多约 '+formatter.format(maxRequests)+' 次动态请求（当前输入 '+formatter.format(demand)+' 次）。';
+    }
+    rows.forEach(function(row,i){
+      var out=row.querySelector('[data-result]'), quota=cfg.rows[i].quota;
+      if(cfg.calculator==='daily_request_capacity'){
+        var cap=limits[i];
+        out.textContent=Number.isFinite(cap)?'最多 '+formatter.format(Math.floor(cap))+' 次/天 · '+(demand<=cap?'在额度内':'超出额度'):'不消耗此项额度';
+        row.classList.toggle('over-budget',demand>cap);
+      }else{
+        var pct=demand/quota*100;
+        out.textContent=(demand<=quota?'够用':'超出')+' · 用量 '+formatter.format(pct)+'%';
+        row.classList.toggle('over-budget',demand>quota);
+      }
+    });
+    if(writeHash){history.replaceState(null,'',location.pathname+location.search+'#v='+v.join(','));}
+    return true;
+  }
+  fields.forEach(function(field){
+    field.addEventListener('input',function(){update(true);});
+    field.addEventListener('change',function(){if(values())track('guide_calculate');});
+  });
+  document.querySelectorAll('.guide-preset').forEach(function(button){button.addEventListener('click',function(){
+    button.dataset.values.split(',').forEach(function(value,i){fields[i].value=value;});
+    if(update(true)){track('guide_preset_click',{preset:button.textContent});track('guide_calculate');}
+  });});
+  shareButton.addEventListener('click',function(){
+    if(!update(true))return;
+    var url=new URL(document.querySelector('link[rel="canonical"]').href);
+    url.hash='v='+values().join(',');
+    function manualCopy(){shareField.value=url.href;shareField.hidden=false;shareField.focus();shareField.select();shareStatus.textContent='请复制下方链接。';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url.href).then(function(){shareStatus.textContent='链接已复制，打开后会恢复这组用量。';}).catch(manualCopy);
+    }else{manualCopy();}
+    track('guide_share_click');
+  });
+  document.addEventListener('click',function(event){
+    var guideLink=event.target.closest('[data-guide-link]');
+    if(guideLink){track('guide_open',{guide_id:guideLink.dataset.guideLink});return;}
+    if(event.target.closest('a[href="/feed.xml"]')){track('rss_feed_open');return;}
+    var link=event.target.closest('[data-guide-source],[data-guide-related]');
+    if(link)track(link.hasAttribute('data-guide-related')?'guide_related_click':'guide_source_click',{destination_domain:new URL(link.href).hostname});
+  });
+  function restoreShared(){
+    if(location.hash.indexOf('#v=')!==0)return;
+    var fragment=location.hash.slice(3);
+    if(!/^[0-9]+(,[0-9]+){2}$/.test(fragment))return;
+    var shared=fragment.split(',').map(Number);
+    if(shared.some(function(n,i){return !Number.isSafeInteger(n)||n<Number(fields[i].min)||n>Number(fields[i].max);}))return;
+    shared.forEach(function(n,i){fields[i].value=n;});
+  }
+  window.addEventListener('hashchange',function(){restoreShared();update(false);});
+  restoreShared();
+  update(false);
+})();
+</script>
+<script>(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
