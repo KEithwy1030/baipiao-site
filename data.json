@@ -377,7 +377,7 @@
    "how": "官网提交申请表（公司资料+愿景），全年滚动受理",
    "requirements": "注册公司、Series D 前；不用 VC 背书、不用推荐码；绑卡要求未写明",
    "warning": "额度大小由 BytePlus 按规模与用量定，headline 是上限；额度过期作废、不可转让；强候选可能被邀面谈",
-   "verified_label": "",
+   "verified_label": "BytePlus 官网活动页直读（2026-12-14）：$2,000 无门槛额度、最高 $100,000；申请表除联系电话外已填好，未提交",
    "category": "startup",
    "cat": "创业额度",
    "stars": 5,
@@ -386,8 +386,8 @@
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
-   "source_url": "https://thegrantindex.com/g/byteplus-v-start-ai-startups-accelerator",
-   "source_domain": "thegrantindex.com",
+   "source_url": "https://www.byteplus.com/en/activity/vstart",
+   "source_domain": "byteplus.com",
    "added_at": "2026-12-14"
   },
   {
