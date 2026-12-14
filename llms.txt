@@ -1,5 +1,5 @@
 # 免费雷达
-> 免费试用、免费额度、创业扶持、比赛奖金，每天上新。领之前先看清门槛。所有条目都点开来源核实过，领之前请先读清要求和截止时间；要身份证、要银行卡的“免费”活动一律不收。
+> 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
 - [Jarvis 公益站：首签 $300 + 每天签到 $300 起，GPT-6.3 Astra 每天另送 $100 额度](https://jarvisai.to/register): 首签 $300，每日签到 $300–$420，Astra 每日额度 $100
 ## 分类
@@ -17,4 +17,5 @@
 ## 页面
 - [首页](https://mianfeileida.com/)
 - [收录标准](https://mianfeileida.com/standards.html)
+- [RSS 订阅](https://mianfeileida.com/feed.xml)
 - [数据](https://mianfeileida.com/data.json)
