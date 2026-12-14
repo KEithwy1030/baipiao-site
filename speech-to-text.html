@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语音转文字 API 免费时长计算器｜Gladia 与 AssemblyAI 对比</title>
+<meta name="description" content="按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。">
+<link rel="canonical" href="https://mianfeileida.com/speech-to-text.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="语音转文字 API 免费时长计算器｜Gladia 与 AssemblyAI 对比">
+<meta property="og:description" content="按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。">
+<meta property="og:url" content="https://mianfeileida.com/speech-to-text.html">
+<meta property="og:image" content="https://mianfeileida.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mianfeileida.com/og-image.png">
+<link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="https://mianfeileida.com/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "语音转文字 API 免费时长计算器｜Gladia 与 AssemblyAI 对比", "description": "按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。", "url": "https://mianfeileida.com/speech-to-text.html", "dateModified": "2026-12-14", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "免费雷达", "url": "https://mianfeileida.com/"}}</script>
+<style>:root{--bg:#F7F6F2;--card:#fff;--ink:#17181A;--body:#3A3D42;--secondary:#5B5F66;--meta:#6B7280;--line:#E5E2DA;--brand:#0F4C5C;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E6F4EF;--amber:#B45309;--amber-bg:#FEF3C7;--red:#B42318;--red-bg:#FEF3F2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{flex:0 0 auto}
+.search{flex:1}
+.search input{width:100%;height:44px;padding:0 14px;font-size:16px;border:1px solid #C9C4B8;border-radius:8px;background:#fff;font-family:inherit}
+.search input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+h1{margin:24px 0 0;font-size:24px;line-height:1.4}
+.sub{color:var(--secondary);margin:8px 0 0;font-size:15px;line-height:1.7}
+.fresh{font-size:13px;color:var(--meta);margin:16px 0 0}
+.fresh b{color:var(--ink)}
+h2{font-size:19px;margin:32px 0 16px;border-left:4px solid var(--brand);padding-left:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.guide-nav a{display:inline-block;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;text-decoration:none}
+.guide-nav a:hover,.guide-nav a[aria-current="page"]{border-color:var(--brand);background:var(--cta-bg)}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.pill{height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.pill.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk);font-weight:600}
+.count{color:var(--meta);font-size:13px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;gap:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card h3{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--brand);text-decoration:underline}
+.value{font-size:20px;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.meta{font-size:13px;color:var(--meta);margin:8px 0 0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 8px;background:#EEF2F7;color:#445;border:1px solid transparent}
+.badge.free{background:var(--cta-bg);color:var(--cta-dk)}
+.badge.card{background:var(--amber-bg);color:var(--amber)}
+.badge.soon{background:var(--amber-bg);color:var(--amber)}
+.badge.today{background:var(--red-bg);color:var(--red)}
+.card details{margin-top:8px}
+.card summary{cursor:pointer;color:var(--brand);font-size:14px;padding:8px 0}
+.card details p{margin:8px 0;font-size:15px;line-height:1.7;color:var(--body)}
+.card .why{color:var(--secondary)}
+.card .warn{color:var(--amber);background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;font-size:14px}
+.card .req{color:var(--secondary);font-size:14px}
+.card .ver{color:var(--meta);font-size:13px}
+.go{display:inline-block;margin-top:12px;color:var(--brand);text-decoration:none;font-size:14px;font-weight:600;padding:10px 0}
+.go:hover{text-decoration:underline}
+.share{margin:12px 0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--brand);font:inherit;font-size:14px;cursor:pointer}
+.share:hover{border-color:var(--brand)}
+.more{display:block;width:100%;height:48px;margin:16px 0 0;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit}
+.more:hover{border-color:var(--brand);color:var(--brand)}
+footer{color:var(--meta);font-size:13px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+footer a{color:var(--brand)}
+.empty{color:var(--meta);text-align:center;padding:32px 0}
+.faq h3{font-size:16px;margin:16px 0 4px}
+.faq p{margin:4px 0 8px;font-size:15px;color:var(--body);line-height:1.7}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.12);display:none;z-index:20}
+#top.show{display:block}
+@media(max-width:480px){h1{font-size:20px}.value{font-size:18px}}
+
+.guide-page{max-width:900px}
+.guide-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
+.guide-input{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.guide-input span{font-size:12px;color:var(--meta);font-weight:400}
+.guide-input input{height:44px;padding:0 12px;border:1px solid #C9C4B8;border-radius:8px;font:inherit;background:white}
+.guide-presets{display:flex;flex-wrap:wrap;gap:8px}
+.guide-preset,.guide-share{min-height:42px;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+.guide-preset:hover,.guide-share:hover{border-color:var(--brand);color:var(--brand)}
+.guide-result{margin:16px 0;padding:14px 16px;background:var(--cta-bg);border-left:4px solid var(--cta);border-radius:8px;font-size:18px;font-weight:700}
+.guide-input input:focus-visible,.guide-share:focus-visible,.guide-preset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.guide-input input[aria-invalid="true"]{border-color:var(--red)}
+.guide-share-url{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px}
+.guide-share-url[hidden]{display:none}
+.guide-table tr.over-budget td[data-result]{color:var(--red);font-weight:600}
+.guide-formula,.guide-hint{padding:12px 14px;background:white;border:1px solid var(--line);border-radius:8px;color:var(--body)}
+.guide-table-wrap{overflow-x:auto;margin-top:16px}
+.guide-table{width:100%;border-collapse:collapse;background:white;font-size:14px}
+.guide-table th,.guide-table td{padding:10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.guide-table small{display:block;color:var(--meta);font-weight:400}
+.guide-article{margin-top:32px}
+.guide-article p{color:var(--body);line-height:1.8}
+.guide-links{line-height:2}
+@media(max-width:600px){.guide-table{min-width:700px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in"><a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0F4C5C"/><circle cx="32" cy="32" r="21" fill="none" stroke="#F7F6F2" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#F7F6F2" stroke-width="3"/><line x1="32" y1="32" x2="50" y2="16" stroke="#F7F6F2" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="16" r="3.5" fill="#D97706"/><circle cx="32" cy="32" r="4" fill="#F7F6F2"/></svg>免费雷达</a></div></div>
+<main class="wrap guide-page">
+<p class="fresh"><a href="/">← 免费雷达首页</a> · <a href="/speech-to-text.html">实用指南</a> · 数据复核于 2026-12-14</p>
+<nav class="guide-nav" aria-label="实用指南"><a data-guide-link="free-search-api" href="/free-search-api.html">搜索 API计算器</a><a data-guide-link="cloudflare-free" href="/cloudflare-free.html">Cloudflare计算器</a><a data-guide-link="speech-to-text" href="/speech-to-text.html" aria-current="page">录音转文字计算器</a></nav>
+<h1>录音转文字，试用额度够转几期？</h1>
+<p class="sub">只填录音长度和频率，不用上传文件。分别看录好再转、边说边转两种方式的时长预算。</p>
+<section aria-labelledby="calc-title">
+<h2 id="calc-title">按你的用量估算</h2>
+<div class="guide-inputs"><label class="guide-input">每期时长 <span>分钟</span><input type="number" min="1" max="1440" value="45" step="1" required data-guide-input></label><label class="guide-input">每月期数 <span>期</span><input type="number" min="1" max="10000" value="20" step="1" required data-guide-input></label><label class="guide-input">预计使用 <span>个月</span><input type="number" min="1" max="12" value="12" step="1" required data-guide-input></label></div>
+<div class="guide-presets" aria-label="常见用量预设"><button type="button" class="guide-preset" data-values="60,4,12">每周播客</button><button type="button" class="guide-preset" data-values="45,20,12">工作日会议</button><button type="button" class="guide-preset" data-values="90,150,1">访谈存档</button></div>
+<p class="guide-result" id="guide-result" aria-live="polite">预计共需转写 180 小时。</p>
+<noscript><p>以上按默认输入估算。修改用量或分享计算结果需要启用 JavaScript。</p></noscript>
+<button class="guide-share" id="guide-share" type="button">复制当前计算链接</button>
+<input class="guide-share-url" id="guide-share-url" type="text" readonly hidden aria-label="当前计算的分享链接">
+<p id="guide-share-status" role="status"></p>
+<p class="guide-formula"><strong>计算口径：</strong>总时长 = 每期分钟数 × 每月期数 × 月数 ÷ 60。按单声道、全新额度、无额外功能估算。</p>
+<div class="guide-table-wrap"><table class="guide-table"><thead><tr><th scope="col">服务</th><th scope="col">免费额度与周期</th><th scope="col">按当前用量估算</th><th scope="col">规则说明</th><th scope="col">来源</th></tr></thead>
+<tbody><tr data-guide-row><th scope="row">Gladia 录音转写</th><td>294 小时<small>约 · 一年内</small></td><td data-result>够用 · 用量 61.22%</td><td>Solaria-3 异步转写。新账号获 €50，按每小时 €0.17 起估算。</td><td><a data-guide-source href="https://www.gladia.io/pricing" target="_blank" rel="noopener">来源</a></td></tr><tr data-guide-row><th scope="row">Gladia 实时转写</th><td>142 小时<small>约 · 一年内</small></td><td data-result>超出 · 用量 126.76%</td><td>Solaria-3 实时转写每小时 €0.35 起。与录音转写共用同一笔 €50。</td><td><a data-guide-source href="https://www.gladia.io/pricing" target="_blank" rel="noopener">来源</a></td></tr><tr data-guide-row><th scope="row">AssemblyAI 录音转写</th><td>185 小时<small>试用上限</small></td><td data-result>够用 · 用量 97.3%</td><td>官网 FAQ 的预录音频上限。免信用卡，实际可用时长随模型和附加项变化。</td><td><a data-guide-source href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener">来源</a></td></tr><tr data-guide-row><th scope="row">AssemblyAI 实时转写</th><td>333 小时<small>试用上限</small></td><td data-result>够用 · 用量 54.05%</td><td>官网 FAQ 的流式上限。先查所选模型单价、语种和免费额度余额。</td><td><a data-guide-source href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener">来源</a></td></tr></tbody></table></div>
+<p class="guide-hint">按各自官网列出的整小时试用量分别估算。同一平台两种模式不能相加，不按月重置。请在上传录音前确认授权和留存设置。</p>
+</section>
+<article class="guide-article"><h2>每月 20 场会议，试用够一年吗？</h2><p>每次 45 分钟，一年 240 场，共 180 小时。按 Gladia 的 Solaria-3 起价，录好后再转约 €30.60，实时转约 €63。相同内容，只有前一种在 €50 之内。</p><p>如果只在开会时需要实时字幕，可保留部分预算。60 小时实时加 120 小时录音，按上述单价合计 €41.40。翻译等附加功能另算。</p><h2>录音能否交给云服务？</h2><p>先用一段取得授权、不含敏感内容的短录音试转。核对人名、数字、断句、说话人和字幕时间戳，再决定是否处理整批文件。</p><p>Gladia 免费档默认允许训练，官网说明可以在 Data retention 中退出，变更仅影响之后发送的音频。AssemblyAI 多声道模式按声道计时，双声道独立转写可能消耗双倍时长。不能上传的录音请留在本地。</p></article>
+<section><h2>相关免费机会</h2><div class="grid"><article class="card"><h3><a data-guide-related href="/saas.html#offer-assemblyai-50">AssemblyAI 免费档：新账号 $50 语音转文字额度</a></h3><p class="value">$50（约 185 小时录音转写）</p><p class="meta">SaaS 工具 · assemblyai.com</p></article><article class="card"><h3><a data-guide-related href="/ai-credits.html#offer-gladia-50eur">Gladia：新账号送 €50 语音转文字额度，免绑卡</a></h3><p class="value">€50（约 ¥400），自注册起 1 年有效</p><p class="meta">AI 额度 · gladia.io</p></article><article class="card"><h3><a data-guide-related href="/ai-credits.html#offer-speechmatics-100">Speechmatics：新用户 $100 语音额度，不用绑卡</a></h3><p class="value">$100 额度，约 400 小时语音转文字</p><p class="meta">AI 额度 · docs.speechmatics.com</p></article></div></section>
+<section><h2>来源</h2><p class="guide-links"><a data-guide-source href="https://www.gladia.io/pricing" target="_blank" rel="noopener">Gladia 定价、有效期与数据设置</a> · <a data-guide-source href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener">AssemblyAI 试用上限与声道计费</a></p></section>
+<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards.html">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
+</main>
+<script type="application/json" id="guide-config">{"slug": "speech-to-text", "calculator": "transcription_hours", "unit": "小时", "rows": [{"name": "Gladia 录音转写", "quota": 294}, {"name": "Gladia 实时转写", "quota": 142}, {"name": "AssemblyAI 录音转写", "quota": 185}, {"name": "AssemblyAI 实时转写", "quota": 333}]}</script>
+<script>
+(function(){
+  var cfg=JSON.parse(document.getElementById('guide-config').textContent);
+  var fields=Array.prototype.slice.call(document.querySelectorAll('[data-guide-input]'));
+  var rows=Array.prototype.slice.call(document.querySelectorAll('[data-guide-row]'));
+  var result=document.getElementById('guide-result');
+  var shareButton=document.getElementById('guide-share');
+  var shareField=document.getElementById('guide-share-url');
+  var shareStatus=document.getElementById('guide-share-status');
+  var formatter=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
+  function track(name,props){if(typeof gtag==='function')gtag('event',name,Object.assign({guide_id:cfg.slug},props||{}));}
+  function values(){
+    var valid=true;
+    var numbers=fields.map(function(field){
+      var n=Number(field.value);
+      var ok=field.value!==''&&Number.isSafeInteger(n)&&n>=Number(field.min)&&n<=Number(field.max);
+      field.setAttribute('aria-invalid',String(!ok));
+      if(!ok)valid=false;
+      return n;
+    });
+    return valid?numbers:null;
+  }
+  function update(writeHash){
+    var v=values(), demand, limits=[];
+    shareField.hidden=true;
+    shareStatus.textContent='';
+    shareButton.disabled=!v;
+    if(!v){
+      result.textContent='请为每项输入范围内的整数。';
+      rows.forEach(function(row){row.querySelector('[data-result]').textContent='等待有效输入';row.classList.remove('over-budget');});
+      return false;
+    }
+    if(cfg.calculator==='monthly_requests'){demand=v[0]*v[1]*v[2];result.textContent='预计每月搜索 '+formatter.format(demand)+' 次。';}
+    else if(cfg.calculator==='transcription_hours'){demand=v[0]*v[1]*v[2]/60;result.textContent='预计共需转写 '+formatter.format(demand)+' 小时。';}
+    else{
+      demand=v[0];
+      limits=cfg.rows.map(function(row,i){if(i===0)return row.quota;if(i===1)return v[1]>0?row.quota/v[1]:Infinity;return v[2]>0?row.quota/v[2]:Infinity;});
+      var maxRequests=Math.floor(Math.min.apply(Math,limits));
+      result.textContent='按此负载每天最多约 '+formatter.format(maxRequests)+' 次动态请求（当前输入 '+formatter.format(demand)+' 次）。';
+    }
+    rows.forEach(function(row,i){
+      var out=row.querySelector('[data-result]'), quota=cfg.rows[i].quota;
+      if(cfg.calculator==='daily_request_capacity'){
+        var cap=limits[i];
+        out.textContent=Number.isFinite(cap)?'最多 '+formatter.format(Math.floor(cap))+' 次/天 · '+(demand<=cap?'在额度内':'超出额度'):'不消耗此项额度';
+        row.classList.toggle('over-budget',demand>cap);
+      }else{
+        var pct=demand/quota*100;
+        out.textContent=(demand<=quota?'够用':'超出')+' · 用量 '+formatter.format(pct)+'%';
+        row.classList.toggle('over-budget',demand>quota);
+      }
+    });
+    if(writeHash){history.replaceState(null,'',location.pathname+location.search+'#v='+v.join(','));}
+    return true;
+  }
+  fields.forEach(function(field){
+    field.addEventListener('input',function(){update(true);});
+    field.addEventListener('change',function(){if(values())track('guide_calculate');});
+  });
+  document.querySelectorAll('.guide-preset').forEach(function(button){button.addEventListener('click',function(){
+    button.dataset.values.split(',').forEach(function(value,i){fields[i].value=value;});
+    if(update(true)){track('guide_preset_click',{preset:button.textContent});track('guide_calculate');}
+  });});
+  shareButton.addEventListener('click',function(){
+    if(!update(true))return;
+    var url=new URL(document.querySelector('link[rel="canonical"]').href);
+    url.hash='v='+values().join(',');
+    function manualCopy(){shareField.value=url.href;shareField.hidden=false;shareField.focus();shareField.select();shareStatus.textContent='请复制下方链接。';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url.href).then(function(){shareStatus.textContent='链接已复制，打开后会恢复这组用量。';}).catch(manualCopy);
+    }else{manualCopy();}
+    track('guide_share_click');
+  });
+  document.addEventListener('click',function(event){
+    var guideLink=event.target.closest('[data-guide-link]');
+    if(guideLink){track('guide_open',{guide_id:guideLink.dataset.guideLink});return;}
+    if(event.target.closest('a[href="/feed.xml"]')){track('rss_feed_open');return;}
+    var link=event.target.closest('[data-guide-source],[data-guide-related]');
+    if(link)track(link.hasAttribute('data-guide-related')?'guide_related_click':'guide_source_click',{destination_domain:new URL(link.href).hostname});
+  });
+  function restoreShared(){
+    if(location.hash.indexOf('#v=')!==0)return;
+    var fragment=location.hash.slice(3);
+    if(!/^[0-9]+(,[0-9]+){2}$/.test(fragment))return;
+    var shared=fragment.split(',').map(Number);
+    if(shared.some(function(n,i){return !Number.isSafeInteger(n)||n<Number(fields[i].min)||n>Number(fields[i].max);}))return;
+    shared.forEach(function(n,i){fields[i].value=n;});
+  }
+  window.addEventListener('hashchange',function(){restoreShared();update(false);});
+  restoreShared();
+  update(false);
+})();
+</script>
+<script>(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
