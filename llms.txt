@@ -1,18 +1,28 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
+- [Higgsfield 12 月大促：年付 Plus $30/月、Ultra $45/月（12-16 08:00 截止）](https://aliteq.com/higgsfield-deals): 年付 Plus $30/月（约 ¥201，一次付 $360≈¥2,412，原价 $59/月）；Ultra $45/月（约 ¥302，一次付 $540≈¥3,618，原价 $129/月）；月付首月 Plus $47/Ultra $79（查询日 2026-12-15）
+- [十七公益（Free生图GPT）：单 key 对话50次+生图50次，12-17 11:00 清 key](https://linux.do/t/topic/3363418): 单 key 对话 50 次 + 生图 50 次，并发 4，支持 API
+- [富可敌国/ApiMoor：回帖送 $30 试用卡（12-15 22:00 截止）](https://linux.do/t/topic/3350125): $30 站内试用额度（3 天有效），帖内称 GPT-6.3 Astra 已上线；每 5 楼抽 4核4G 香港 VPS 1 个月
+- [Adobe Creative Cloud Pro 新用户前 3 个月 $34.99/月](https://picklime.com/guides/christmas-and-new-year-ai-deals): 前 3 个月 $34.99/月（约 ¥234，原价 $69.99，年付月缴）；学生/教师首年 $19.99/月（约 ¥134，之后 $39.99）（查询日 2026-12-15）
 - [AnyRouter 公益站：注册 $75 + 首签 $25、每天签到 $25](https://anyrouter.top): 注册 $75 + 首签 $25，每天签到 $25（站内额度）
 - [Build on SGLang 线上黑客松（魔搭×AMD）：每队独占 48GB 显存算力一周](https://modelscope.cn/events): 每队 1 张 AMD Radeon PRO W7900D 48GB 全天算力（2027-01-11 至 01-15）+ 现金/显卡/云积分
+- [CLIP STUDIO 登录奖励：累计送 740 CLIPPY 点数](https://www.clipstudio.net/sc/news/202612/15_01/): 740 CLIPPY，兑换插画/漫画/动画素材
 - [Croli（新加坡版 WorkBuddy）：注册首日约 3,100 积分、每日签到 500](https://github.com/ttys0102/ai-coding-free-sites): 首日约 3,100 积分（社区折算约 $31），每日签到 500 积分，可用 Claude Opus 5.5/GPT-6.2 Astra
 - [DoCode 公益/中转站：注册送 50 站内刀](https://docode.cc): 注册送 50 站内刀（约 ¥6–12 面值）
+- [Epic 免费游戏 Bunnyhop：$0 领取永久入库（12-31 截止）](https://gg.deals/freebie/another-surprise-freebie-from-epic-is-here-and-its-hopping-with-bunnies/): 原价 $4.99 平台跳跃游戏免费领
 - [Fireworks Ultra-fast Buildathon：注册送 7 天 Nexus Pro + 最高 $100K 奖金池](https://ultra-fast-buildathon.fireworks.ai/): 7 天 Nexus Pro（已有 Nexus 账号送 $40 额度）+ 最高 $100,000 奖金池
 - [GitHub Copilot Fusion 用量 7 折](https://agentscamp.com/guides/deals/ai-black-friday-deals): Fusion 用量 30% off（非订阅价）
 - [Hoonify 新账号送 $10 额度](https://www.hoonify.com/pricing): 新账号 $10，免绑卡
 - [Hypit Bach 1.0 Pro：每天免费生成 1 条视频](https://hypit.ai): 免费账号每天 1 条、不扣积分
 - [IPRoyal Web Scraping API：500 次免费抓取](https://iproyal.com/web-scraping-api/): 500 credits，约值 $0.50，失败不扣费
-- [InVideo 圣诞促销：年付 5 折，Starter $10/席/月](https://invideo.io/pricing/): Starter 年付 $10/席/月（约 ¥67，年付 $120≈¥804），Plus $30、Max $75
+- [InVideo 圣诞促销：年付最高 55% off，Basic 年付 $4/席/月](https://invideo.io/pricing/): Basic 年付 $4/席/月（月付 $9，5 折）；套餐已改名 Basic/Pro/Ultra，Pro/Ultra 年付价未读到（查询日 2026-12-15）
 - [Infinall 年末活动：Free 版所有模型不限量 0 credits](https://infinall.ai/pricing): Free 版 $0、免绑卡，活动期聊天与生成不限量
 - [Keiki for Startups：$500 平台额度 + 1 个月免费 iMessage 专线](https://onkeiki.com/startups): $500 平台 credit + 1 个月 iMessage 专线
+- [Kling 可灵首月 7 折（月付）：Standard 首月 $6.99](https://smarterthanus.ai/ai-deals/): Standard 首月 $6.99（约 ¥47，之后 $8.80≈¥59）；Pro 首月 $25.99（约 ¥174，之后 $32.56）；Premier 首月 $144.99（约 ¥971）（查询日 2026-12-15）
+- [Local Falcon 注册送 100 credits：扫本地 AI 可见度网格](https://www.localfalcon.com/pricing): 100 credits（约值 $5），可扫 ChatGPT/Google AI Overviews/AI Mode/Gemini 本地可见度
+- [Microsoft 365 Personal（含 Copilot）首年 $69.99](https://picklime.com/guides/christmas-and-new-year-ai-deals): Personal 首年 $69.99（约 ¥469，之后 $99.99/年≈¥670）或首月 $6.99；Premium 首年 $139.99（约 ¥938）（查询日 2026-12-15）
+- [Mirasim：注册+装客户端完成新手引导送 15 credits](https://mirasim.ai): 欢迎礼 15 credits，模型含 Claude/GPT/Gemini/Kimi/DeepSeek
 - [Plivo 新账号送 $10 语音额度](https://www.plivo.com/pricing/): 新账号 $10，语音 $0.03/分钟
 - [Redapi：注册送 $5 站内余额](https://redapi.vip): 注册送 $5 站内余额（另一源称进 QQ 群绑定领 50 站内刀，按低计）
 - [RelayRouter 新人额度：最高 $2.5 + 每周券 $2](https://linux.do/t/topic/3357083): 新人 $0.5 + 每周券 $2（学生验学校邮箱另加 $5）
@@ -20,14 +30,18 @@
 - [Scalingo Startup Program：9 个月免费托管共 €1,800](https://scalingo.com/startup-program): 前 9 个月每月最高 €200 托管额度
 - [Syntax Hacks 2026：前 100 名交作品领域名与工具权益](https://syntax-hacks-2026.devpost.com/): 前 100 名领 2 个 .xyz 域名 1 年、Agentboxd Builder 30 天等
 - [Synthesia 节日价：Pro 首月 $19、年付 $44–48/月](https://agentscamp.com/guides/deals/ai-black-friday-deals): Pro 首月 $19（约 ¥127），之后月付 $89/月（约 ¥596）；年付 $44–48/月（约 ¥295–322）
+- [UU远程官方抽 10 张 VIP 年卡：回帖参与，12-18 开奖](https://linux.do/t/topic/3358820): UU远程 VIP 年卡 ×10（官方未标价）
 - [Unstructured Personal：新账号一次性 $150 免费额度](https://unstructured.io/pricing): 一次性 $150 额度、免绑卡，约可处理 15,000 页文档
 - [VideoGen Model 1：$1M 免费 AI 额度池申请](https://videogen.io/model-1): $1,000,000 额度池，单人份额未定
 - [Vonage for Startups：最高 $75,000 通信 API 额度](https://developer.vonage.com/en/startups/): 最高 $75,000（约 ¥501,000）Vonage API 额度
 - [WorkOS AuthKit 免费档：前 100 万月活免费](https://www.authkit.com): 前 1,000,000 MAU 免费（登录/MFA/Passkeys/RBAC）
+- [buysr 中转（zhuantoken）：注册送 $1 + V2EX 回帖再送 $5](https://www.v2ex.com/t/1264568): 合计 $6 站内额度，主打 GPT-6.3 Astra，另有 GPT/Grok/DeepSeek 系
+- [广东「请到广东过大年」5000 万元文旅消费券：单笔最高减 ¥500](https://www.gd.gov.cn/gdywdt/bmdt/content/post_4993863.html): 满200减40/满500减100/满1000减200/满1500减300/满2500减500
 - [番茄 TMT 公益站：GPT-6.3 Astra 不限量（只放 30 名）](https://linux.do/t/topic/3361356): GPT-6.3 Astra 不限量调用
 - [贵阳观山湖 G+OPC 创新创业社区：入驻免租 3–12 个月](https://dsj.guizhou.gov.cn/xwzx/snyw/202612/t20261211_91199653.html): 免租 3–12 个月 + 水电网络会议室免费 + 工商财税法务免费代办 + 免费算力培训
+- [魔搭 AI 公开赛 2027：八大开源课题，报名至 2027-01-10](https://modelscope.cn/events/455/%E8%B5%9B%E4%BA%8B%E8%AF%A6%E6%83%85?from=list): 现金+实物奖品+真格基金合伙人 1v1+实习/校招机会（金额在详情图片里未量化）；另有 AMD/平头哥/Qoder 算力 Token 支持
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 190 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 195 条
 - [创业额度](https://mianfeileida.com/startup.html): 92 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 38 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 45 条
@@ -36,8 +50,8 @@
 - [SaaS 工具](https://mianfeileida.com/saas.html): 12 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 8 条
 - [学生](https://mianfeileida.com/student.html): 6 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 38 条
-- [其他分类](https://mianfeileida.com/other.html): 33 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 42 条
+- [其他分类](https://mianfeileida.com/other.html): 37 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
