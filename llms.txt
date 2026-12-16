@@ -1,9 +1,15 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
+- [TRAE 中国版 Kuka-T 每日限免（12-17 12:00 关窗）](https://www.tgjai.cn/article/free-ai-quota-20261215.html): 每日限额内使用 Kuka-T 扣 0 积分、不消耗套餐额度
+- [TRAE 中国版新用户 MiniMax-M4 限免（今晚 23:59 截止）](https://forum.trae.cn/t/topic/610660): 限时免费使用 MiniMax-M4（可用量以客户端为准）
 - [12ZX 公益站：GPT-6.3 Astra，签到算力换额度（内测送 1000 刀口径）](https://api.12zx.net/): 顶级模型 6.3 Astra 大额额度（口径 600–1000）
 - [AGI 公益站：绑 TG 送 100 额度（只有国产模型）](https://api.duduplus.cv): 100 额度国模
+- [Botkeep 免费托管：1 个服务器 24/7（512MB，无需绑卡）](https://botkeep.cloud/): 1 个免费服务器 24/7：512MB RAM / 0.5 vCore / 1GB 存储
 - [ChatflowsAI 公益站：每日签到 50 额度，0.05 倍率 gpt-6-astra](https://ai.chatflowsai.com): 0.05 倍率下 50 额度/天
+- [Claude Ultra 免费 6 个月（限 CNCF 项目维护者，3,000 个码）](https://contribute.cncf.io/blog/2026/11/11/free-claude-ultra-for-cncf-maintainers/): $200/月 Ultra 免费 6 个月，约 $1,200
+- [Devin for Startups：批准送 $15,000 额度（不过期）](https://devin.ai/startups): $15,000 Devin credits（不过期）；后续充值 1:1 匹配最高再送 $50,000（匹配部分须自己花钱）
+- [Epic 假日神秘游戏 2：12-18 00:00 起 24 小时免费领](https://steamdb.com/en/promo-codes/epic-mystery-game-holiday-sale-2026): 一款神秘游戏免费领取永久入库（游戏名解锁时公布）
 - [FRONTIER//26 双轨 AI 挑战：Mobbin Pro 3 个月等权益](https://frontier26.devpost.com/): 工具权益包
 - [Gemini Agent 免费上线（美/加/澳/韩首发，信息差）](https://www.macrumors.com/2026/12/14/gemini-ios-agent/): 免费 Agent 功能
 - [Gemini Mac Computer Use 转免费（美/印/日/韩）](https://aiincontext.com/articles/google-makes-gemini-computer-use-free-on-mac-in-four-countries): 免费 Computer Use
@@ -29,19 +35,24 @@
 - [Sakana Code 登录送 $10 Credits（前 5,000 名）](https://sakana.ai/sakana-code-release/): $10 Credits
 - [YouTube Premium 学生捆绑 Google AI Pro：$8.99/月（约 ¥60）](https://choruswire.com/tech/youtube-premium-price-2026/): $8.99/月捆绑
 - [mapricot 地理 API 免费档：每 30 天 25 万次请求](https://mapricot.com/about/): 25 万次/30 天
+- [元启 AI yqiai.ai：回帖 $8 + 加 QQ 群 $10](https://www.v2ex.com/t/1264527): 合计 $18 站内额度，无有效期，可用于所有按量分组
+- [华为云码道 CodeArts：每日签到 50 积分 + 新用户 300 积分](https://jidan.si/free/565-huawei-codearts-daily-checkin-50-register-300-credits): 每日签到 50 积分（当日有效）+ 新用户注册 300 积分（30 天）
 - [嘀嘀嘀 AI：新用户回帖送 ¥3 体验额度（70 模型一把 Key）](https://linux.do/t/topic/3363503): ¥3 体验额度
+- [新榜智汇 7 天全功能免费试用（品牌 GEO/AI 可见度监测）](https://newrank.cn/article/detail/34902): 7 天全功能免费试用
+- [智枢 zhishu.dev 中转站：注册 $1 + 回帖 $7](https://www.v2ex.com/t/1264834): 合计 $8 站内额度（注册 $1 + V2EX 回帖留邮箱 $7）
+- [玻尔 Bohrium 新用户礼：30 天 Plus + 4,000 光子（API 能否用光子口径冲突）](https://jidan.si/free/568-bohrium-register-4000-photons-model-gateway): 30 天 Plus + 注册 4,000 光子，桌面客户端首登再领 10,000 光子（90 天有效）
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 208 条
-- [创业额度](https://mianfeileida.com/startup.html): 91 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 39 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 47 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 215 条
+- [创业额度](https://mianfeileida.com/startup.html): 92 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 37 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 48 条
 - [影视媒体](https://mianfeileida.com/media.html): 15 条
 - [创作者](https://mianfeileida.com/creator.html): 8 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 17 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 18 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 8 条
 - [学生](https://mianfeileida.com/student.html): 6 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub.html): 47 条
-- [其他分类](https://mianfeileida.com/other.html): 34 条
+- [其他分类](https://mianfeileida.com/other.html): 35 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
