@@ -1,54 +1,43 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
-- [Crab AI 限时免费 GPT-6.3-Astra：每日 300 次 + 回帖 $5 体验卡（12-17 截止）](https://linux.do/t/topic/3371755): 每日免费 300 次 GPT-6.3-Astra；回帖体验卡 $5，新用户入群+回帖最高 $10，卡有效期 2 天，可用 Claude
-- [OpenWill 抽 2 台日本托管 Mac mini 免费 30 天](https://www.v2ex.com/t/1265201): 免费 30 天
-- [*.loc.cc 免费二级域名（限时）](https://www.nodeseek.com/post-1133970-1): 永久免费二级域名 1 个
-- [APIsFreeLLM 免注册免费 API：每天 1 万次/1,000 万 Token](https://apisfreellm.com/): 10,000 请求或 10,000,000 Token/天
-- [Amplitude for Startups：Growth 免费一年，免绑卡](https://amplitude.com/startups): Growth 一年免费，最高 1 亿事件/月
-- [Artbloom 公益站：GitHub 满一年送 100 刀](https://github.com/ytzzjx/ytzzjx.github.io): 100 刀即到账（汇总口径）
-- [Berget AI Trial：€5 起始额度](https://berget.ai/en/pricing): €5 起始额度（约 ¥39，2026-12-17 查询）
-- [FLUX 3.1 Image API：1K 图 $0.0075/张（50% off，12-17 后转 25% off）](https://www.aipromonow.com/en/promos/bfl-flux-3-1-image-api-half-off): Fast 1K $0.0075/张≈¥0.05（原价 $0.015），Quality 1K $0.015/张≈¥0.10（2026-12-17 查询）
-- [FastAI Token：LinuxDo 注册送 $3 + 百万 Token](https://linux.do/t/topic/3361288): $3 + 100 万 Token
-- [Firecrawl Ambassadors 创始 100 名额：每月 25 万 credits](https://www.firecrawl.dev/ambassadors): 250,000 credits/月，官方估值约 $200/月
-- [FreeGG 公益站：GitHub 注册送 50 + 每日签到 20](https://github.com/ytzzjx/ytzzjx.github.io): 注册 50 + 20/天（美元显示，汇总口径）
-- [Google AI Plus 学生免费 12 个月（非美区，12-31 前兑换）](https://www.saastrials.com/guides/free-ai-pro-for-students): 12 个月 $0，之后 $4.99/月≈¥33（2026-12-17 查询）
-- [Google Vids 免费生成 25 条 AI 视频（至 2027-01-31）](https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/): 活动期免费生成最多 25 条 AI 视频（平时 4 条/月）
-- [Huan api 公益站：注册送 40](https://github.com/ytzzjx/ytzzjx.github.io): 40 + 0.7/天（汇总口径）
-- [Inferbase 免费档：每月 5,000 请求 AI 网关](https://inferbase.ai/pricing): 5,000 请求/月
-- [Infisical Homelab 免费许可证（自托管 1 年/10 身份）](https://infisical.com/homelab): 近全功能免费 1 年
-- [MengMaAI 公益生图站：注册送 10 + 每日签到 100](https://linux.do/t/topic/3355707): 注册 10 余额 + 每日签到 100 额度
-- [Mirabase Cloud 新账号 $15 免费额度（多 Agent 共享上下文）](https://www.v2ex.com/t/1265538): 新注册云端账户 $15 免费额度（原帖称 1.5 亿 Token 吞吐量），付费套餐 $19/月起
-- [Mixpanel for Startups：首年全功能免费](https://mixpanel.com/startups): 首年 $0，官方估值 $145,000
-- [PicLumen 圣诞促销：年付 7 折，Lite 等效 $4.26/月](https://www.piclumen.com/christmas-sale-2026/): Lite 年付 7 折后等效 $4.26/月（年付约 $51.16≈¥343）；Standard $13.99/月等效；Pro $26.24/月等效（2026-12-17 查询，不含税）
-- [Runcomputer 免费 DeepSeek V4.1 Flash 1214 API](https://runcomputer.id/models/deepseek-v4.1-flash-1214-free): 标价 $0/百万 Token，上限未公布
-- [Runware 创业计划：最高 $1,000 起始额度，不过期](https://runware.ai/startup-program): 最高 $1,000 起始额度，全模型可用、不过期
-- [S3AI API 公益站：NIM 分组倍率 0 免费不限速](https://www.nodeseek.com/post-1120613-1): NIM 分组免费不限速（论坛口径）
-- [Steam 12 月 17 日新增 8 款永久免费游戏](https://screenrant.com/steam-8-free-games-december-17-2026/): 8 款免费游戏：Super Fighters - Legends -、GOC-GODS OF CRICKET、Biltur Simulator、Drainage、Deadstate Heroes、Glovebound、HONKSHOT、OTAKUS VS NINJAS CD 1
-- [Supadata 免费档：每月 100 credits 视频字幕 API](https://supadata.ai/pricing): 100 credits/月
-- [ThousandYuan Ai 公益站：注册送 30 + 每日签到 50](https://github.com/ytzzjx/ytzzjx.github.io): 30 + 50/天（美元显示，汇总口径）
-- [UniRouter 注册送 $5（Claude 网关内测）](https://www.v2ex.com/t/1264867): 注册 $5
-- [UpCloud 新用户 $200 云额度（绑卡口径冲突）](https://upcloud.com/global/): $200，首 30 天
-- [Velunqi 公益站：注册送 110 + 签到约 80](https://github.com/ytzzjx/ytzzjx.github.io): 110 + 约 80/天（人民币显示，汇总口径）
-- [Vid.AI 圣诞促销：首月 $26.55 起（45 折），首年 7 折](https://freeaihub.org/en/benefits/vid-ai-christmas-2026-xmas55/): Starter 首月 $26.55≈¥178（原 $59/月）；Plus 首月 $44.55≈¥298；首年 Starter $384.30≈¥2,575（2026-12-17 查询）
-- [molab 免费 RTX Pro 6000 GPU notebook（96GB 显存）](https://marimo.io/features/vs-colab-alternative): 免费 96GB 显存 GPU，单次最长 12 小时
-- [ola.cv .cv 域名首年 $0（优惠码）](https://www.nodeloc.com/en/t/121658): .cv 域名 1 年约 $10
-- [海南入境免签扩至 81 国等 6 项出入境措施（12-18 起实施）](https://www.nia.gov.cn/n897453/c1832164/content.html): 新增 20 国、海南免签适用国增至 81 国（停留≤30 天）；刷脸通关；外籍船员异地换班免办停留证件；外国人海南就医可办≤180 天停留证件（陪护≤2 人）
-- [海南算力券：买智算服务补 20%，年度最高 ¥200 万（2027-01-01 施行）](https://finance.sina.cn/2026-12-12/detail-inkcweqp4363407.d.html): 年度最高 ¥2,000,000
-- [陕西第二批文旅惠民消费券：最高减 ¥300](https://www.163.com/dy/article/LE69PV3M0550A3NK.html): 单笔最高 ¥300；每名用户活动期仅能使用 1 次
-- [面壁 ModelBest 新用户注册送 100 积分（MiniCPM API）](https://platform.modelbest.cn/): 新用户注册送 100 积分
+- [Epic 假日神秘游戏 3：12-19 00:00 起 24 小时免费领](https://steamdb.com/en/promo-codes/epic-mystery-game-holiday-sale-2026): 一款未揭晓游戏免费领
+- [Real World CTF 智能体挑战赛：今天 18:00 报名截止](https://realworldctf.cn): 一等奖 ¥10,000、二等奖 ¥5,000、三等奖 ¥2,000（每队税前）
+- [魔搭云谷·AI 源点嘉年华（杭州线下，12-19）](https://modelscope.cn/events/456/%E6%B4%BB%E5%8A%A8%E4%BB%8B%E7%BB%8D?from=list): 线下论坛+80+展位，无奖金
+- [AWS Amplify Your Ideas 黑客松：现金奖池 $100,000](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae): 现金 $100,000+AWS 推广额度 $50,000；每类冠军 $15,000 现金+$5,000 额度，亚军 $5,000+$5,000，共 10 个获奖项目
+- [ChatGPT for Teachers 免费至 2028 年 6 月（限美国 K-12）](https://www.saastrials.com/guides/free-ai-tools-for-teachers): $0（对比 Plus $20/月≈¥134）
+- [Claude for Teachers 免费至 2028-07-30（限美国 K-12）](https://www.saastrials.com/guides/free-ai-tools-for-teachers): $0，含 Claude Code/Cowork
+- [Codex Relay 中转：绑 TG 送 $5 GPT 额度](https://codex-relay.codes): 注册口径 $10；官网亲验绑 TG 送 $5、每日上限 $5、仅 GPT 可用
+- [Gate 广场认证创作者回归激励：5–30 USDT](https://www.gate.com/zh/announcements/article/103279): 发 ≥10 篇有效原创、有效发文 ≥7 天得 5 USDT+7 天流量扶持（60 名额）；排名 TOP1 30 USDT；优质奖最多 10 名×10 USDT
+- [HoneyHive Developer 免费档：10,000 events/月](https://www.honeyhive.ai/): 每月 10,000 events
+- [Kilo 限免 Upstage Solar Mini 4.5（至 12-21）](https://www.aiblogly.com/how-to-use-kilo-code-free-models): 34B MoE、512K 上下文限免
+- [LandingAI 新账号 1,000 credits（约 $10，90 天过期）](https://landing.ai/): 1,000 credits≈$10
+- [Lovable 学生/教师半价：Pro $12.50/月](https://docs.lovable.dev/introduction/subscription-plans): Pro $12.50/月≈¥84/月（原 $25），最长 12 个月，省 $150/年
+- [Otter.ai 2027 Head Start Sale：年付 6 折](https://agentscamp.com/guides/deals/ai-black-friday-deals): Pro 年付约 $5/人/月（原年付 $8.33，约 ¥33/月）；Business 约 $12/人/月（原 $19.99，约 ¥80/月）；Business 月付前 3 个月 $24（原 $30）
+- [Qoder × Flova：200 创作 credits（至 12-22）](https://docs.qoder.com/events/flova-video-challenge): 200 创作 credits
+- [VLM Run 新账号 $10 视觉 API 额度，免绑卡](https://vlm.run/pricing): 新账号 $10 signup balance，Starter $0/月，10 请求/分
+- [Wafer for Startups：$1,000–$10,000 免费推理额度](https://www.wafer.ai/startups): $1,000–$10,000 Wafer credits
+- [dearCC 新毕业生共享池 >$200,000（资格不符备查）](https://ai.dearcc.org): 共享池 >$200,000，Claude Fable/GPT Astra（Vercel AI Gateway）
+- [千问办公电商人福利：¥98 会员 1 个月+2000 积分（12-31 截止）](https://tech.ifeng.com/c/8yTWJy61Ubf): ¥98 个人标准版会员 1 个月+2000 积分（约 8000 万 Token，积分 1 个月有效）
+- [国家发改委支持民营企业参与场景建设（首批标志性场景）](https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261217_1410685.html): 金额未公布；国企场景向民企开放+融资支持信号
+- [新一代人工智能国家科技重大专项 2027 年度第一批申报（12-27 截止）](https://www.edu.cn/rd/gai_kuang/kyxm/202611/t20261130_2800622.shtml): 单项金额通知正文未公布（在申报指南附件内，须登录国科管系统查看），金额未知
+- [智赋香江 AI 智能体应用大赛：总奖池逾 HK$500,000](https://www.cyberport.hk/file/news/hong-kong-ai-agent-challenge-agents-in-actions/): 特等奖 HK$100,000×1、一等奖 HK$50,000×5、二等奖 HK$20,000×5、三等奖 HK$10,000×5、优秀奖 HK$5,000 多个；另有实习/岗位/商业落地/创业孵化
+- [温县铁棍山药字体：免费商用中文字体](https://www.maoken.com/freefonts/62535.html): 9,676 字符创意手写风字体，文鼎公众授权书（APL）企业个人均可免费商用
+- [磐石 API 公益站：首注送 30 测试金](https://linux.do/t/topic/3381381): 首注 30 测试金，回帖抽 20 份×100
+- [贵州「近家门」新增三项返乡补贴](https://gz.cri.cn/n/20261204/de8b6928-46be-4c61-ae37-086c13e7e0f9.html): 吸纳新返乡农村劳动力每人 ¥500 一次性就业补贴；返乡技能人才每月 ¥300 最长 3 个月；岗前培训每人每天 ¥100 最长 3 天
+- [魔搭企业 AI 开发者日（上海线下，12-24）](https://modelscope.cn/events/458/%E6%B4%BB%E5%8A%A8%E4%BB%8B%E7%BB%8D?from=list): 现场互动抽显卡等奖品
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 230 条
-- [创业额度](https://mianfeileida.com/startup.html): 96 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 37 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 236 条
+- [创业额度](https://mianfeileida.com/startup.html): 99 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 40 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 51 条
-- [影视媒体](https://mianfeileida.com/media.html): 16 条
-- [创作者](https://mianfeileida.com/creator.html): 8 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 19 条
-- [政府补贴](https://mianfeileida.com/subsidy.html): 8 条
+- [影视媒体](https://mianfeileida.com/media.html): 15 条
+- [创作者](https://mianfeileida.com/creator.html): 9 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 22 条
+- [政府补贴](https://mianfeileida.com/subsidy.html): 9 条
 - [学生](https://mianfeileida.com/student.html): 6 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 51 条
-- [其他分类](https://mianfeileida.com/other.html): 40 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 55 条
+- [其他分类](https://mianfeileida.com/other.html): 41 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
