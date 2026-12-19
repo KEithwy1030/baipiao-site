@@ -1,8 +1,12 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
+- [AccessED Hacks（Devpost）：头奖 $225 现金，12-20 截止](https://accessed-hacks.devpost.com/): 奖池 $225+，头奖 $225 现金 1 名
 - [Epic 假日神秘游戏 4：12-20 00:00 起 24 小时免费领（未揭晓）](https://gamingroute.com/free-games-this-week/): 24 小时窗口免费游戏 1 款
 - [SevenAI 周五抽奖：每满 100 楼抽 10 人×$7 站内余额（12-20 19:00 开奖）](https://sevenai.moe): 抽奖 $7 站内余额（非必得）
+- [Xbox Free Play Days（12-17 至 12-20）：3 款游戏全员免费试玩](https://gamingroute.com/free-games-this-week/): Bloodstained、WWE 2K26、PGA TOUR 2K25 全 Xbox 玩家免费试玩（无需会员）
+- [AMD 中国开发者计划：新成员默认 100 积分 = 100 小时 Radeon Cloud GPU](https://amd-aim.github.io/radeon-cloud-docs/zh-cn/guides/developer-program/): 100 小时 GPU 起（订阅邮件+50、完善资料+100、ROCm 认证另有大额积分）
+- [AgentPhone 注册送 $5：给 AI Agent 开美国号码，首月号码免费](https://agentphone.ai/): $5 一次性额度（号码 $3/月，够首月+约 100 条短信）
 - [Arena 限时免费直聊 GPT-6.3 Astra (Medium)（至 12-22 02:00 北京时间）](https://jidan.si/free/582-arena-free-gpt-6-3-astra-medium-direct-dec21): 顶级模型免订阅直聊（无 API）
 - [Bin API 新用户福利：回帖送 5 刀+进群再送 5 刀](https://api.binzzz.xyz): 最高 10 刀站内额度
 - [BosAgent 公测福利：Pro 免费，配对手机最高送约 1,000 万 Flash Token](https://bosagent.cn): 约 1,000 万 Tokens（客户端内，Flash 档）
@@ -11,23 +15,31 @@
 - [ChatGPT Skydive 假期免费体验：Plus/Business Standard 每周 1 小时（至 2027-01-02）](https://jidan.si/free/584-chatgpt-skydive-plus-free-1-hour-weekly-jan2): 每周 1 小时电脑操作智能体
 - [Cline Free Models：轮换限时免费模型（仅扩展/CLI，无 API）](https://docs.cline.bot/getting-started/free-models): 限时免费模型配额（轮换）
 - [Crab AI 体验卡：回帖领 $5 试用卡（新用户入群再 $5，可用 Claude）](https://crab-ai.net): 最高 $10 体验卡，2 天有效
+- [Databricks 商业试用：最高 $400 额度、4 周、免绑卡](https://www.databricks.com/try-databricks): 最高 $400 试用额度（up to 上限）
+- [Freepi 免费编程 Agent：DeepSeek V4.1 Flash 限时无限量](https://www.freepi.ai/pricing): $0 免费档，DeepSeek V4.1 Flash 限时无限量（其他模型每日额度未公布）
 - [Guardfos WordPress 免费在线安全扫描（免注册）](https://guardfos.com/wordpress-scanner/): 免费扫描 30+ 被动检查
 - [HEYWEB 前 1,000 名免费托管 12 个月（自有域名静态站，标价 $12/月）](https://heyweb.ai/1000): 12 个月自有域名托管，标价合计 $144
 - [Hollowbeat 免费档：cron/agent 空转监控 3 个 watch](https://hollowbeat.com): 3 个 watch 免费
+- [Matrix：邀请注册双方各得 600 积分（至 12-31）](https://matrix.mzsjai.com/login): 600 积分（无公开美元换算）
 - [OpenAI Researcher Access Program：最高 $1,000 API 额度（限学术/非营利研究）](https://help.openai.com/en/articles/10139500-researcher-access-program-faq): 最高 $1,000 API credits，12 个月有效
 - [Perplexity Pro 购机附带：Motorola 新机送 3 个月免费](https://www.perplexity.ai/hub/blog/announcing-our-global-partnership-with-motorola): $0/3 个月（Pro 月付 $20≈¥134/月，约省 ¥400，2026-12-19 查）
 - [Prime Relay 公益/中转站：注册送 $20 站内额度（未独立核实）](https://www.primerelay.online): 注册送 $20 站内额度，每日签到（金额未公开）
 - [River Pilot 首发免费使用 Kimi 3.1 Pro（客户端内）](https://jidan.si/free/581-river-pilot-free-kimi-3-1-pro-launch-offer): 客户端内免费调 Kimi 3.1 Pro
 - [Thunder Compute 学生计划：$20 GPU 额度（限美国大学学生）](https://www.thundercompute.com/students): $20 GPU 额度（A6000/L40）
 - [Underpass 免费档：mesh VPN 6 用户/100 设备全功能免费，商用允许](https://getunderpass.com/): Free $0，6 用户/100 设备
+- [Xmax X2.2 实时视频模型：新账号送 600 credits](https://www.prnewswire.com/news-releases/xmax-ai-launches-x2-2-real-time-ai-video-model-that-edits-reality-instead-of-generating-it-302971795.html): 600 credits，约 $1（X2.2 约 10 分钟 / Flash 约 20 分钟）
 - [YouTube Premium Family（美区官方家庭计划）：$26.99/月（约 ¥180，6 人约 ¥30/人）](https://choruswire.com/tech/youtube-premium-price-2026/): $26.99/月≈¥180，满员约 ¥30/人/月（2026-12-19 查）
 - [YouTube Premium Lite（美区）：$8.99/月（约 ¥60/月）](https://choruswire.com/tech/youtube-premium-price-2026/): $8.99/月≈¥60（完整版 $15.99/月≈¥107，2026-12-19 查）
+- [api456.me（可萌中转站）：注册送 $20 + 每日签到 $10](https://api456.me/register): $20 注册 + $10/天签到（站内额度，非现金）
+- [万家灯火：新用户 50 站内额度（GPT 分组 1 个月）+ ¥2 通用试用金](https://wjapi.vip/register): 50 站内单位 + ¥2（不是美元），50 单位 1 个月过期
 - [兰州商超消费券 + 甘肃冰雪消费券（云闪付，至 12-31/2027-02-28）](https://feng.ifeng.com/c/8yxniUH4La4): 商超满 100 立减 20 元；冰雪券总额 500 万元（畅滑 20/40/80 元）
+- [美团 LongCat-2.6-Flash-Preview：已有下单用户每日 500 万免费 Token](https://longcat.chat/platform/docs/ChangeLog.html): 每日 5M Token，0 点重置不结转
+- [肖恩AI（Sean AI）：注册领 5000 免费额度 + 每日签到 1000–3000](https://free.supxh.xin/register): 5000 积分起（站内积分，无公开美元换算）
 - [魔搭 QwenPaw 开发大赛：奖项总价值 ¥20,000 平台 Token（至 2027-01-12）](https://modelscope.cn/events/463/%E6%AF%94%E8%B5%9B%E4%BB%8B%E7%BB%8D?from=list): ¥20,000 AgentScope Platform Token（非现金）
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 252 条
-- [创业额度](https://mianfeileida.com/startup.html): 99 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 39 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 260 条
+- [创业额度](https://mianfeileida.com/startup.html): 100 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 38 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 54 条
 - [影视媒体](https://mianfeileida.com/media.html): 15 条
 - [创作者](https://mianfeileida.com/creator.html): 9 条
@@ -35,7 +47,7 @@
 - [政府补贴](https://mianfeileida.com/subsidy.html): 10 条
 - [学生](https://mianfeileida.com/student.html): 8 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub.html): 59 条
-- [其他分类](https://mianfeileida.com/other.html): 41 条
+- [其他分类](https://mianfeileida.com/other.html): 42 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
