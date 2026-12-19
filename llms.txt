@@ -5,7 +5,7 @@
 - [Epic 假日神秘游戏 4：12-20 00:00 起 24 小时免费领（未揭晓）](https://gamingroute.com/free-games-this-week/): 24 小时窗口免费游戏 1 款
 - [SevenAI 周五抽奖：每满 100 楼抽 10 人×$7 站内余额（12-20 19:00 开奖）](https://sevenai.moe): 抽奖 $7 站内余额（非必得）
 - [Xbox Free Play Days（12-17 至 12-20）：3 款游戏全员免费试玩](https://gamingroute.com/free-games-this-week/): Bloodstained、WWE 2K26、PGA TOUR 2K25 全 Xbox 玩家免费试玩（无需会员）
-- [AMD 中国开发者计划：新成员默认 100 积分 = 100 小时 Radeon Cloud GPU](https://amd-aim.github.io/radeon-cloud-docs/zh-cn/guides/developer-program/): 100 小时 GPU 起（订阅邮件+50、完善资料+100、ROCm 认证另有大额积分）
+- [AMD 中国开发者计划：完善资料领 100 积分 = 100 小时 Radeon Cloud GPU（需短信验证）](https://amd-aim.github.io/radeon-cloud-docs/zh-cn/guides/developer-program/): 100 小时 GPU 起（订阅邮件+50、完善资料+100、ROCm 认证另有大额积分）
 - [AgentPhone 注册送 $5：给 AI Agent 开美国号码，首月号码免费](https://agentphone.ai/): $5 一次性额度（号码 $3/月，够首月+约 100 条短信）
 - [Arena 限时免费直聊 GPT-6.3 Astra (Medium)（至 12-22 02:00 北京时间）](https://jidan.si/free/582-arena-free-gpt-6-3-astra-medium-direct-dec21): 顶级模型免订阅直聊（无 API）
 - [Bin API 新用户福利：回帖送 5 刀+进群再送 5 刀](https://api.binzzz.xyz): 最高 10 刀站内额度
