@@ -1,8 +1,10 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
+- [Command Code Crux Alpha 限免：每天 500 次免费请求（至 12-22 08:00）](https://commandcode.ai/docs/resources/pricing-limits): 每天 500 次免费请求、输入输出全 $0；入口 Go 档 $1/月（约 ¥7，2026-12-20 查）含最高 $10 用量
 - [Epic 假日神秘游戏 5：12-21 00:00 起 24 小时免费领（未揭晓）](https://gamingroute.com/free-games-this-week/): 24 小时窗口免费游戏 1 款
 - [GOG《Circle Empires》免费入库（12-21 22:00 截止）](https://gamerant.com/free-games-claim-december-2026-amazon-prime-gaming-steam-epic/): 原价 $8.99，免费保留，DRM-free
+- [Qoder Global Ultimate 档每日免费额度 + 超额 0.8×（至 12-21 23:59）](https://docs.qoder.com/events/ultimatefreedec): Ultimate 档每日免费额度内 0× 计费不扣 Credits（具体数值官方未公布），超额 0.8×（原 2×）
 - [Steam《Vampire Party》免费入库（12-21 00:00 截止）](https://gamerant.com/free-games-claim-december-2026-amazon-prime-gaming-steam-epic/): 原价 $1.99，限时免费保留
 - [Activepieces 免费自动化：每月 1,000 credits，免绑卡不限期](https://www.activepieces.com/pricing): $0 永久免费；Plus $20/月（约 ¥134）10,000 credits，超量 $0.007/credit
 - [CLōD 免费 API：每天 50 次/20 万 Token 文本 + 5 张图 + 3 条视频，免绑卡](https://clod.io/pricing): $0/天；视频上线价（Seedance 等最高 48% off）至 2026-12-31，付费充值 $5 起
@@ -10,8 +12,12 @@
 - [Coursera 报名 Google 职业证书送 Google AI Pro 3 个月（约 ¥402，12-31 前兑换）](https://www.coursera.org/google-career-certificates): AI Pro $19.99/月（约 ¥134/月）×3 个月约 $59.97（约 ¥402，2026-12-20 查）；Coursera 美/加 $49/月（约 ¥328），7 天免费试用
 - [DaShanAI 中转站：注册送 ¥10 + 留言再送 ¥5](https://s.v2ex.com/t/1264152): 新用户注册送 ¥10 站内额度，V2EX 帖留言再送 ¥5；12-19 楼主仍在逐个发放
 - [EUrouter 创业计划：Pro 免费 12 个月 + 前 €100K AI 支出免 3% 手续费](https://www.eurouter.ai/startups): Pro 免费 12 个月（€99/月，合计 €1,188）+ 免手续费约 €3,000，合计 €4,188（官方口径）
+- [Gemini Helium 免费版 API：1M 上下文，输入输出全免费](https://ai.google.dev/gemini-api/docs/pricing): 免费版输入/输出/上下文缓存全免费（付费价 $1.50/$7.50 每百万 Token）
 - [GetIP 免费台湾 IPv6 隧道：每账户 5 条、每条每月 100 GB](https://getip.online/terms): 每账户最多 5 条 WireGuard 隧道，每条每月 100 GB（上下行合并）
+- [Hive 早期访问免费 + $20 起步额度：云端跑编码 Agent 出 PR](https://hive.codes/docs/account/usage-and-billing): Google/GitHub 登录送 $20 额度（约 ¥134，2026-12-20 查），额度不过期；早期访问期免费，之后 $20/月
 - [Inferway 免费 API：每天 260 万 Token（开源模型档）](https://inferway.ai/docs): 注册免费档每天 Qwen4 35B-A3B Uncensored 200 万 + Qwen3.8 27B Uncensored 60 万 token，UTC 0 点重置；匿名 Playground 每 IP 每天 50 万
+- [LLMlux 中转站：新用户 0.5 试用额度，150+ 模型一个 Key](https://www.v2ex.com/t/1266062): 新用户 0.5 试用额度（币种原文未写清）
+- [Maxlayer 新用户 $100 平台额度：免绑卡，30 天内跑应用+数据库](https://maxlayer.cloud/campaign/try-max): $100 平台额度（约 ¥670，2026-12-20 查），验证邮箱到账、30 天内用完
 - [Meshy 新用户首月 5 折、年付首年 8 折（至 12-31）、学生 Pro 首月 $9（约 ¥60）](https://www.meshy.ai/promo-code): 月付首月 50% off；年付首年 20% off；学生/教师 Pro 首月 $9（约 ¥60）、首季 $24（约 ¥161）、首年 $72（约 ¥482），2026-12-20 查
 - [Munito 免费推理：指定模型每天 200 万 Token、其他对话模型每天 400 万（Flash 档）](https://munito.ai/pricing): $0；跑空闲算力，付费按量
 - [OpenRouter INTELLECT-4 免费 API：284B MoE、1M 上下文](https://openrouter.ai/prime-intellect/intellect-4:free): 输入输出均免费；1,048,576 上下文、输出上限 131,072
@@ -19,21 +25,24 @@
 - [RunToken（原 FoxCode）：每日签到 + 评论领 ¥10](https://linux.do/t/topic/3268791): 每日签到随机余额（送满 100 万为止，站方口径）；帖内评论留 ID 并进 QQ 群领 ¥10 余额
 - [ShareLLM 公益站：120/5小时 + 600/周双档额度（邮箱白名单限 gmail/qq）](https://sharellm.net/register): 注册得 120/5 小时与 600/周两档额度（聚合口径）；有 claude-opus-5-5 通道（12-18 第三方实测通过，12-19 实测失败）
 - [automasend 自定义域名邮件转发免费层：2 域名、每月 1,000 封](https://automasend.com/blog/vercel-custom-domain-email): 不用 Google Workspace 也能用 hello@自己域名 收发（回复不暴露个人 Gmail）
+- [xfeedapi X 数据 API：注册免绑卡送 5,000 credits](https://www.v2ex.com/t/1266067): 注册送 5,000 credits，约可拉 600+ 条推文或 5,000 条关系链数据（按其计价折算约 $0.05，价值在工具本身）
 - [优酷×HappyWan「WAN里挑一」AI 创意闪电赛：总奖池 ¥100 万（12-25 截止）](https://finance.sina.com.cn/tech/roll/2026-12-18/doc-inkeqkak0635582.shtml): 总奖池 ¥1,000,000：头奖 1 名 ¥200,000，酷Wan奖 2 名+4K视效奖 1 名各 ¥100,000，酷乐奖 10 名各 ¥50,000；鲸锐AI 另有百万积分激励
 - [咪咕「悦创计划」AI 剧创作者招募：单部 10 万算力积分+分成≥50%+保底最高 ¥1,200/分钟](https://www.163.com/dy/article/LEC335970514R9OJ.html): 单部作品可申请 100,000 算力积分（优秀作品不设上限）；分成 ≥50% 不设上限，咪咕悦看上线另加 200% 分成激励；保底最高 ¥1,200/分钟；开放 4 万+网文/剧本 IP
 - [富可敌国公益推广中转站：注册送 20 + 每日签到 20](https://linux.do/t/topic/3328409): 注册送 20 站内额度，每日签到 20
+- [茉莉 API（MoliAPI）中转站：注册回帖送 $2，276 个模型一个 Key](https://www.v2ex.com/t/1265949): 注册后回帖留 UID 送 $2 站内额度，有效期 1 个月
+- [重庆 34 条促稳政策：发行「算力券」「词元券」（细则未出）](http://www.cq.gov.cn/ywdt/jrcq/202612/t20261220_16797622.html): 算力券/词元券金额未公布；另智能工厂改造最高 15%/单项目最高 1000 万元等
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 271 条
-- [创业额度](https://mianfeileida.com/startup.html): 101 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 39 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 55 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 274 条
+- [创业额度](https://mianfeileida.com/startup.html): 102 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 38 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 56 条
 - [影视媒体](https://mianfeileida.com/media.html): 15 条
 - [创作者](https://mianfeileida.com/creator.html): 10 条
 - [SaaS 工具](https://mianfeileida.com/saas.html): 25 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 10 条
 - [学生](https://mianfeileida.com/student.html): 8 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 62 条
-- [其他分类](https://mianfeileida.com/other.html): 44 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 64 条
+- [其他分类](https://mianfeileida.com/other.html): 45 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
