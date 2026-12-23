@@ -1,52 +1,44 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
-- [Unite MCP：100 免费 credits（码 PRODUCTHUNT，12-22 截止）](https://www.aipromonow.com/en/promos/unite-mcp-producthunt-100-free-credits): 100 credits 约值 $11（约 20 次评分或 55 张图）
-- [魔搭 HappyWan「万千好戏点映礼」影评人招募（杭州线下）](https://modelscope.cn/events/462/%E6%B4%BB%E5%8A%A8%E4%BB%8B%E7%BB%8D?from=list): 12-23 18:30–21:00 杭州线下看 AI 短片+主创分享+茶歇
-- [AetherComputee 免费档：每月 50M Token（每天手动领 5M）](https://aethercomputee.com/pricing): 50M Token/月，含 GLM 5.4、Claude Fable 5.2 共享池（1M TPD/1000 RPD）、DeepSeek V4.1 Flash 等 5 模型，5 RPM
-- [Anthropic AI for Science：最高 $50,000 Claude API 额度/项目（科研资格限定）](https://www.anthropic.com/ai-for-science-program-rules): 最高 $50,000/项目
-- [App Pain API：免费查 App 评论痛点（无 Key 不限量缓存）](https://hawkmill.com/): 免费档 $0：无 Key 不限量查缓存 App 痛点；新 Key 14 天 Starter 免费，之后 30 次/月+10 次奖励
-- [ChatGPT for Academic Researchers：免费 Plus 本人+2 合作者（地区+资格限定）](https://shipradarai.com/takes/chatgpt-free-plus-academic-researchers): 3 席 Plus 最高 12 个月，约 $720/年
-- [Claude Team for Scientists：Standard 席位免费 12 个月（科研资格限定）](https://frontierlog.ai/guides/ai-programs-for-scientists): 1-25 席 Standard 免费+每月 API 额度 $20/席（Premium $15/月、$100/席）
-- [Claude 节日用量翻倍+一次免费重置（付费用户，重置 12-25 15:59 前用掉）](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion): 12-21 至 2027-01-03 用量按一半计（等效翻倍，含 Claude Code）；另一次限额重置
-- [Contextual AI：新号 $25 免费额度（工作邮箱 $50）](https://contextual.ai/pricing): $25（工作邮箱 $50）一次性额度
-- [Devin Open Source Initiative：500 免费 ACU（开源维护者，未独立核实）](https://dev.to/starksystems/i-applied-to-dozens-of-free-ai-grants-open-source-pro-subscriptions-in-48-hours-exact-links-2l25): 500 ACU（Teams 档）
-- [Gemini Academic Program：Gemini API 额度+更高限速（学术资格限定）](https://frontierlog.ai/guides/ai-programs-for-scientists): API 额度金额未公布
-- [Gradium 语音 API 免费档：每月 20,000 credits，免绑卡](https://gradium.ai/llm-info): 每月 20,000 credits（约 2.8 小时转写/月）
-- [HPC-AI Fine-Tuning：新账号自动 $5 免费额度](https://www.hpc-ai.com/fine-tuning): $5 GPU 微调额度
-- [Hollow API 公益站：注册+TG 验证得 $500 额度（gpt-6.2-sol）](https://hollow.kz.ci/sign-up): 论坛称注册+TG 验证得 $500 额度（站内公告未提 $500，只提邀请奖励；免费组 3 个模型用每日 default 余额，官网模型广场直读）
-- [Julius AI 免费档：新号 75 welcome+每日 25 credits](https://julius.ai/docs/billing/credits-overview): 75 welcome credits+每日 25 credits
-- [JustDoWork（JustWoker）公益站：注册约 $70+每日签到约 $22（状态冲突未独立核实）](https://api.justwoker.icu/register): 注册约 70 站内刀+每日签到约 20-30（口径不一）
-- [KKToken AI 公益站：注册送 100 站内刀+每日签到 20（未独立核实）](https://kktoken.cc/sign-up): 注册 100 站内刀+每日签到 20
-- [Nanonets 文档提取：新账号送 $50 credits，免绑卡](https://exabase.io/comparison/nanonets-pricing): $50 一次性 credits，不过期
-- [Neowow《梦回梁祝》AIGC 创作者征集：前三名入选 AI 电影共创+年度会员 Pro](https://www.sohu.com/a/1117033104_120326960): 无现金；年度会员 Pro（每月 25,000 积分）等
-- [Nexconn Chat Growth Credit：Chat Pro 全功能免费至 2027 年底](https://www.nexconn.ai/free-chat-api): 官方标价 $860/月，年值约 $10,320；1 万 MAU、无限消息、10GB 存储
-- [OpenHands × micro1：申请送 $100 OpenHands Cloud 额度](https://www.openhands.dev/freetokens): $100 OpenHands Cloud 额度
-- [Photerm GPU 共享免费公测：两人共用一张 GPU](https://github.com/liqiu-lin/photerm/issues/1): 单工作站局域网版免费免激活
-- [TinyFish 学生计划：$35 钱包额度自动到账](https://www.tinyfish.ai/students): $35 钱包额度+每月 bounty 礼品卡
-- [Unklip 免费抠图：网页版无限量 4K 原分辨率](https://unklip.app/): 无限量抠图，可商用
-- [Vaaya Free LLM API：每天 200K Token+embedding 1M/天](https://vaaya.ai/free-llm-api): 200K Token/天+30 RPM（DeepSeek V4.1 Flash/GPT-OSS 120B/Gemma 4 26B 等）；同 Key embedding 1M Token/天、转写 30 分钟/天、TTS 5000 字符/天
-- [Veryfi 文档识别 API 免费档：每月 100 份文档](https://solofounderagents.com/agent/veryfi): 每月 100 份文档免费
-- [Zed 学生计划：Pro 免费 1 年（查询日 2026-12-22）](https://zed.dev/blog/student-plan): $0/12 个月（Pro 原价 $10/月约 ¥67/月，含每月 $10 AI 额度）
-- [v0 for Students：免费 1 年 v0 Premium（合作大学学生限定）](https://aiplanprices.com/ai-student-discounts): v0 Premium 免费 1 年
-- [云南岁末彩云美物消费券：满 100 减 15/满 200 减 30/满 300 减 50](https://feng.ifeng.com/c/8z2ZSQKedtG): 满减券最高减 ¥50
-- [工信部「名师优课」：80 门中小企业培训课免费看](https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_d60b89070cb54de5bb6e17e159234a8a.html): 80 门优质线上课免费收看（无金额补贴）
-- [桃野 API 公益站：注册送 1000 公益点+每日签到](https://api.taoye11.cn/register): 1000 公益点+每日签到；GPT 池 60 倍、Claude 池 120 倍计费，实际耐用度低，国模池更耐用
-- [海南自贸港购物节有奖发票：满 ¥100 开票抽 ¥5-100 红包](https://finance.sina.cn/2026-12-20/detail-inketuut9830438.d.html): 抽奖红包 ¥5-100
-- [第二届国际工程智能大赛 CAD+ 赛道：赛道奖金池 ¥10 万（天池）](https://iaie.tongji.edu.cn/info/1009/1230.htm): 每赛题 ¥50,000：一等 ¥25,000/二等 ¥15,000/三等 ¥10,000（税前，按队）
-- [黄龙岛「Token 自由岛」：登岛住宿核验领千问办公年卡](https://tech.ifeng.com/c/8z3nzns95qX): 千问办公 1 年会员；长期旅居创业者/OPC 全年约 10 亿千问办公 Token（仅产品内积分，非通用 API）
+- [Epic 假日神秘游戏 7：《Dungeon Clawler》免费入库（至 12-24 00:00）](https://fieldofgamers.com/news/dungeon-clawler-free-epic-games-store-december-23/): 原价$14.99，免费领永久入库
+- [2027 宁波通商银行「AI创宁波」大赛：冠军 ¥100,000](https://nb.ifeng.com/c/8z45yZw4jzF): 冠军¥100,000、亚军¥50,000、季军¥20,000，专项奖各¥2,000，季度优秀每类¥5,000
+- [AceCloud 新用户 ₹20,000 免费额度（约 $200，30 天，免绑卡）](https://acecloud.ai/faqs/): ₹20,000（官网自注约 $200 国际账号），领后 30 天有效
+- [Akool「Roll Credits on 2026」AI 短片赛：总奖池 200,000 平台积分](https://info.akool.com/akool-rewind-2026): 冠军70,000、二等60,000、三等40,000、10名荣誉各3,000积分，无现金价值不可转让
+- [ChatAnywhere：GitHub OAuth 领免费 Key（按次限额）](https://baipiao.org/charity/chatanywhere/): 免费Key按档限次/天：gpt-5档5次、DeepSeek档30次、mini档200次
+- [Creatify Holiday Sale：年付最高 5 折，Pro $27/月（约 ¥181/月）](https://creatify.AI/pricing): Pro年付等效$27/月≈¥181/月（月付$55≈¥369）；Standard$10/月≈¥67、Ultra$47/月≈¥315，2026-12-23官网查
+- [Epic 额外免费游戏三款（至 2027-01-03/01-08）](https://freegg.gg/free-games/epic/): 《Courier of the Dead》$6.99至2027-01-03；《Wondering Heart》《PInlody Midnight Gold》各$4.99至2027-01-08
+- [Gainflow 免费档：每月 1,000 credits 抓取/搜索/品牌KYB API，免绑卡](https://gainflow.ai/): 1,000 credits/月（抓取1/页、搜索2、品牌+KYB查询5）
+- [GrexLabs：:free 模型免 Key 免费调用+免 Key 搜索 API](https://grexlabs.in/): 21个:free模型免注册免Key调用官网称不限量；新账号另送$5；免费搜索API
+- [Helpnest 创业计划：付费版免费 3–6 个月（pilot 限 50 家）](https://www.helpnest.app/blog/helpnest-for-startups): 自筹/pre-seed档免费3个月（4,000 AI credits/月，常规$5/月）；加速器推荐6个月
+- [KiosAPI：Free 分组倍率 0 直调 34 个模型（须 TG 验证）](https://baipiao.org/charity/kiosapi/): Free组倍率0不限量口径，稳定性不保证
+- [Moondream Cloud 每月 $5 免费 credits，免绑卡](https://moondream.ai/blog/announcing-moondream-cloud): $5/月 recurring
+- [Social Fetch 新账号 100 免费 credits，免绑卡](https://www.socialfetch.dev/pricing): 100 credits一次性，多数查询1/次、LinkedIn类5
+- [TRAE 中国版免费积分：新户一次性+每月登录 500+每日签到 50](https://forum.trae.cn/t/topic/615008): 新户一次性积分（官方社区口径2000分、第三方1000分，以账号显示为准）；每月登录500分；每日签到免费50/会员150分
+- [Tabstack（Mozilla）新账号 10,000 免费 credits，免绑卡](https://tabstack.ai/pricing): 10,000 credits一次性，约1,000次Markdown提取或40次Fast Research
+- [UltraRouter 公益站：每日签到 $28，Claude Opus 5/Sonnet 5](https://baipiao.org/charity/ultrarouter/): 每日签到 $28 站内额度
+- [VentureD 黑客松 2027 上海站（魔搭列表，2027-01-15 报名截止）](https://modelscope.cn/events): 聚合称硬件赛道一等奖¥25,000、生物医药¥15,000，直通港科大百万奖金创业大赛上海赛区复赛
+- [cheap 公益线路：注册 $20+签到 $20](https://baipiao.org/charity/cheap/): 注册$20，签到再$20（周期未公布）
+- [gemai 公益站：注册送 ¥100+每日签到随机（旗舰预扣费够不着）](https://baipiao.org/charity/gemai/): 注册¥100人民币结算，签到随机（样本¥11.07）
+- [发改委等八部门：民企可主动发起 AI 等领域国家重大项目](http://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261221_1410728.html): 无固定补贴；符合条件可列国家重大项目，享与国有资本同等政策/要素/资金支持
+- [星见雅API：注册 200 银狮（约 $20）+签到随机](https://github.com/wynx1123/ai-welfare-hub): 注册200银狮（10银狮=$1），签到随机样本1324银狮
+- [熊猫API 公益站：注册送 200 额度](https://api520.pro/register): 注册赠 200 额度（活动口径）
+- [白嫖福利站（baipiao.org 自营）：每日签到随机 $1–$100](https://ai.baipiao.co/): 签到随机$1–$100/天
+- [贵阳贵安优质创业项目库征集（2027-01-20 截止）](https://rsj.guiyang.gov.cn/rzxzx/xxgg/202612/t20261221_91224036.html): 无直接拨款；入库免费享政策咨询与补贴/创业担保贷款申报指导、专家帮扶、孵化优先推荐、大赛路演与银行创投对接优先，培育期≤2年
+- [飞猪×芝麻信用「芝麻800」旅行权益（12-22 上线）](https://www.163.com/tech/article/LEOI7I7L00098IEO.html): 机票填错免费改每年2次、带标识酒店当日20:00前免费取消每年3次、跟团/包车提前24小时全额退、免押金租车、韩国签证减免财务证明
+- [魔搭 2026 年度 EAI-100 正式开放申报（2027-02-20 截止）](https://modelscope.cn/events): 遴选40位年度人物与60项年度成果，无现金奖励信息
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 302 条
-- [创业额度](https://mianfeileida.com/startup.html): 108 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 36 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 59 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 314 条
+- [创业额度](https://mianfeileida.com/startup.html): 110 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 39 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 60 条
 - [影视媒体](https://mianfeileida.com/media.html): 16 条
 - [创作者](https://mianfeileida.com/creator.html): 12 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 35 条
-- [政府补贴](https://mianfeileida.com/subsidy.html): 10 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 34 条
+- [政府补贴](https://mianfeileida.com/subsidy.html): 11 条
 - [学生](https://mianfeileida.com/student.html): 10 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 62 条
-- [其他分类](https://mianfeileida.com/other.html): 45 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 63 条
+- [其他分类](https://mianfeileida.com/other.html): 47 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
