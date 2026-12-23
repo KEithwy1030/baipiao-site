@@ -2,8 +2,11 @@
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
 - [Epic 假日神秘游戏 7：《Dungeon Clawler》免费入库（至 12-24 00:00）](https://fieldofgamers.com/news/dungeon-clawler-free-epic-games-store-december-23/): 原价$14.99，免费领永久入库
+- [LINUX DO抽奖：香港4核4G服务器免费用至2027-01-08（12-24 13:00开奖）](https://linux.do/t/topic/3413879/1): 香港葵涌云服务器4核4G/80G/约30M不限流量，用至2027-01-08不续
+- [独角鲸 NAT-VPS抽奖：3个HK -99%折扣码（12-24开奖）](https://www.nodeseek.com/post-1146562-1): 3个-99%中杯折扣码≈免费一个月HK NAT-VPS；另-20%/-10%循环码
 - [2027 宁波通商银行「AI创宁波」大赛：冠军 ¥100,000](https://nb.ifeng.com/c/8z45yZw4jzF): 冠军¥100,000、亚军¥50,000、季军¥20,000，专项奖各¥2,000，季度优秀每类¥5,000
 - [AceCloud 新用户 ₹20,000 免费额度（约 $200，30 天，免绑卡）](https://acecloud.ai/faqs/): ₹20,000（官网自注约 $200 国际账号），领后 30 天有效
+- [Agentastic.dev 免费Mac编程IDE + Particle-1免费写代码](https://www.agentastic.dev/): Hobby版免费（Mac应用全功能+Particle-1免费编码）；A+ $20/月、Pro $200/月付费
 - [Akool「Roll Credits on 2026」AI 短片赛：总奖池 200,000 平台积分](https://info.akool.com/akool-rewind-2026): 冠军70,000、二等60,000、三等40,000、10名荣誉各3,000积分，无现金价值不可转让
 - [ChatAnywhere：GitHub OAuth 领免费 Key（按次限额）](https://baipiao.org/charity/chatanywhere/): 免费Key按档限次/天：gpt-5档5次、DeepSeek档30次、mini档200次
 - [Creatify Holiday Sale：年付最高 5 折，Pro $27/月（约 ¥181/月）](https://creatify.AI/pricing): Pro年付等效$27/月≈¥181/月（月付$55≈¥369）；Standard$10/月≈¥67、Ultra$47/月≈¥315，2026-12-23官网查
@@ -11,15 +14,22 @@
 - [Gainflow 免费档：每月 1,000 credits 抓取/搜索/品牌KYB API，免绑卡](https://gainflow.ai/): 1,000 credits/月（抓取1/页、搜索2、品牌+KYB查询5）
 - [GrexLabs：:free 模型免 Key 免费调用+免 Key 搜索 API](https://grexlabs.in/): 21个:free模型免注册免Key调用官网称不限量；新账号另送$5；免费搜索API
 - [Helpnest 创业计划：付费版免费 3–6 个月（pilot 限 50 家）](https://www.helpnest.app/blog/helpnest-for-startups): 自筹/pre-seed档免费3个月（4,000 AI credits/月，常规$5/月）；加速器推荐6个月
+- [HyperAPI 中转站：V2EX回帖送 $15 体验额度](https://www.v2ex.com/t/1266858): $15站内体验额度（站方称0.25x倍率）
 - [KiosAPI：Free 分组倍率 0 直调 34 个模型（须 TG 验证）](https://baipiao.org/charity/kiosapi/): Free组倍率0不限量口径，稳定性不保证
+- [LINUX DO Hub 0.01倍率渠道：gpt-6.1-sol/6.2-sol/6-astra（消耗LDC）](https://linux.do/t/topic/3412118): 0.01倍率渠道；新号注册送$1 LDC社区赠金，回帖称约够用一天
+- [MOSS API MOSS-MOVA-1.1 音视频生成限时免费（0积分）](https://platform.moss.cn/docs/models/moss-mova-1.1): 限时0积分调用，不冻结不扣除
 - [Moondream Cloud 每月 $5 免费 credits，免绑卡](https://moondream.ai/blog/announcing-moondream-cloud): $5/月 recurring
+- [Nutrient Data Extraction API：$500 免费额度（免绑卡，领后3个月用完）](https://www.nutrient.io/api/data-extraction-api/credits-promo/): $500 一次性免费用量，另叠加免费档 $5/月；约33,300张两页发票或50万页文本转Markdown
 - [Social Fetch 新账号 100 免费 credits，免绑卡](https://www.socialfetch.dev/pricing): 100 credits一次性，多数查询1/次、LinkedIn类5
+- [Sybil 43个开源模型 API 限免至2027-01-02 01:00（北京时间）](https://baipiao.org/free/api/sybil-free-open-models-api/): 限免期全部模型网页+API不扣费，无金额池，仅RPM/并发限流；平时无免费档 Starter $20/月起
 - [TRAE 中国版免费积分：新户一次性+每月登录 500+每日签到 50](https://forum.trae.cn/t/topic/615008): 新户一次性积分（官方社区口径2000分、第三方1000分，以账号显示为准）；每月登录500分；每日签到免费50/会员150分
+- [TRAE 中国版新用户限免 Kimi-K3.2-Flash（12-26 00:00前注册）](https://forum.trae.cn/t/topic/616490): 客户端内免费体验 Kimi Flash 模型（1M上下文、图片/视频输入），无独立API额度
 - [Tabstack（Mozilla）新账号 10,000 免费 credits，免绑卡](https://tabstack.ai/pricing): 10,000 credits一次性，约1,000次Markdown提取或40次Fast Research
 - [UltraRouter 公益站：每日签到 $28，Claude Opus 5/Sonnet 5](https://baipiao.org/charity/ultrarouter/): 每日签到 $28 站内额度
 - [VentureD 黑客松 2027 上海站（魔搭列表，2027-01-15 报名截止）](https://modelscope.cn/events): 聚合称硬件赛道一等奖¥25,000、生物医药¥15,000，直通港科大百万奖金创业大赛上海赛区复赛
 - [cheap 公益线路：注册 $20+签到 $20](https://baipiao.org/charity/cheap/): 注册$20，签到再$20（周期未公布）
 - [gemai 公益站：注册送 ¥100+每日签到随机（旗舰预扣费够不着）](https://baipiao.org/charity/gemai/): 注册¥100人民币结算，签到随机（样本¥11.07）
+- [发改委+国家数据局《数据赋能服务业扩能提质行动》16条（12-23发布，无补贴金额）](http://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261223_1410783.html): 无新增财政资金、无补贴金额、无申报入口；价值在入场位置：数字化转型服务商培育、公共数据授权运营、场景机会开放清单、典型案例遴选
 - [发改委等八部门：民企可主动发起 AI 等领域国家重大项目](http://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261221_1410728.html): 无固定补贴；符合条件可列国家重大项目，享与国有资本同等政策/要素/资金支持
 - [星见雅API：注册 200 银狮（约 $20）+签到随机](https://github.com/wynx1123/ai-welfare-hub): 注册200银狮（10银狮=$1），签到随机样本1324银狮
 - [熊猫API 公益站：注册送 200 额度](https://api520.pro/register): 注册赠 200 额度（活动口径）
@@ -28,13 +38,13 @@
 - [飞猪×芝麻信用「芝麻800」旅行权益（12-22 上线）](https://www.163.com/tech/article/LEOI7I7L00098IEO.html): 机票填错免费改每年2次、带标识酒店当日20:00前免费取消每年3次、跟团/包车提前24小时全额退、免押金租车、韩国签证减免财务证明
 - [魔搭 2026 年度 EAI-100 正式开放申报（2027-02-20 截止）](https://modelscope.cn/events): 遴选40位年度人物与60项年度成果，无现金奖励信息
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 314 条
-- [创业额度](https://mianfeileida.com/startup.html): 110 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 323 条
+- [创业额度](https://mianfeileida.com/startup.html): 111 条
 - [比赛奖金](https://mianfeileida.com/contest.html): 39 条
 - [云与开发](https://mianfeileida.com/cloud-dev.html): 60 条
 - [影视媒体](https://mianfeileida.com/media.html): 16 条
-- [创作者](https://mianfeileida.com/creator.html): 12 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 34 条
+- [创作者](https://mianfeileida.com/creator.html): 11 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 33 条
 - [政府补贴](https://mianfeileida.com/subsidy.html): 11 条
 - [学生](https://mianfeileida.com/student.html): 10 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub.html): 63 条
