@@ -942,7 +942,7 @@ __EXPIRINGSEC__
 <div class="grid">__GUIDES__</div>
 <footer>
 <p>每天早晚更新。条目标注来源和核实口径，领取前请核对官网规则；要身份证、要银行卡的活动不收录。本站不挂广告，不放邀请码和推广链接。</p>
-<p><a href="/feed.xml">RSS 订阅</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报告过期或错误</a> · 数据仅供参考，额度与规则以来源页面为准。</p>
+<p><a href="/feed.xml">RSS 订阅</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报告过期或错误</a> · 姐妹站：<a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a>（小豆邀请码与使用攻略，非官方） · 数据仅供参考，额度与规则以来源页面为准。</p>
 </footer>
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
