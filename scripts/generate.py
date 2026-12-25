@@ -599,6 +599,17 @@ def main():
         others = " · ".join(
             '<a href="' + o.replace("_", "-") + '.html">' + CAT_LABELS[o] + '</a>'
             for o in page_ids if o != c)
+        # 2026-12-25 访客轮：分类页是主要落点（AI 额度/比赛近半），但顶部此前
+        # 没有分类入口、其他分类只在页脚，站内跳转近 24 小时只剩 1 次。
+        # 顶部加与首页相同的分类 chips，当前分类高亮。
+        cat_chips = ('<a class="chip" href="/">全部（%d）</a>' % len(items)
+                     + "".join(
+                         '<a class="chip%s" href="/%s.html">%s（%d）</a>'
+                         % (" on" if o == c else "", o.replace("_", "-"),
+                            esc(CAT_LABELS[o]), len(cat_items[o]))
+                         for o in CAT_PAGES)
+                     + '<a class="chip%s" href="/other.html">其他分类（%d）</a>'
+                     % (" on" if c == "other" else "", len(cat_items["other"])))
         page = CAT_TEMPLATE.replace("__SITE_URL__", SITE_URL)
         page = page.replace("__SLUG__", slug)
         page = page.replace("__LABEL__", esc(label))
@@ -616,6 +627,7 @@ def main():
         page = page.replace("__COUNT__", "共 %d 条" % len(lst))
         page = page.replace("__TOTAL__", str(len(lst)))
         page = page.replace("__OTHERS__", others)
+        page = page.replace("__CHIPS__", cat_chips)
         page = page.replace("__GUIDES__", guide_cards(GUIDES))
         page = page.replace("__GUIDE_NAV__", guide_nav())
         with open(os.path.join(out_dir, slug + ".html"), "w",
@@ -1003,6 +1015,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <p class="sub">__ANSWER__</p>
 <p class="cat-intro">__INTRO__</p>
 <p class="fresh">数据截至 __UPDATED__ · 每天早晚更新</p>
+<div class="chips" id="chips">__CHIPS__</div>
 __GUIDE_NAV__
 <div class="toggles">
 <button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
