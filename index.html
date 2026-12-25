@@ -118,18 +118,87 @@ footer a{color:var(--brand)}
 <button id="top" type="button" aria-label="回到顶部">↑</button>
 <script>
 var shown=20, vis=[];
-var cards=Array.prototype.slice.call(document.querySelectorAll('#list .card'));
+// 首页只直出最新 120 条;搜索/筛选时按需拉 data.json 补齐全站,
+// 否则搜 120 条之外的机会会误报「没找到」。分类页已是全量,不拉。
+var allLoaded=false, allLoading=false;
+var CAT_PAGES=['ai_credits','startup','contest','cloud_dev','media','creator','saas','subsidy','student','cheap_sub'];
+function verStatus(label){
+  label=label||'';
+  if(/未.*核实|尚未核实|未能核实/.test(label)) return '未独立核实';
+  if(label.indexOf('多家交叉核实')>=0) return '多来源交叉核实';
+  if(/第三方|聚合站|论坛帖|媒体报道/.test(label)) return '第三方来源';
+  if(label.indexOf('官方')>=0) return '官方来源已核实';
+  if(label.indexOf('已核实')===0) return '已核实（说明见详情）';
+  if(label.indexOf('据')===0) return '来源说明见详情';
+  return '核实说明见详情';
+}
+function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+function buildCard(it){
+  var card=el('article','card');
+  card.dataset.id=it.id||''; card.dataset.cat=it.category||'';
+  card.dataset.nocard=it.needs_card?'1':'0';
+  card.dataset.exp=it.expiring?'1':'0';
+  var h3=el('h3'), a=el('a',null,it.name);
+  a.href=it.source_url; a.target='_blank'; a.rel='noopener';
+  h3.appendChild(a); card.appendChild(h3);
+  if(it.value) card.appendChild(el('p','value',it.value));
+  card.appendChild(el('p','meta',it.cat+' · 来源 '+it.source_domain+' · '+verStatus(it.verified_label)));
+  var badges=el('div','badges');
+  badges.appendChild(el('span','badge '+(it.needs_card?'card':'free'),it.needs_card?'要绑卡':'免绑卡'));
+  if(it.expiry_text) badges.appendChild(el('span','badge'+(it.expiry_cls?' '+it.expiry_cls:''),it.expiry_text));
+  card.appendChild(badges);
+  var det=el('details'); det.appendChild(el('summary',null,'展开详情'));
+  var hasDet=false;
+  [['what','',it.what],['why','why',it.why],['how','req',it.how?'怎么领：'+it.how:''],
+   ['req','req',it.requirements?'门槛：'+it.requirements:''],['warn','warn',it.warning],
+   ['ver','ver',it.verified_label]].forEach(function(f){
+    if(f[2]){det.appendChild(el('p',f[1],f[2])); hasDet=true;}
+  });
+  if(hasDet) card.appendChild(det);
+  var go=el('a','go','去官网看看 →');
+  go.href=it.source_url; go.target='_blank'; go.rel='noopener';
+  card.appendChild(go);
+  var slug=CAT_PAGES.indexOf(it.category)>=0?it.category.replace('_','-'):'other';
+  var share=el('button','share','分享'); share.type='button';
+  share.dataset.shareUrl=location.origin+'/'+slug+'.html#offer-'+encodeURIComponent(it.id||'');
+  share.dataset.shareTitle=it.name;
+  card.appendChild(share);
+  return card;
+}
+function ensureAll(){
+  if(allLoaded||allLoading) return;
+  var cnt=document.getElementById('count');
+  var list=document.getElementById('list');
+  if(!cnt||!list||Number(cnt.dataset.total||0)<=cards.length) return;
+  allLoading=true; paint();
+  fetch('/data.json').then(function(r){return r.json();}).then(function(d){
+    var seen={};
+    cards.forEach(function(c){seen[c.dataset.id]=1;});
+    (d.items||[]).forEach(function(it){
+      if(seen[it.id]) return;
+      var card=buildCard(it); card.style.display='none';
+      list.appendChild(card); cards.push(card);
+    });
+    allLoaded=true; allLoading=false; apply();
+  }).catch(function(){allLoading=false; paint();});
+}
+// article.card 不能简写 .card:「要绑卡」徽章的 class 是 "badge card",会被误选。
+var cards=Array.prototype.slice.call(document.querySelectorAll('#list article.card'));
 var secCards=[];
-['freshSec','expSec'].forEach(function(id){var g=document.getElementById(id); if(g){secCards=secCards.concat(Array.prototype.slice.call(g.querySelectorAll('.card')));}});
+['freshSec','expSec'].forEach(function(id){var g=document.getElementById(id); if(g){secCards=secCards.concat(Array.prototype.slice.call(g.querySelectorAll('article.card')));}});
 var ncBtn=document.getElementById('nocard'), exBtn=document.getElementById('exp');
 var nc=false, ex=false;
-if(ncBtn){ncBtn.addEventListener('click',function(){nc=!nc; ncBtn.classList.toggle('on',nc); ncBtn.setAttribute('aria-pressed',nc); reset();});}
-if(exBtn){exBtn.addEventListener('click',function(){ex=!ex; exBtn.classList.toggle('on',ex); exBtn.setAttribute('aria-pressed',ex); reset();});}
+if(ncBtn){ncBtn.addEventListener('click',function(){nc=!nc; ncBtn.classList.toggle('on',nc); ncBtn.setAttribute('aria-pressed',nc); ensureAll(); reset();});}
+if(exBtn){exBtn.addEventListener('click',function(){ex=!ex; exBtn.classList.toggle('on',ex); exBtn.setAttribute('aria-pressed',ex); ensureAll(); reset();});}
 function reset(){shown=20; apply();}
 function matches(el,q){
   if(nc&&el.dataset.nocard==='1') return false;
   if(ex&&el.dataset.exp!=='1') return false;
-  if(q&&el.textContent.indexOf(q)===-1) return false;
+  if(q){
+    var text=el.textContent.toLowerCase();
+    var terms=q.toLowerCase().split(/\s+/);
+    for(var i=0;i<terms.length;i++){ if(text.indexOf(terms[i])===-1) return false; }
+  }
   return true;
 }
 function apply(){
@@ -139,7 +208,7 @@ function apply(){
   ['freshSec','expSec'].forEach(function(id){
     var g=document.getElementById(id); if(!g) return;
     var any=false;
-    Array.prototype.slice.call(g.querySelectorAll('.card')).forEach(function(el){if(el.style.display!=='none') any=true;});
+    Array.prototype.slice.call(g.querySelectorAll('article.card')).forEach(function(el){if(el.style.display!=='none') any=true;});
     var h=g.previousElementSibling;
     if(h&&h.tagName==='H2') h.style.display=any?'':'none';
     g.style.display=any?'':'none';
@@ -153,15 +222,20 @@ function paint(){
   if(cnt){
     var total=Number(cnt.dataset.total||cards.length);
     var scope=cards.length;
-    cnt.textContent=(total>scope?'全站 '+total+' 条；首页仅检索最新 '+scope+' 条，匹配 '+vis.length+' 条':'共 '+vis.length+' 条')
+    var q=(document.getElementById('q').value||'').trim();
+    if(allLoading) cnt.textContent='全站 '+total+' 条，正在加载全部条目…';
+    else if(q||nc||ex) cnt.textContent='全站 '+total+' 条，匹配 '+vis.length+' 条'
+      +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
+    else cnt.textContent=(total>scope?'共 '+total+' 条 · 首页显示最新 '+scope+' 条，全部见上方分类页':'共 '+vis.length+' 条')
       +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
   }
   var nr=document.getElementById('noresult');
-  if(nr) nr.style.display = vis.length===0 ? '' : 'none';
+  if(nr) nr.style.display = (vis.length===0&&!allLoading) ? '' : 'none';
   var more=document.getElementById('more');
   if(more) more.style.display = vis.length>shown ? '' : 'none';
 }
-document.getElementById('q').addEventListener('input',function(){reset();});
+document.getElementById('q').addEventListener('focus',function(){ensureAll();});
+document.getElementById('q').addEventListener('input',function(){ensureAll(); reset();});
 document.addEventListener('click',function(event){
   var guideLink=event.target.closest('[data-guide-link]');
   if(guideLink&&typeof gtag==='function'){
@@ -171,7 +245,7 @@ document.addEventListener('click',function(event){
   var share=event.target.closest('.share');
   if(share){
     var shareData={title:share.dataset.shareTitle,url:share.dataset.shareUrl};
-    var shareCard=share.closest('.card');
+    var shareCard=share.closest('article.card');
     if(shareCard&&typeof gtag==='function'){
       gtag('event','offer_share_click',{
         item_id:shareCard.dataset.id||'',
@@ -194,7 +268,7 @@ document.addEventListener('click',function(event){
   }
   var link=event.target.closest('.card h3 a, .card a.go');
   if(!link||typeof gtag!=='function') return;
-  var card=link.closest('.card');
+  var card=link.closest('article.card');
   if(!card) return;
   gtag('event','offer_outbound_click',{
     item_id:card.dataset.id||'',
