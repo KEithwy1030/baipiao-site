@@ -1,33 +1,65 @@
 # 免费雷达
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 ## 今日新上
+- [Aholo 3D圣诞AI创作大赛：笔记点赞20得1个月Pro会员（今晚投稿截止）](https://www.aitop100.cn/infomation/details/35122.html): 一等奖5,000积分；参与奖单篇点赞达20得1个月Aholo3D Pro会员
+- [BiFu AI影片大赛第二期：双奖池$54,654、145个现金名额（12-26截止）](https://www.prnewswire.com/apac/zh/news-releases/bifu-ai--54-000-usd-50--302964305.html): 总奖金$54,654，最高单奖$8,888；另抽100名$50合约体验金
 - [Epic 假日神秘游戏 10：12-26 00:00 揭晓（至 12-27 00:00）](https://gamingroute.com/free-games-this-week/): 免费游戏一款，永久入库（游戏名未揭晓）
 - [Epic 假日神秘游戏 9：《Sea of Stars: Sunset Edition》免费入库（至 12-26 00:00）](https://gamingroute.com/free-games-this-week/): 原价 $34.99 回合制 RPG 完整版（含 Throes of the Watchmaker DLC），领后永久入库；移动端另有《Calico》至 2027-01-01
+- [GenHacks 学生黑客松：现金 CAD 1,050+（12-26 美东截止）](https://genhacks-open.devpost.com/?ref_content=default&ref_feature=challenge&ref_medium=portfolio): 现金 CAD 1,050+，冠军 CAD 500，另有大量赞助额度
+- [Mercurial Tones Blink 音频插件圣诞限免：12-25 截止（之后 €49）](https://bedroomproducersblog.com/2026/12/22/christmas-freebies-2026/): €49（12-25 后恢复售价）
 - [Steam《战舰世界》Starter Pack: Ishizuchi 免费入库（至 12-26 02:00）](https://www.nacionale.com/en/articles/free-steam-games-december-2026-giveaways-what-you-can-claim-now-before-christmas): 原价 $24.20：IV 级金币战列舰+涂装+加成
+- [TRAE AI全国大学生创造力大赛：近¥200,000奖池、最高¥30,000（今晚截止）](https://forum.trae.cn/t/topic/613312): 冠军¥30,000，优秀奖300名各¥200京东卡，TOP20直通面试
+- [TRAE圣诞VibeCoding：前200名晒作品领500积分，抖音优质视频100份DOU+](https://forum.trae.cn/t/topic/613312): 前200名每人500积分；抖音TOP3各¥100京东卡，优质30份各¥100 DOU+
+- [TapNow×HappyWan NO EXTRAS短片赛：奖池¥60,000+150万Tapies（今晚截止）](https://punkcanverse.com/competitions/tapnow-happywan-no-extras/): 中文页奖池¥60,000（含社媒奖）+150万Tapies
+- [WaytoAGI 全国AI切磋大会 VIDEO BATTLE：到场领约¥1,488算力/会员，现金奖¥10,000](https://www.waytoagi.com/kb/columns/12-ai): OpenDev算力约¥1,400+OiiOii会员¥88+音乐200积分；PixVerse现金奖5×¥2,000，OpenDev算力奖总¥33,600
+- [checkpoint × lineage 黑客松：奖池 $25,563 非现金（12-27 截止，13–18 岁）](https://checkpoint-x-lineage.devpost.com/): 奖池 $25,563（非现金），参赛前 500 名各得 10,000 Firecrawl credits
+- [可灵×WaytoAGI周深《生如歌》AI MV大赛：官方现金池约¥96,208+社区¥20,000（今晚截止）](https://www.waytoagi.com/kb/columns/aimv): 大奖¥18,888+12,000灵感值，共16个官方名额；社区专项¥20,000可叠加；报名与发社媒各领1,000灵感值
+- [12 Days of AI 黑客松：12-25 开赛，非现金奖池估值 $86,680](https://12-days-of-ai.devpost.com/): 非现金赞助权益估值最高 $86,680，冠军队最高 $12,768
 - [Antigravity 圣诞重置：Gemini 额度全恢复，不推迟原周刷新](https://linux.do/t/topic/3425561): 一次完整 Gemini 周额度恢复（顶级模型额度，金额未公布）
+- [Claude Duet 12月额度：付费计划每周 $500 推广额度至 2027-01-08](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer): $500/周 Duet 推广额度（至 2027-01-08）
+- [Claude Sonnet 5.6 成免费档默认模型（12-21 上线）](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6): 免费档默认近旗舰模型，无订阅费
+- [Devin × ChatGPT：免费 30 天 + $200 云额度，免绑卡（1-03 前兑换）](https://devin.ai/pricing): $200 Devin Cloud 额度/30 天（约等于 Max $200/月一档）
 - [ElevenLabs 学生计划：Creator 免费 3 个月（限美/加/欧盟/英/澳）](https://elevenlabs.io/students): Creator $22/月（约 ¥147/月，2026-12-25 查）×3 个月=$66；另 ElevenReader Ultra 免费 1 年
+- [Exa 开源计划：每月最高 $10,000 API 额度 + 最高 $1,000 现金（12-23 新出）](https://exa.ai/oss): 总池 $1M 额度 + $200k 现金；单项目每月 $50–$10,000 额度，精选项目另最高 $1,000/月现金
+- [Fastdive：免费开源 Mac 语音操控指针（Product Hunt 12-24/25 登顶）](https://www.producthunt.com/products/fastdive): $0 开源（Apache 2.0）
 - [H Company Hover 限时免费至 12-31（Mac 语音操控桌面）](https://jidan.si/free/629-h-company-hover-free-until-dec-31): 限时免费（原价未公布）
 - [Nebius AI Builder Hackathon：$50,000 现金奖池，参赛领 $75 额度](https://nebiusaibuilderhackathon.devpost.com/): 冠军 $20,000/亚军 $15,000/季军 $10,000/Best Use of NVIDIA $5,000；参赛领 $25 Token Factory+$25 AI Cloud+$25 Tavily
+- [Pavo「第一镜」AI短片大赛：奖金池约¥30,000、69个名额（12-27截止）](https://www.aitop100.cn/infomation/details/35122.html): 现金奖最高¥2,000，61个赛道名额+8个特别奖各¥200；有效投稿领300积分
 - [Perfloop：连接首个代码仓库送 $100 免费预算，免绑卡](https://perfloop.ai/pricing): $100 免费预算（pay-as-you-go，无平台费）
+- [RelayRouter Seedance 2.6 flash 额度兑换码免费领（一码一用）](https://linux.do/t/topic/3429404/1): Seedance 2.6 flash 模型额度兑换码，面额未公布
 - [Render 假期 $15 云额度：新/免费档工作区可领（至 2027-01-02）](https://render.com/blog/git-push-into-2027): $15（约 ¥100，2026-12-25 查），兑换后 2 个月有效
 - [SaveMonery（noa）中转站：注册送 $2，Claude Code/Codex 可用](https://noa.savemonery.com): $2 体验额度（自动到账已下调 $0.10，须 V2EX 帖留 ID 手动补齐）
+- [Secria免费加密邮箱：15GB+2个别名+免费VPN，免绑卡免手机号](https://secria.me/): 15GB邮箱、2个别名、3个文件夹、免费VPN
+- [Sentry Agent Tracing 挑战：3 名各 $1,000 现金（12-27 截止）](https://dev.to/challenges/sentry-2026-12-02): 总奖 $3,000，3 名各 $1,000 + DEV++ 会员
+- [Shirone 白音圣诞活动：12-25至12-27连续签到领免费API额度（金额未公布）](https://www.v2ex.com/t/1267559): 每日签到免费额度+额外奖励，金额官方帖未公布
+- [Steam《The Holiday Express》圣诞火车模拟免费入库（至 2027-1-4，标价 $6.99）](https://keepfreegames.com/): $6.99
 - [Sufy：注册送 $2 API 额度，绑卡再 $8](https://baipiao.org/free/api/sufy-free-10usd-api/): 不绑卡 $2，绑卡合计 $10
+- [TRAE多Agent协作有奖测评：3名1个月Ultra会员+10名¥100京东卡（12-27截止）](https://forum.trae.cn/t/topic/613312): 最佳测评官3位各1个月Ultra会员，优质10位各¥100京东卡，积极参与80位各1,000积分
+- [VideoProc 圣诞日历：27 款软件免费授权，先到先得](https://www.videoproc.com/campaign/adventscalender.htm): 官方称总价值约 $1,340（聚合站口径），多为终身授权
 - [WMZLS：注册送 100 点模型额度（qq 邮箱白名单）](https://baipiao.org/free/api/wmzls-free-100-credits/): 100 点（未订阅×10 倍率）
+- [WiseCleaner 圣诞送软件：LeakCheck 免费领（12-25 至 12-27，标价 $19.90）](https://winningpc.com/wisecleaner-christmas-giveaway/): $19.90（LeakCheck 预激活版）；全活动 11 款 Windows 软件合计标价 $435.63，后续 12-28 Picture Doctor $99.99、12-31 Geekersoft Compressor $29.99
+- [cryptfiles免费加密存储：10GB+无限下载，免绑卡](https://www.cryptfiles.cloud/pricing): 10GB存储、无限下载、30%收益分成、端到端加密
+- [上海工会会员天地：20,000张¥30消费补贴券（12-27到期）](https://finance.sina.cn/2026-12-22/detail-inkeyxxu2563300.d.html): 满¥30.01立减¥30；小红卡支付另最高减¥15可叠加
+- [南京栖霞区百万餐饮消费券：满¥100减¥20，四轮滚动发放](https://feng.ifeng.com/c/8z8V64vx3lP): 满100立减20
 - [吉林市商贸消费券（云闪付，12-25 至 12-31）](https://feng.ifeng.com/c/8z5r3DJSEvS): 商超满100减20/满300减50、成品油满240减20，另银联叠加满100减10
+- [广州开发区家政服务消费券：京东下单8折，单笔最高补¥500、累计¥800](https://feng.ifeng.com/c/8z8ahHLxCjS): 8折补贴，单笔最高¥500，活动期累计最高¥800
 - [抖音小站首期激励：首次投稿申请 ¥100–5,000 DOU+（12-30 截止）](https://blog.hyperindex.org/douyin-mini-site-indie-dev-guide/): DOU+ ¥100–5,000（按粉丝/体验人数），点赞达标可再追加一档 ¥100–5,000
+- [衡阳百万文旅消费券：首批 12-25 18:00 已投放，第二批 12-31 10:00（云闪付领）](https://news.ifeng.com/c/8z8bHNoNMOr): 衡阳市统筹 100 万元市级文旅发展专项资金分批投放，单券面额原文未公布
+- [达州消费券 12-25 开抢：餐饮满800减240、数码满10000减1000（云闪付，定位达州）](https://finance.sina.cn/2026-12-25/detail-inkfieph7091230.d.html): 餐饮最高满800减240、住宿零售满400减100、家政满800减240、手机数码满10000减1000、川超满200减60
+- [阿里云国际站新客 $200 额度：申请审核，60 天有效（月度返额至 12-31）](https://www.alibabacloud.com/en/campaign/smb-coupon?_p_lc=1): $200 一次性额度（无最低消费）+ 免费 AI Token
 - [飓星API 中转站：新用户进群领 $5+顶帖 $3（双旦至 2027-01-03）](https://token.stellaisle.com): 新用户 $5 赠金+顶帖 $3；其余双旦活动须先付费不计
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 343 条
+- [AI 额度](https://mianfeileida.com/ai-credits.html): 349 条
 - [创业额度](https://mianfeileida.com/startup.html): 112 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 41 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 63 条
-- [影视媒体](https://mianfeileida.com/media.html): 16 条
-- [创作者](https://mianfeileida.com/creator.html): 12 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 34 条
-- [政府补贴](https://mianfeileida.com/subsidy.html): 12 条
+- [比赛奖金](https://mianfeileida.com/contest.html): 51 条
+- [云与开发](https://mianfeileida.com/cloud-dev.html): 64 条
+- [影视媒体](https://mianfeileida.com/media.html): 17 条
+- [创作者](https://mianfeileida.com/creator.html): 14 条
+- [SaaS 工具](https://mianfeileida.com/saas.html): 39 条
+- [政府补贴](https://mianfeileida.com/subsidy.html): 15 条
 - [学生](https://mianfeileida.com/student.html): 10 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub.html): 65 条
-- [其他分类](https://mianfeileida.com/other.html): 59 条
+- [其他分类](https://mianfeileida.com/other.html): 62 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
