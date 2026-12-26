@@ -178,6 +178,7 @@ function ensureAll(){
   fetch('/data.json').then(function(r){return r.json();}).then(function(d){
     var seen={};
     cards.forEach(function(c){seen[c.dataset.id]=1;});
+    secCards.forEach(function(c){seen[c.dataset.id]=1;});
     (d.items||[]).forEach(function(it){
       if(seen[it.id]) return;
       var card=buildCard(it); card.style.display='none';
@@ -188,7 +189,7 @@ function ensureAll(){
 }
 // article.card 不能简写 .card:「要绑卡」徽章的 class 是 "badge card",会被误选。
 var cards=Array.prototype.slice.call(document.querySelectorAll('#list article.card'));
-var secCards=[];
+var secCards=[], secVis=0;
 ['freshSec','expSec'].forEach(function(id){var g=document.getElementById(id); if(g){secCards=secCards.concat(Array.prototype.slice.call(g.querySelectorAll('article.card')));}});
 var ncBtn=document.getElementById('nocard'), exBtn=document.getElementById('exp');
 var nc=false, ex=false;
@@ -208,7 +209,8 @@ function matches(el,q){
 function apply(){
   var q=(document.getElementById('q').value||'').trim();
   vis=cards.filter(function(el){return matches(el,q);});
-  secCards.forEach(function(el){el.style.display=matches(el,q)?'':'none';});
+  secVis=0;
+  secCards.forEach(function(el){var m=matches(el,q); if(m) secVis++; el.style.display=m?'':'none';});
   ['freshSec','expSec'].forEach(function(id){
     var g=document.getElementById(id); if(!g) return;
     var any=false;
@@ -228,13 +230,13 @@ function paint(){
     var scope=cards.length;
     var q=(document.getElementById('q').value||'').trim();
     if(allLoading) cnt.textContent='全站 '+total+' 条，正在加载全部条目…';
-    else if(q||nc||ex) cnt.textContent='全站 '+total+' 条，匹配 '+vis.length+' 条'
-      +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
-    else cnt.textContent=(total>scope?'共 '+total+' 条 · 首页显示最新 '+scope+' 条，全部见上方分类页':'共 '+vis.length+' 条')
+    else if(q||nc||ex) cnt.textContent='全站 '+total+' 条，匹配 '+(vis.length+secVis)+' 条'
+      +(vis.length>shown?'（下方当前显示 '+Math.min(shown,vis.length)+' 条）':'');
+    else cnt.textContent=(total>scope?'共 '+total+' 条 · 下方显示 '+scope+' 条，全部见上方分类页':'共 '+vis.length+' 条')
       +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
   }
   var nr=document.getElementById('noresult');
-  if(nr) nr.style.display = (vis.length===0&&!allLoading) ? '' : 'none';
+  if(nr) nr.style.display = (vis.length+secVis===0&&!allLoading) ? '' : 'none';
   var more=document.getElementById('more');
   if(more) more.style.display = vis.length>shown ? '' : 'none';
 }
