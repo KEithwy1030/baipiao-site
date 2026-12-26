@@ -1855,6 +1855,11 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 .sister-desc{display:block;color:var(--secondary);font-size:13px;margin-top:2px}
 .sister-go{flex:0 0 auto;background:var(--signal);color:#fff;font-weight:800;border-radius:var(--radius-s);padding:10px 18px}
 .sister:hover .sister-go{background:#B93F14}
+@media(min-width:1024px){
+.desk-main .headline{order:1}
+.desk-main .sister{order:2}
+.desk-main .briefing{order:3}
+}
 @media(max-width:1023px){
 .desk .sister{order:2;margin-top:14px}
 .desk .expiring-band{order:3}
