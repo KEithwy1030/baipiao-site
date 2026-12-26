@@ -421,8 +421,10 @@ h2{font-family:inherit;font-size:18px}
 .lead-go:hover{background:#B93F14}
 .lead-detail{color:#BFE0E0}
 .lead .share{color:#DDECEC;border:1px solid rgba(255,255,255,.4);border-radius:var(--radius-s);padding:0 12px;margin-left:auto}
-/* 次头条:主栏内三列小卡,不再右侧竖列 */
-.sub-leads{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+/* 次头条:主栏内三列小卡,不再右侧竖列。必须重置旧竖列的
+   grid-template-rows:repeat(3,1fr)(只在 max-width:640 规则里清过),
+   否则桌面三卡占一行、下面两行空行撑出约330px空白(v9真因实测)。 */
+.sub-leads{display:grid;grid-template-columns:1fr;grid-template-rows:none;gap:10px;margin-top:10px}
 @media(min-width:640px){.sub-leads{grid-template-columns:repeat(3,1fr)}}
 .sub-lead{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:var(--radius);padding:12px 13px;display:flex;flex-direction:column;gap:2px}
 .sub-no{display:none}
@@ -603,12 +605,11 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 .card .warn,.warn{background:var(--signal-bg);color:var(--amber)}
 @media(prefers-color-scheme:dark){.expiring-band{box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}.badge.today{background:#B93F14;color:#fff}}
 
-/* ===== v8 修首页左栏大片空白(2026-12-27) =====
-   根因:左右分栏里右栏(倒计时8条+价值榜)远长于左栏首屏段,
-   左栏区块靠普通块流+外边距衔接,一旦右栏撑高行高/粘性定位,
-   左栏次头条与今日简报之间就露出大块空白陪跑。
-   修法:左栏改纵向 flex 紧凑衔接(间距由 gap 统一管,不靠 margin 折叠),
-   右栏独立滚动(限高+overflow),长短互不影响;去掉首屏入场动画的
+/* ===== v8/v9 修首页左栏大片空白(2026-12-27) =====
+   v9 实测真因:.sub-leads 旧竖列规则 grid-template-rows:repeat(3,1fr)
+   未被桌面规则重置(只在 max-width:640 清过),改三列后三卡占一行、
+   下两行空行撑高约330px。已在次头条规则处加 grid-template-rows:none。
+   以下左栏 flex 紧凑衔接+右栏独立滚动保留;去掉首屏入场动画的
    both 填充,避免动画被节流时区块隐身留白。手机单栏顺序不变。 */
 .headline,.expiring-band,.briefing{animation:none}
 @media(min-width:1024px){
