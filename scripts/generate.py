@@ -1374,14 +1374,15 @@ OFFER_TEMPLATE = """<!DOCTYPE html>
 <div class="wrap">
 <p class="meta"><a href="/">首页</a> · <a href="/__CAT_SLUG__.html">__CAT__</a></p>
 <h1>__NAME__</h1>
-<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/feed.xml">订阅更新</a></p>
+<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
 __BODY__
 <footer>
-<p><a href="/__CAT_SLUG__.html">← 更多__CAT__</a> · <a href="/">回免费雷达首页</a> · <a href="/feed.xml">RSS 订阅</a></p>
+<p><a href="/__CAT_SLUG__.html">← 更多__CAT__</a> · <a href="/">回免费雷达首页</a> · <a href="/subscribe.html">订阅更新</a></p>
 <p>条目标注来源与核实口径，领取前请核对官网规则；额度与规则以来源页面为准。</p>
 </footer>
 </div>
 <script>""" + REQUEST_LOG_JS + """</script>
+<script>document.addEventListener('click',function(event){if(typeof gtag!=='function')return;var sub=event.target.closest('a[href="/subscribe.html"]');if(sub){gtag('event','subscribe_open',{page_path:location.pathname});return;}var go=event.target.closest('a.go');if(go){gtag('event','offer_outbound_click',{page_path:location.pathname,destination_domain:new URL(go.href).hostname});}});</script>
 </body>
 </html>
 """
