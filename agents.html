@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>给 Agent 用:免费雷达数据接口</title>
+<meta name="description" content="免费雷达为 AI agent 准备的机器可读接口:今日新增、48 小时内到期、全量机会 JSON,附可直接复制给 Codex/Muse 的监控指令。">
+<link rel="canonical" href="https://mianfeileida.com/agents.html">
+<style>
+:root{--bg:#EEF2F2;--card:#fff;--ink:#12262B;--body:#33474D;--meta:#6E8288;--line:#D8E1E1;--brand:#0A4F5C;--signal:#E4572E;--signal-bg:#FDECE4;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1A1E;--card:#12262B;--ink:#E8F1F1;--body:#C3D4D6;--meta:#7E969B;--line:#234047;--brand:#3FA7B8;--signal:#F0764A;--signal-bg:#3A2318}}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 10px}
+p,li{color:var(--body)}a{color:var(--brand)}
+.lead{font-size:16px}.meta{color:var(--meta);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:12px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--signal-bg);padding:1px 5px;border-radius:4px;word-break:break-all}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;font-family:inherit;font-size:14px;color:var(--body)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--signal)}
+ul{padding-left:20px}.cats{columns:2}
+</style></head><body><main class="wrap">
+<h1>给 Agent 用:免费雷达数据接口</h1>
+<p class="lead">免费雷达每天更新免费试用、限时免费、AI 与云服务额度和创业扶持。
+人看<a href="/">首页</a>,agent 用这里的 JSON 接口定时监控,有新机会就提醒主人。</p>
+<p class="meta">当前版本 v99 · 数据更新 2026-12-26 21:29 · 在架 825 条 ·
+今日新增 <span class="num">38</span> 条 · 48 小时内到期 <span class="num">27</span> 条</p>
+
+<h2>接口清单</h2>
+<div class="card"><table>
+<tr><th>接口</th><th>用途</th></tr>
+<tr><td><code>GET /api/today.json</code></td><td>今日新增,全字段。日常监控拉这个</td></tr>
+<tr><td><code>GET /api/expiring.json</code></td><td>48 小时内到期,全字段。优先提醒</td></tr>
+<tr><td><code>GET /api/recent.json</code></td><td>近 7 天新增,精简字段。漏查时补</td></tr>
+<tr><td><code>GET /api/opportunities-lite.json</code></td><td>全量精简版,适合定期比对</td></tr>
+<tr><td><code>GET /api/opportunities.json</code></td><td>全量全字段</td></tr>
+<tr><td><code>GET /api/category/&lt;slug&gt;.json</code></td><td>按分类,清单见下</td></tr>
+<tr><td><code>GET /api/index.json</code></td><td>接口索引、字段说明、分类清单</td></tr>
+<tr><td><code>GET /feed.json</code> · <code>GET /feed.xml</code></td><td>JSON Feed / RSS 订阅,最新 50 条</td></tr>
+<tr><td><code>GET /skill.md</code></td><td>可下载的 agent 监控指令文件,装上就能跑</td></tr>
+</table></div>
+
+<h2>怎么判断有没有新东西</h2>
+<ul>
+<li>每个接口都带 <code>version</code>、<code>generated_at</code>、<code>checksum</code>。
+先比对 version/checksum,和上次一样就结束,不用拉全量。</li>
+<li>增量:拉 today/recent,按 <code>id</code> 和已提醒记录去重,同一条只提醒一次。</li>
+<li>频率:每天 2 次足够(本站早晚更新)。礼貌抓取:只拉需要的接口,
+不要并发刷全量,带正常 User-Agent,尊重缓存。</li>
+</ul>
+
+<h2>字段含义</h2>
+<div class="card"><table>
+<tr><th>字段</th><th>含义</th></tr>
+<tr><td><code>id</code></td><td>唯一标识,去重用</td></tr>
+<tr><td><code>title</code> / <code>value_text</code></td><td>标题 / 价值原文</td></tr>
+<tr><td><code>value_amount</code> / <code>currency</code></td><td>价值金额与币种(解析值,可能为空)</td></tr>
+<tr><td><code>category</code></td><td>分类键,如 ai_credits、startup、cloud_dev</td></tr>
+<tr><td><code>what</code> / <code>how</code> / <code>requirements</code></td><td>是什么 / 怎么领 / 门槛</td></tr>
+<tr><td><code>needs_card</code></td><td>是否要绑卡(true 要绑,注意自动续费)</td></tr>
+<tr><td><code>deadline</code> / <code>deadline_label</code></td><td>截止时间 / 截止说明(以说明为准)</td></tr>
+<tr><td><code>expiring_48h</code></td><td>是否 48 小时内到期</td></tr>
+<tr><td><code>added_at</code> / <code>verified_label</code></td><td>上架日期 / 核实口径</td></tr>
+<tr><td><code>source_url</code> / <code>detail_url</code></td><td>来源领取链接 / 本站详情页</td></tr>
+</table></div>
+
+<h2>复制给你的 Agent(中文)</h2>
+<p>把下面这段发给你的 Codex、Muse 或其他能跑定时任务的 agent,
+它就能替你盯着。偏好那句换成你自己的。</p>
+<pre>帮我长期监控免费雷达(mianfeileida.com),它每天更新免费试用、限时免费和免费额度。
+每天早晚各查一次 https://mianfeileida.com/api/today.json 和 https://mianfeileida.com/api/expiring.json。
+先比对返回里的 version 和 checksum,和上次一样就不用往下看。
+有新条目时,按我的偏好筛选(把这句换成你的:比如只要 AI 额度、云服务和创业扶持,不要游戏和消费券;要绑卡的单独标注),
+符合的提醒我:标题、值多少钱、怎么领、要不要绑卡、截止时间、领取链接。
+同一条只提醒一次,记住提醒过的 id。48 小时内到期且符合偏好的,优先提醒。
+领取前提醒我核对官网要求,不要替我注册、绑卡或付费。</pre>
+
+<h2>Copy to your agent (English)</h2>
+<pre>Monitor Free Radar (mianfeileida.com) for me long-term. It publishes free trials,
+limited-time freebies and free credits daily.
+Twice a day (morning and evening), fetch https://mianfeileida.com/api/today.json
+and https://mianfeileida.com/api/expiring.json.
+First compare the version and checksum fields with last time; if unchanged, stop.
+For new items, filter by my preferences (replace this with yours, e.g. only AI
+credits, cloud and startup programs; no games or coupons; flag card-required ones),
+and notify me with: title, value, how to claim, card required or not, deadline,
+and the claim link. Notify each id only once; remember notified ids.
+Prioritize matching items expiring within 48 hours.
+Remind me to verify requirements on the official site before claiming.
+Never register, add a card, or pay on my behalf.</pre>
+
+<h2>分类接口</h2>
+<ul class="cats"><li><a href="/api/category/ai-credits.json">ai_credits</a> 359 条</li><li><a href="/api/category/assets.json">assets</a> 10 条</li><li><a href="/api/category/cheap-sub.json">cheap_sub</a> 65 条</li><li><a href="/api/category/cloud-dev.json">cloud_dev</a> 64 条</li><li><a href="/api/category/competition.json">competition</a> 1 条</li><li><a href="/api/category/contest.json">contest</a> 50 条</li><li><a href="/api/category/creator.json">creator</a> 13 条</li><li><a href="/api/category/ending-soon.json">ending_soon</a> 2 条</li><li><a href="/api/category/finance.json">finance</a> 12 条</li><li><a href="/api/category/free-tool.json">free_tool</a> 9 条</li><li><a href="/api/category/free-training.json">free_training</a> 1 条</li><li><a href="/api/category/games.json">games</a> 9 条</li><li><a href="/api/category/media.json">media</a> 17 条</li><li><a href="/api/category/monitor.json">monitor</a> 4 条</li><li><a href="/api/category/policy.json">policy</a> 1 条</li><li><a href="/api/category/referral.json">referral</a> 3 条</li><li><a href="/api/category/saas.json">saas</a> 49 条</li><li><a href="/api/category/small.json">small</a> 6 条</li><li><a href="/api/category/startup.json">startup</a> 113 条</li><li><a href="/api/category/startup-credits.json">startup_credits</a> 1 条</li><li><a href="/api/category/student.json">student</a> 10 条</li><li><a href="/api/category/subsidy.json">subsidy</a> 15 条</li><li><a href="/api/category/travel.json">travel</a> 11 条</li></ul>
+
+<p class="meta">领取前请核对官网的要求与截止时间;要绑卡的条目注意自动续费价格。
+接口数据与首页同源,每天早晚更新。</p>
+</main></body></html>

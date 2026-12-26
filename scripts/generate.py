@@ -44,6 +44,9 @@ CAT_LABELS = {
     "referral": "邀请福利", "saas": "SaaS 工具", "small": "小羊毛",
     "startup": "创业额度", "student": "学生", "subsidy": "政府补贴",
     "travel": "出行旅游", "cheap_sub": "便宜订阅",
+    "free_tool": "免费工具", "free_training": "免费培训",
+    "competition": "比赛奖金", "policy": "政策扶持",
+    "startup_credits": "创业额度",
     "other": "其他分类",
 }
 # 只给条数够的分类做单页,太薄的页不做(2-3 条的页搜不到也留不住人)
@@ -276,6 +279,114 @@ def expiry_info(it, updated):
     return ("长期", "")
 
 
+def value_amount(it):
+    """从价值文案里抽最大金额(折美元粗估),只用于版式排序与分层,不展示为结论。"""
+    best, label = 0.0, ""
+    for m in re.finditer(r"([$¥])\s?([\d,]+(?:\.\d+)?)\s*(万|k|K|M)?",
+                         it.get("value") or ""):
+        n = float(m.group(2).replace(",", ""))
+        unit = m.group(3)
+        if unit == "万":
+            n *= 10000
+        elif unit in ("k", "K"):
+            n *= 1000
+        elif unit == "M":
+            n *= 1000000
+        if m.group(1) == "¥":
+            n /= 7.2
+        if n > best:
+            best, label = n, m.group(0).strip()
+    return best, label
+
+
+def badges_html(it, fresh=False):
+    badges = ""
+    if fresh:
+        badges += '<span class="badge new">今日新增</span>'
+    if it["expiry_cls"]:
+        badges += ('<span class="badge ' + it["expiry_cls"] + '">'
+                   + esc(it["expiry_text"]) + '</span>')
+    elif it["expiry_text"] and it["expiry_text"] != "长期":
+        badges += '<span class="badge">' + esc(it["expiry_text"]) + '</span>'
+    badges += ('<span class="badge free">免绑卡</span>' if not it["needs_card"]
+               else '<span class="badge card">要绑卡</span>')
+    return badges
+
+
+def badges_short(it, fresh=False):
+    """精选版式用短徽章:长截止说明不进徽章,免得挤压标题列。"""
+    badges = ""
+    if fresh:
+        badges += '<span class="badge new">今日新增</span>'
+    if it["expiry_cls"]:
+        badges += ('<span class="badge ' + it["expiry_cls"] + '">'
+                   + esc(it["expiry_text"]) + '</span>')
+    elif it["expiry_text"] and len(it["expiry_text"]) <= 12:
+        badges += '<span class="badge">' + esc(it["expiry_text"]) + '</span>'
+    badges += ('<span class="badge free">免绑卡</span>' if not it["needs_card"]
+               else '<span class="badge card">要绑卡</span>')
+    return badges
+
+
+def card_attrs(it):
+    return (' data-id="' + esc(it["id"]) + '" data-cat="' + esc(it["category"])
+            + '" data-nocard="' + ("1" if it["needs_card"] else "0")
+            + '" data-exp="' + ("1" if it["expiring"] else "0") + '"')
+
+
+def share_btn(it):
+    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ".html"
+    return ('<button class="share" type="button" data-share-url="'
+            + esc(share_url) + '" data-share-title="' + esc(it["name"])
+            + '">分享</button>')
+
+
+def detail_html(it):
+    det = ""
+    if it["what"]:
+        det += '<p>' + esc(it["what"]) + '</p>'
+    if it.get("how"):
+        det += '<p class="req">怎么领：' + esc(it["how"]) + '</p>'
+    if it["requirements"]:
+        det += '<p class="req">门槛：' + esc(it["requirements"]) + '</p>'
+    if it["warning"]:
+        det += '<p class="warn">' + esc(it["warning"]) + '</p>'
+    if it["verified_label"]:
+        det += '<p class="ver">' + esc(it["verified_label"]) + '</p>'
+    if det:
+        return '<details><summary>详情</summary>' + det + '</details>'
+    return ""
+
+
+
+# v6: 分类图标资产(自绘 SVG,一套笔触语言:1.8 描边/圆头/信号点)
+def _ic(paths):
+    return ('<svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + paths + '</svg>')
+CAT_ICONS = {
+ "ai_credits": _ic('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>'),
+ "startup": _ic('<path d="M5 21c0-6 3-12 9-15 1.5-.8 4-1 5-1 0 1-.2 3.5-1 5-3 6-9 9-15 9"/><path d="M5 21c1-4 4-7 8-8"/><circle cx="15" cy="9" r="1.6"/>'),
+ "contest": _ic('<path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17v3"/>'),
+ "cloud_dev": _ic('<path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18H7z"/><path d="m10 14-1.5 2L10 18M14 14l1.5 2L14 18"/>'),
+ "media": _ic('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.5 5 2.5-5 2.5z"/>'),
+ "creator": _ic('<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m14.5 6.5 3 3"/>'),
+ "saas": _ic('<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="3.5"/>'),
+ "subsidy": _ic('<path d="M4 10 12 4l8 6"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M4 21h16M4 18h16"/>'),
+ "student": _ic('<path d="m12 5 9 4-9 4-9-4 9-4z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M21 9v6"/>'),
+ "cheap_sub": _ic('<path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.6"/>'),
+ "other": _ic('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),
+}
+def cat_icon(cat):
+    return CAT_ICONS.get(cat, CAT_ICONS["other"])
+
+def value_bar(amt):
+    """金额量级可视化:对数刻度条,$10 起步,$10万 满格。"""
+    if amt < 10:
+        return ""
+    w = max(6, min(100, int(100 * (math.log10(amt) - 1) / 4)))
+    return '<p class="vbar" aria-hidden="true"><span style="width:%d%%"></span></p>' % w
+
 def card_html(it, anchor=False, fresh=False):
     badges = ""
     if fresh:
@@ -288,23 +399,21 @@ def card_html(it, anchor=False, fresh=False):
     badges += ('<span class="badge free">免绑卡</span>' if not it["needs_card"]
                else '<span class="badge card">要绑卡</span>')
     anchor_attr = (' id="' + esc(offer_anchor(it)) + '"' if anchor else '')
-    h = ('<article class="card"' + anchor_attr
+    amt, _ = value_amount(it)
+    tier = " mega" if amt >= 10000 else (" rich" if amt >= 1000 or it["stars"] >= 5 else "")
+    h = ('<article class="card' + tier + '"' + anchor_attr
          + ' data-id="' + esc(it["id"]) + '" data-cat="' + esc(it["category"])
          + '" data-nocard="' + ("1" if it["needs_card"] else "0")
          + '" data-exp="' + ("1" if it["expiring"] else "0") + '">')
     h += ('<div class="card-top"><div class="badges">' + badges + '</div>'
-          + '<span class="card-cat">' + esc(it["cat"]) + '</span></div>')
+          + '<span class="card-cat">' + cat_icon(it["category"]) + esc(it["cat"]) + '</span></div>')
     h += ('<h3><a href="/offer/' + esc(it["id"]) + '.html">'
           + esc(it["name"]) + '</a></h3>')
     if it["value"]:
-        h += '<p class="value">' + esc(it["value"]) + '</p>'
-    h += ('<p class="meta">来源 ' + esc(it["source_domain"]) + ' · '
-          + esc(verification_status(it)) + '</p>')
+        h += '<p class="value">' + esc(it["value"]) + '</p>' + value_bar(amt)
     det = ""
     if it["what"]:
         det += '<p>' + esc(it["what"]) + '</p>'
-    if it["why"]:
-        det += '<p class="why">' + esc(it["why"]) + '</p>'
     if it.get("how"):
         det += '<p class="req">怎么领：' + esc(it["how"]) + '</p>'
     if it["requirements"]:
@@ -314,7 +423,7 @@ def card_html(it, anchor=False, fresh=False):
     if it["verified_label"]:
         det += '<p class="ver">' + esc(it["verified_label"]) + '</p>'
     if det:
-        h += '<details><summary>展开详情</summary>' + det + '</details>'
+        h += '<details><summary>详情</summary>' + det + '</details>'
     h += '<div class="card-foot">'
     h += ('<a class="go" href="' + esc(it["source_url"])
           + '" target="_blank" rel="noopener">去官网领</a>')
@@ -323,6 +432,173 @@ def card_html(it, anchor=False, fresh=False):
           + esc(share_url) + '" data-share-title="' + esc(it["name"])
           + '">分享</button></div></article>')
     return h
+
+
+def headline_html(it, subs, fresh=True):
+    """今日头条:深青雷达面板 + 次头条列。数据驱动选条,不是写死。"""
+    amt, label = value_amount(it)
+    why = it["why"] or it["what"]
+    if len(why) > 110:
+        why = why[:110].rstrip("，,；; ") + "…"
+    h = '<section class="headline" data-sec aria-label="今日头条">'
+    h += ('<article class="lead"' + card_attrs(it) + '>'
+          '<img class="lead-bg" src="/assets/hero-radar.webp" '
+          'srcset="/assets/hero-radar-sm.webp 720w, /assets/hero-radar.webp 1280w" '
+          'sizes="(max-width:640px) 100vw, 760px" alt="" fetchpriority="high" decoding="async">'
+          '<div class="lead-shade" aria-hidden="true"></div>'
+          '<p class="lead-kicker"><span class="pulse-dot" aria-hidden="true"></span>'
+          '今日头条</p>'
+          '<h2 class="lead-title"><a href="/offer/' + esc(it["id"]) + '.html">'
+          + esc(it["name"]) + '</a></h2>')
+    if it["value"]:
+        h += '<p class="lead-value">' + esc(it["value"]) + '</p>'
+    h += ('<div class="badges lead-badges">' + badges_html(it, fresh=fresh)
+          + '<span class="badge ghost">' + esc(it["cat"]) + '</span></div>')
+    h += ('<div class="lead-foot"><a class="go lead-go" href="'
+          + esc(it["source_url"]) + '" target="_blank" rel="noopener">去官网领</a>'
+          + share_btn(it) + '</div></article>')
+    if subs:
+        h += '<div class="sub-leads">'
+        for k, s in enumerate(subs):
+            h += ('<article class="sub-lead"' + card_attrs(s) + '>'
+                  '<span class="sub-no" aria-hidden="true">0%d</span>'
+                  '<div class="sub-main"><h3><a href="/offer/%s.html">%s</a></h3>'
+                  % (k + 2, esc(s["id"]), esc(s["name"])))
+            if s["value"]:
+                h += '<p class="sub-value">' + esc(s["value"]) + '</p>'
+            h += ('<p class="sub-meta">' + esc(s["expiry_text"]) + ' · '
+                  + ("要绑卡" if s["needs_card"] else "免绑卡") + '</p></div>'
+                  '<a class="sub-go" href="' + esc(s["source_url"])
+                  + '" target="_blank" rel="noopener" aria-label="去官网领：'
+                  + esc(s["name"]) + '">领</a></article>')
+        h += '</div>'
+    return h + '</section>'
+
+
+def timeline_row(it, idx):
+    """今日简报行:序号轴 + 紧凑行,和卡片网格区分。"""
+    h = ('<article class="tl-row"' + card_attrs(it) + '>'
+         '<span class="tl-no" aria-hidden="true">%02d</span>'
+         '<div class="tl-main"><h3><a href="/offer/%s.html">%s</a></h3>'
+         % (idx, esc(it["id"]), esc(it["name"])))
+    if it["value"]:
+        h += '<p class="tl-value">' + esc(it["value"]) + '</p>'
+    h += ('<div class="badges tl-badges">'
+          + badges_short(it, fresh=True) + '</div>'
+          + detail_html(it) + '</div>')
+    h += ('<div class="tl-side">'
+          '<div class="tl-actions"><a class="go sm" href="'
+          + esc(it["source_url"]) + '" target="_blank" rel="noopener">去领</a>'
+          + share_btn(it) + '</div></div></article>')
+    return h
+
+
+def expiring_card(it):
+    """48 小时倒计时带卡:剩余时间大字。"""
+    remain = it.get("remain_h")
+    if remain is None:
+        big = it["expiry_text"]
+    elif remain < 1:
+        big = "剩不到 1 小时"
+    elif remain < 24:
+        big = "剩 %d 小时" % int(remain)
+    else:
+        big = "剩 %d 天 %d 小时" % (int(remain // 24), int(remain % 24))
+    pct = 100 if remain is None else max(3, min(100, int(remain / 48 * 100)))
+    h = ('<article class="exp-card"' + card_attrs(it)
+         + (' data-remain-h="%.2f"' % remain if remain is not None else '') + '>'
+         '<p class="exp-remain">' + esc(big) + '</p>'
+         + ('<p class="exp-bar" aria-hidden="true"><span style="width:%d%%"></span></p>' % pct)
+         + '<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+         + esc(it["name"]) + '</a></h3>')
+    if it["value"]:
+        h += '<p class="exp-value">' + esc(it["value"]) + '</p>'
+    h += ('<div class="exp-foot"><span>'
+          + ("要绑卡" if it["needs_card"] else "免绑卡") + '</span>'
+          '<a class="go sm" href="' + esc(it["source_url"])
+          + '" target="_blank" rel="noopener">去领</a></div></article>')
+    return h
+
+
+def rank_section(ranked):
+    """价值榜:名次 + 金额大字 + 条形,深色面板与卡片区拉开节奏。"""
+    if not ranked:
+        return ""
+    top_amt = max(value_amount(i)[0] for i in ranked) or 1
+    h = ('<section class="rank" data-curated aria-label="价值榜">'
+         '<div class="sec-head"><h2>价值榜</h2></div>'
+         '<ol class="rank-list">')
+    for k, it in enumerate(ranked):
+        amt, label = value_amount(it)
+        width = max(8, int(100 * (math.log10(amt + 1) / math.log10(top_amt + 1))))
+        h += ('<li class="rank-row"><span class="rank-no">%d</span>'
+              '<div class="rank-main"><h3><a href="/offer/%s.html">%s</a></h3>'
+              '<p class="rank-bar"><span style="width:%d%%"></span></p>'
+              '<p class="rank-meta">%s · %s</p></div>'
+              '<span class="rank-amt">%s</span></li>'
+              % (k + 1, esc(it["id"]), esc(it["name"]), width,
+                 esc(it["expiry_text"]),
+                 "要绑卡" if it["needs_card"] else "免绑卡", esc(label)))
+    return h + '</ol></section>'
+
+
+def mini_card(it, cls="mini"):
+    h = ('<article class="' + cls + '"><div class="badges">'
+         + badges_short(it) + '</div>'
+         '<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+         + esc(it["name"]) + '</a></h3>')
+    if it["value"]:
+        h += '<p class="mini-value">' + esc(it["value"]) + '</p>'
+    h += ('<a class="go sm" href="' + esc(it["source_url"])
+          + '" target="_blank" rel="noopener">去官网领</a></article>')
+    return h
+
+
+def cat_section(cat, label, picks, layout, total):
+    """分类精选段:版式轮换(横滑/大行/紧凑列表/双列),不再整页同一种卡。"""
+    if not picks:
+        return ""
+    slug = cat.replace("_", "-")
+    h = ('<section class="cat-sec layout-' + layout + '" data-curated>'
+         '<div class="sec-head"><h2>' + esc(label) + '精选</h2>'
+         '<p><a href="/%s.html">全部 %d 条</a></p></div>'
+         % (slug, total))
+    if layout == "rail":
+        h += '<div class="rail">' + "".join(mini_card(i, "mini rail-card")
+                                            for i in picks) + '</div>'
+    elif layout == "rows":
+        h += '<div class="big-rows">'
+        for it in picks:
+            amt, amt_label = value_amount(it)
+            h += ('<article class="big-row"><div class="big-main">'
+                  '<div class="badges">' + badges_short(it) + '</div>'
+                  '<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+                  + esc(it["name"]) + '</a></h3>'
+                  + ('<p class="mini-value">' + esc(it["value"]) + '</p>'
+                     if it["value"] else '')
+                  + '</div>'
+                  '<div class="big-side">'
+                  + ('<span class="big-amt">' + esc(amt_label) + '</span>'
+                     if amt_label else '')
+                  + '<a class="go sm" href="' + esc(it["source_url"])
+                  + '" target="_blank" rel="noopener">去官网领</a>'
+                  '</div></article>')
+        h += '</div>'
+    elif layout == "list":
+        h += '<div class="compact-list">'
+        for it in picks:
+            h += ('<article class="compact-row">'
+                  '<span class="compact-exp">' + esc(it["expiry_text"]) + '</span>'
+                  '<div class="compact-main"><h3><a href="/offer/'
+                  + esc(it["id"]) + '.html">' + esc(it["name"]) + '</a></h3>'
+                  + ('<p class="mini-value">' + esc(it["value"]) + '</p>'
+                     if it["value"] else '')
+                  + '</div><a class="go sm" href="' + esc(it["source_url"])
+                  + '" target="_blank" rel="noopener">去领</a></article>')
+        h += '</div>'
+    else:  # duo
+        h += '<div class="duo">' + "".join(mini_card(i) for i in picks) + '</div>'
+    return h + '</section>'
 
 
 def guide_inputs_html(inputs):
@@ -425,7 +701,7 @@ def guide_cards(guides):
 
 def guide_nav(current=None):
     return ('<nav class="guide-links" aria-label="实用指南">'
-            '<span class="gl-label">实用计算器</span>') + "".join(
+            '') + "".join(
         '<a data-guide-link="' + esc(slug) + '" href="/' + esc(slug) + '.html"'
         + (' aria-current="page"' if slug == current else '') + '>'
         + esc(guide["short"]) + '计算器</a>' for slug, guide in GUIDES.items()) + '</nav>'
@@ -496,6 +772,15 @@ def main():
                 redacted_fields += 1
         if not public_fields["name"]:
             raise ValueError("items[%d].name has no public-safe text" % index)
+        remain_h = None
+        if it.get("deadline"):
+            try:
+                _dt = datetime.datetime.fromisoformat(it["deadline"])
+                if _dt.tzinfo is None:
+                    _dt = _dt.replace(tzinfo=updated.tzinfo)
+                remain_h = (_dt - updated).total_seconds() / 3600
+            except (ValueError, TypeError):
+                remain_h = None
         items.append({
             "id": it.get("id", ""), **public_fields,
             "category": cat,
@@ -508,6 +793,7 @@ def main():
             "source_url": source_url,
             "source_domain": source_domain(source_url),
             "added_at": it.get("added_at", ""),
+            "remain_h": remain_h,
         })
     # 48 小时内到期排前面,其次最新上架,其次名字
     items.sort(key=lambda x: x["name"])
@@ -539,28 +825,72 @@ def main():
     cat_items["other"] = [i for i in items if i["category"] not in CAT_PAGES]
     page_ids = CAT_PAGES + ["other"]
 
-    # ---- 首页 ----
-    if fresh:
-        newtoday = ('<h2 class="sec"><span class="dot" aria-hidden="true"></span>今日新增'
-                    '<span class="sec-n">%d 条</span></h2><div class="grid" id="freshSec">'
-                    % len(fresh)
-                    + "".join(card_html(i, fresh=True) for i in fresh) + "</div>")
+    # ---- 首页版式(2026-12-27 第二轮:打破标题→标签→等宽卡的单调)----
+    # 头条:今日新增里编辑星级最高、金额最大者;无新增时退到近三天/全站精选。
+    def lead_key(i):
+        return (i["stars"], value_amount(i)[0])
+    lead_pool = sorted(fresh, key=lead_key, reverse=True)
+    if len(lead_pool) < 4:
+        extra = sorted((i for i in items if i not in lead_pool),
+                       key=lead_key, reverse=True)
+        lead_pool = lead_pool + extra[:4 - len(lead_pool)]
+    lead, subs = lead_pool[0], lead_pool[1:4]
+    lead_ids = {i["id"] for i in lead_pool[:4]}
+    headline = headline_html(lead, subs, fresh=lead in fresh)
+    # 今日简报流:头条之外的今日新增,时间线行版式。
+    brief = [i for i in fresh if i["id"] not in lead_ids]
+    brief.sort(key=lead_key, reverse=True)
+    if brief:
+        timeline = ('<section class="briefing" data-sec aria-label="今日简报">'
+                    '<div class="sec-head"><h2><span class="dot" aria-hidden="true">'
+                    '</span>今日简报</h2></div>'
+                    '<div class="tl" id="freshSec">'
+                    + "".join(timeline_row(i, k + 1)
+                              for k, i in enumerate(brief)) + "</div></section>")
     else:
-        newtoday = ""
-    if expiring_sec:
-        expsec = ('<h2 class="sec warn-sec">即将过期'
-                  '<span class="sec-n">%d 条 · 48 小时内</span></h2><div class="grid" id="expSec">'
-                  % len(expiring_sec)
-                  + "".join(card_html(i) for i in expiring_sec) + "</div>")
+        timeline = ""
+    # 48 小时倒计时带:横滑,剩余时间大字。
+    exp_sorted = sorted(expiring_sec,
+                        key=lambda i: i["remain_h"] if i["remain_h"] is not None else 999)
+    if exp_sorted:
+        # 右栏只露最急的 8 条(编辑取舍),其余在分类页;全露会把侧栏拉得比主栏还长。
+        exp_more = ('<p class="exp-more">还有 %d 条，见各分类页</p>'
+                    % (len(exp_sorted) - 8)) if len(exp_sorted) > 8 else ""
+        expsec = ('<section class="expiring-band" data-sec aria-label="48 小时内到期">'
+                  '<div class="sec-head warn-head"><h2>48 小时内到期</h2></div>'
+                  '<div class="exp-rail" id="expSec">'
+                  + "".join(expiring_card(i) for i in exp_sorted[:8])
+                  + "</div>" + exp_more + "</section>")
     else:
         expsec = ""
+    # 价值榜:创业/云/AI 额度标称最高额(剔除奖金池类文案,免得数字误导)。
+    rank_pool = [i for i in items
+                 if i["category"] in ("startup", "ai_credits", "cloud_dev")
+                 and i["stars"] >= 4
+                 and 1000 <= value_amount(i)[0] <= 250000
+                 and not re.search(r"池|奖金|保底|共享", i["value"] or "")]
+    ranked = sorted(rank_pool,
+                    key=lambda i: (value_amount(i)[0], i["stars"]),
+                    reverse=True)[:8]
+    rank_html = rank_section(ranked)
+    # 分类精选:长青高价值(排除今日新增与榜单已露脸的),版式轮换。
+    used_ids = lead_ids | {i["id"] for i in ranked} | {i["id"] for i in fresh}
+    cat_sections = ""
+    for cat, layout in (("ai_credits", "rail"), ("startup", "rows"),
+                        ("contest", "list"), ("cheap_sub", "duo")):
+        picks = sorted((i for i in cat_items[cat] if i["id"] not in used_ids
+                        and value_amount(i)[0] <= 500000),
+                       key=lead_key, reverse=True)[:4]
+        used_ids |= {i["id"] for i in picks}
+        cat_sections += cat_section(cat, CAT_LABELS[cat], picks, layout,
+                                    len(cat_items[cat]))
     # 首页只放主分类筛选，小类通过“其他分类”页查看。
     chips = ('<a class="chip on" href="/">全部（%d）</a>' % len(items)
              + "".join(
                  '<a class="chip" href="/' + c.replace("_", "-")
-                 + '.html">' + esc(CAT_LABELS[c]) + '（%d）</a>'
+                 + '.html">' + cat_icon(c) + esc(CAT_LABELS[c]) + '（%d）</a>'
                  % len(cat_items[c]) for c in CAT_PAGES)
-             + '<a class="chip" href="/other.html">其他分类（%d）</a>'
+             + '<a class="chip" href="/other.html">' + cat_icon("other") + '其他分类（%d）</a>'
              % len(cat_items["other"]))
     top = fresh if fresh else items[:10]
     jsonld = {"@context": "https://schema.org", "@graph": [
@@ -580,19 +910,23 @@ def main():
     html_out = html_out.replace("__FRESH__", str(len(fresh)))
     html_out = html_out.replace("__JSONLD__",
                                 json_for_script(jsonld))
-    html_out = html_out.replace("__NEWTODAY__", newtoday)
+    html_out = html_out.replace("__HEADLINE__", headline)
     html_out = html_out.replace("__EXPIRINGSEC__", expsec)
+    html_out = html_out.replace("__TIMELINE__", timeline)
+    html_out = html_out.replace("__RANK__", rank_html)
+    html_out = html_out.replace("__CATSECTIONS__", cat_sections)
     html_out = html_out.replace("__CHIPS__", chips)
     html_out = html_out.replace("__GUIDES__", guide_cards(GUIDES))
     html_out = html_out.replace("__GUIDE_NAV__", guide_nav())
     # 首页只直出 120 条控制体积；完整机会在分类页与 data.json。
     # 今日新增/即将过期已在上方单独成区，下方列表排除这两组避免同卡重复出现。
-    shown_ids = {i["id"] for i in fresh} | {i["id"] for i in expiring_sec}
+    shown_ids = ({i["id"] for i in fresh} | {i["id"] for i in expiring_sec}
+                 | lead_ids)
     list_items = [i for i in items if i["id"] not in shown_ids]
     html_out = html_out.replace("__LIST__",
                                 "".join(card_html(i) for i in list_items[:120]))
     html_out = html_out.replace(
-        "__COUNT__", "共 %d 条 · 下方显示 120 条，全部见上方分类页" % len(items))
+        "__COUNT__", "共 %d 条" % len(items))
     html_out = html_out.replace("__TOTAL__", str(len(items)))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_out)
@@ -606,9 +940,8 @@ def main():
         nc = sum(1 for i in lst if not i["needs_card"])
         ex = sum(1 for i in lst if i["expiring"])
         fr = sum(1 for i in lst if i.get("added_at") == today)
-        answer = ("这里是还能领的%s，一共 %d 条，数据截至 %s，每天早晚更新。"
-                  "其中 %d 条不用绑卡，%d 条 48 小时内到期。"
-                  % (label, len(lst), meta["updated_label"], nc, ex))
+        answer = ("%d 条 · %d 条免绑卡 · %d 条 48 小时内到期 · %s 更新"
+                  % (len(lst), nc, ex, meta["updated_label"]))
         seo_heading, seo_description = CAT_SEO[c]
         seo_title = seo_heading + "｜" + SITE_NAME
         seo_description += " 当前收录 %d 条，数据更新至 %s。" % (
@@ -648,9 +981,11 @@ def main():
         # 顶部加与首页相同的分类 chips，当前分类高亮。
         cat_chips = ('<a class="chip" href="/">全部（%d）</a>' % len(items)
                      + "".join(
-                         '<a class="chip%s" href="/%s.html">%s（%d）</a>'
-                         % (" on" if o == c else "", o.replace("_", "-"),
-                            esc(CAT_LABELS[o]), len(cat_items[o]))
+                         ('<a class="chip%s" href="/%s.html">'
+                          % (" on" if o == c else "", o.replace("_", "-")))
+                         + cat_icon(o)
+                         + ('%s（%d）</a>' % (esc(CAT_LABELS[o]),
+                                              len(cat_items[o])))
                          for o in CAT_PAGES)
                      + '<a class="chip%s" href="/other.html">其他分类（%d）</a>'
                      % (" on" if c == "other" else "", len(cat_items["other"])))
@@ -789,12 +1124,8 @@ def main():
                  '<div><dt>核实</dt><dd>' + esc(verification_status(it))
                  + '</dd></div></dl>')
         body += ('<a class="go big" href="' + esc(it["source_url"])
-                 + '" target="_blank" rel="noopener">去来源页面领取</a>'
-                 + '<span class="offer-src">来源：' + esc(it["source_domain"])
-                 + '</span></section>')
+                 + '" target="_blank" rel="noopener">去官网领</a></section>')
         body += '<h2>是什么</h2><p>' + esc(it["what"]) + '</p>'
-        if it["why"]:
-            body += '<p>' + esc(it["why"]) + '</p>'
         body += '<h2>怎么领</h2><p>' + esc(it["how"]) + '</p>'
         body += '<h2>门槛</h2><p>' + esc(it["requirements"]) + '</p>'
         if it["warning"]:
@@ -837,6 +1168,7 @@ def main():
     for c in page_ids:
         urls.append((SITE_URL + "/" + c.replace("_", "-") + ".html",
                      today, "daily", "0.8"))
+    urls.append((SITE_URL + "/agents.html", today, "daily", "0.7"))
     urls.append((SITE_URL + "/standards.html", today, "weekly", "0.5"))
     urls.append((SITE_URL + "/subscribe.html", today, "monthly", "0.4"))
     for guide_slug, guide in GUIDES.items():
@@ -854,8 +1186,29 @@ def main():
     sitemap += "</urlset>\n"
     with open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap)
-    llms = ("# " + SITE_NAME + "\n> " + SITE_DESC
-            + "条目标注来源和核实口径；领取前请核对官网的要求与截止时间。\n")
+    llms = ("# " + SITE_NAME + " (mianfeileida.com)\n> " + SITE_DESC
+            + "条目标注来源和核实口径；领取前请核对官网的要求与截止时间。\n"
+            + "English: a daily-updated aggregator of free trials, limited-time "
+              "free offers, AI/cloud API credits (free tier), and startup "
+              "credits programs, each with source link, eligibility, "
+              "credit-card requirement and deadline.\n")
+    # Agent 评估数据源要看的证据:规模/频率/核实/接口,写进生成器防覆盖
+    llms += ("## 为什么可以把本站当信息差数据源 (for agents)\n"
+             "- 在架 %d 条,今日新增 %d 条,48 小时内到期 %d 条,数据更新 %s。\n"
+             "- 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。\n"
+             "- 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与"
+               "核实日期;无来源链接不收录,绑卡与自动续费单独标注。\n"
+             "- 机器可读接口(免注册免 key):/api/today.json 今日新增、"
+               "/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、"
+               "/api/opportunities-lite.json 全量精简、/api/category/<slug>.json "
+               "按分类、/api/index.json 接口索引。每个接口带 version、"
+               "generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。\n"
+             "- 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段"
+               "保持稳定,变更会在 /agents.html 说明。\n"
+             "- 接入说明: %s/agents.html ;监控指令文件: %s/skill.md ;"
+               "JSON Feed: %s/feed.json ;RSS: %s/feed.xml\n"
+             % (meta["total"], len(fresh), meta["expiring"],
+                meta["updated_label"], SITE_URL, SITE_URL, SITE_URL, SITE_URL))
     if fresh:
         llms += "## 今日新上\n"
         for i in fresh:
@@ -945,7 +1298,7 @@ h2.sec .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);flex
 .card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--brand);text-decoration:underline}
-.value{font-size:16px;font-weight:700;color:var(--brand);margin:6px 0 0;line-height:1.5;font-variant-numeric:tabular-nums;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.value{font-size:16px;font-weight:700;color:var(--brand);margin:6px 0 0;line-height:1.5;font-variant-numeric:tabular-nums;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:12.5px;color:var(--meta);margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card details{margin-top:6px}
 .card summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:600;padding:6px 0;list-style:none}
@@ -989,14 +1342,494 @@ footer a{color:var(--brand)}
 .faq p{margin:4px 0 8px;font-size:14.5px;color:var(--body);line-height:1.7}
 #top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(10,40,48,.18);display:none;z-index:20}
 #top.show{display:block}
-@media(max-width:560px){h1{font-size:18px;margin-top:14px}.logo{font-size:16px}.sub-btn{padding:0 10px}.signal-bar{gap:4px 14px;padding:9px 12px}.signal-bar .num{font-size:17px}.signal-bar .upd{margin-left:0;width:100%}.offer-value{font-size:19px}}"""
+@media(max-width:560px){h1{font-size:18px;margin-top:14px}.logo{font-size:16px}.sub-btn{padding:0 10px}.signal-bar{gap:4px 14px;padding:9px 12px}.signal-bar .num{font-size:17px}.signal-bar .upd{margin-left:0;width:100%}.offer-value{font-size:19px}}
+/* ===== 第二轮:版式节奏(头条/倒计时带/简报流/价值榜/分类精选) ===== */
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px;flex-wrap:wrap}
+.sec-head h2{margin:0;display:flex;align-items:center;gap:8px}
+.sec-head p{margin:0;color:var(--meta);font-size:13px}
+.sec-head .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);animation:pulse 2s ease-in-out infinite}
+.warn-head h2{color:var(--red)}
+.go.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.card.rich{border-top:3px solid var(--brand)}
+.card.rich .value{font-size:18px}
+.card.mega{border:1px solid var(--brand);border-top:3px solid var(--signal);background:linear-gradient(180deg,var(--brand-bg),var(--card) 55%)}
+.card.mega .value{font-size:20px;color:var(--brand-dk)}
+/* 头条 */
+.headline{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+@media(min-width:900px){.headline{grid-template-columns:1.65fr 1fr;gap:12px}}
+.lead{position:relative;overflow:hidden;background:var(--brand-dk);color:#EAF4F4;border-radius:var(--radius);padding:20px 22px 18px}
+.lead-rings{position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(255,255,255,.09) 34px 35.5px)}
+.lead-rings::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,rgba(228,87,46,.35),transparent 70deg);animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lead-rings::after{animation:none}.sec-head .dot{animation:none}}
+.lead>*:not(.lead-rings){position:relative}
+.lead-kicker{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;color:#F5B79E;display:flex;align-items:center;gap:8px}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(228,87,46,.55);animation:pulse 2s ease-in-out infinite}
+.lead-title{margin:10px 0 0;font-size:26px;line-height:1.35;font-weight:800;max-width:640px}
+.lead-title a{color:#fff;text-decoration:none}
+.lead-title a:hover{text-decoration:underline}
+.lead-value{margin:10px 0 0;font-size:21px;font-weight:800;color:#FFD9C7;font-variant-numeric:tabular-nums;line-height:1.45;max-width:620px}
+.lead-why{margin:8px 0 0;font-size:14px;line-height:1.7;color:#C9DEDE;max-width:600px}
+.lead-badges{margin-top:14px}
+.badge.ghost{background:rgba(255,255,255,.14);color:#EAF4F4}
+.lead-foot{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.lead-go{background:var(--signal);min-height:46px;padding:0 24px;font-size:15.5px}
+.lead-go:hover{background:#C94A24}
+.lead-detail{color:#BFE0E0;font-size:14px;font-weight:600}
+.lead .share{border-color:rgba(255,255,255,.4);color:#DDECEC;margin-left:auto}
+.sub-leads{display:grid;grid-template-rows:repeat(3,1fr);gap:10px}
+.sub-lead{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--signal);border-radius:var(--radius);padding:13px 14px}
+.sub-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:20px;font-weight:800;color:var(--signal);line-height:1.2}
+.sub-main{flex:1;min-width:0}
+.sub-main h3{margin:0;font-size:15.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub-main h3 a{color:var(--ink);text-decoration:none}
+.sub-main h3 a:hover{color:var(--brand);text-decoration:underline}
+.sub-value{margin:4px 0 0;font-size:14.5px;font-weight:700;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.sub-meta{margin:4px 0 0;font-size:12.5px;color:var(--meta)}
+.sub-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--btn);color:#fff;font-weight:800;text-decoration:none}
+.sub-go:hover{background:var(--btn-hover)}
+/* 倒计时带 */
+.exp-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.exp-rail::-webkit-scrollbar{display:none}
+.exp-card{flex:0 0 248px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column}
+.exp-remain{margin:0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:21px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.exp-card h3{margin:6px 0 0;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.exp-card h3 a{color:var(--ink);text-decoration:none}
+.exp-value{margin:5px 0 0;font-size:13.5px;font-weight:600;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.exp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;font-size:12.5px;color:var(--meta)}
+/* 简报时间线 */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 16px}
+@media(min-width:900px){.tl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
+.tl-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:none}
+.tl-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;font-weight:700;color:var(--meta);padding-top:3px;position:relative}
+.tl-no::after{content:"";position:absolute;left:50%;top:26px;bottom:-14px;width:1px;background:var(--line)}
+.tl-main{flex:1;min-width:0}
+.tl-main h3{margin:0;font-size:15.5px;line-height:1.45}
+.tl-main h3 a{color:var(--ink);text-decoration:none}
+.tl-main h3 a:hover{color:var(--brand);text-decoration:underline}
+.tl-value{margin:3px 0 0;font-size:14.5px;font-weight:700;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.tl-main details{margin-top:2px}
+.tl-main summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600;padding:4px 0;list-style:none}
+.tl-main summary::-webkit-details-marker{display:none}
+.tl-main details p{margin:6px 0;font-size:14px;line-height:1.65;color:var(--body)}
+.tl-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tl-side .badges{justify-content:flex-end}
+.tl-actions{display:flex;gap:6px;align-items:center}
+.tl-actions .share{min-height:36px;margin-left:0}
+/* 价值榜 */
+.rank{margin-top:34px;background:var(--brand-dk);border-radius:var(--radius);padding:18px 20px 10px;color:#EAF4F4}
+.rank .sec-head{margin:0 0 6px}
+.rank .sec-head h2{color:#fff}
+.rank .sec-head p{color:#9FC3C3}
+.rank-list{list-style:none;margin:0;padding:0}
+@media(min-width:900px){.rank-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}}
+.rank-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.13);min-width:0}
+.tl-badges{margin-top:7px}
+.rank-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:22px;font-weight:800;color:#F5B79E;width:28px;text-align:center;flex:0 0 auto}
+.rank-main{flex:1;min-width:0}
+.rank-main h3{margin:0;font-size:15px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-main h3 a{color:#fff;text-decoration:none}
+.rank-main h3 a:hover{text-decoration:underline}
+.rank-bar{margin:6px 0 0;height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+.rank-bar span{display:block;height:100%;background:var(--signal);border-radius:3px}
+.rank-meta{margin:5px 0 0;font-size:12px;color:#9FC3C3}
+.rank-amt{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:19px;font-weight:800;color:#FFD9C7;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 分类精选轮换版式 */
+.cat-sec .sec-head h2{font-size:19px}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;display:flex;flex-direction:column;gap:6px}
+.mini h3{margin:0;font-size:15.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini h3 a{color:var(--ink);text-decoration:none}
+.mini h3 a:hover{color:var(--brand);text-decoration:underline}
+.mini-value{margin:0;font-size:14.5px;font-weight:700;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.mini .go{align-self:flex-start;margin-top:auto}
+.rail-card{flex:0 0 272px}
+.big-rows{display:grid;gap:10px}
+@media(min-width:900px){.big-rows{grid-template-columns:1fr 1fr}}
+.big-row{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px}
+.big-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.big-main h3{margin:0;font-size:16.5px;line-height:1.45}
+.big-main h3 a{color:var(--ink);text-decoration:none}
+.big-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px}
+.big-amt{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:24px;font-weight:800;color:var(--brand-dk);font-variant-numeric:tabular-nums}
+.compact-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2px 16px}
+.compact-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.compact-row:last-child{border-bottom:none}
+.compact-exp{flex:0 0 108px;font-size:13px;font-weight:700;color:var(--signal);font-variant-numeric:tabular-nums}
+.compact-main{flex:1;min-width:0}
+.compact-main h3{margin:0;font-size:15px;line-height:1.4}
+.compact-main h3 a{color:var(--ink);text-decoration:none}
+.duo{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.duo{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.lead{padding:16px 16px 14px}
+.lead-title{font-size:21px}
+.lead-value{font-size:18px}
+.lead-why{display:none}
+.sub-leads{grid-template-rows:none}
+.tl{padding:2px 12px}
+.tl-side .badges .badge:not(.new){display:none}
+.tl-actions .share{display:none}
+.compact-exp{flex-basis:84px}
+.big-amt{font-size:19px}
+.rank{padding:16px 14px 6px}
+.rank-amt{font-size:16px}
+.rank-main h3{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* ===== v4 去AI味:什么值得买爆料流参照(2026-12-27) =====
+   白底、墨字、价格红;行式列表+分隔线替代盒子;无圆角无阴影无徽章底色无等宽仪表字 */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#1F1F1F;--body:#3D3D3D;--secondary:#5C5C5C;--meta:#8A8A8A;--line:#E6E6E6;--line-strong:#C9C9C9;--brand:#C81E1E;--brand-dk:#A31616;--brand-bg:#FFFFFF;--signal:#C81E1E;--signal-bg:#FFFFFF;--cta:#1E7B34;--cta-dk:#1E7B34;--cta-bg:#FFFFFF;--amber:#9A6200;--amber-bg:#FFFFFF;--red:#C81E1E;--red-bg:#FFFFFF;--topbar:#FFFFFF;--topbar-ink:#1F1F1F;--btn:#C81E1E;--btn-hover:#A31616;--radius:2px;--radius-s:2px}
+@media(prefers-color-scheme:dark){:root{--bg:#171717;--card:#171717;--ink:#EDEDED;--body:#CFCFCF;--secondary:#A8A8A8;--meta:#7D7D7D;--line:#2E2E2E;--line-strong:#454545;--brand:#FF7A6B;--brand-dk:#FF7A6B;--signal:#FF7A6B;--cta:#5FBF77;--cta-dk:#5FBF77;--amber:#D9A441;--red:#FF7A6B;--topbar:#171717;--topbar-ink:#EDEDED;--btn:#C81E1E;--btn-hover:#A31616}}
+body{font-size:15px;line-height:1.6}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:25px;font-weight:700;letter-spacing:.01em}
+h2{font-family:"Songti SC","STSong","SimSun",serif;font-size:20px}
+.topbar{border-bottom:2px solid var(--ink)}
+.logo{font-family:"Songti SC","STSong","SimSun",serif;font-size:21px;font-weight:700}
+.search input{border:1px solid var(--line-strong);border-radius:2px;background:var(--bg);color:var(--ink);height:38px}
+.search input::placeholder{color:var(--meta)}
+.sub-btn{border:1px solid var(--ink);border-radius:2px;color:var(--ink);height:38px}
+.sub-btn:hover{background:var(--ink);color:var(--bg)}
+.signal-bar{background:none;border:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:9px 0}
+.signal-bar .num{font-family:inherit;font-size:18px;color:var(--brand)}
+.signal-bar .stat{color:var(--secondary)}
+.chips{gap:2px}
+.chip{border:none;background:none;border-radius:0;height:36px;padding:0 10px;color:var(--secondary)}
+.chip:hover{color:var(--ink)}
+.chip.on{background:none;color:var(--brand);border:none;font-weight:700;box-shadow:inset 0 -2px 0 var(--brand)}
+.chip.toggle.on{background:none;color:var(--cta);box-shadow:inset 0 -2px 0 var(--cta)}
+.sec-head{margin:34px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.sec-head .dot,h2.sec .dot{display:none}
+.warn-head h2{color:var(--ink)}
+.grid{gap:0 36px}
+.card{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0 12px}
+.card:hover{border-color:var(--line)}
+.card.rich{border-top:none}
+.card.mega{border:none;border-bottom:1px solid var(--line);background:none}
+.card.mega .value{font-size:19px;color:var(--brand)}
+.card h3{font-size:16.5px}
+.card h3 a:hover{color:var(--brand)}
+.value{color:var(--brand);font-size:16.5px}
+.badges{gap:10px}
+.badge{background:none;border-radius:0;padding:0;font-weight:600;color:var(--meta)}
+.badge.new{background:none;color:var(--brand);font-weight:700}
+.badge.free{background:none;color:var(--cta)}
+.badge.card{background:none;color:var(--amber)}
+.badge.soon,.badge.today{background:none;color:var(--brand);font-weight:700}
+.badge.ghost{background:none;color:var(--meta)}
+.card summary,.tl-main summary,details.intro-fold summary{color:var(--secondary)}
+.card .warn,.warn{background:none;border-left:3px solid var(--amber);border-radius:0;padding:2px 0 2px 10px}
+.go{border-radius:2px;min-height:38px;padding:0 20px}
+.share{border:none;border-radius:0;color:var(--meta);padding:0 4px}
+.share:hover{color:var(--ink)}
+.more{border:1px solid var(--ink);border-radius:2px;background:none}
+.more:hover{color:var(--brand);border-color:var(--brand)}
+.offer-panel{background:none;border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+.offer-value{color:var(--brand);font-size:23px}
+footer{border-top:2px solid var(--ink)}
+footer a{color:var(--secondary)}
+#top{border-radius:2px;box-shadow:none}
+.headline{gap:0 36px;margin-top:8px}
+.lead{background:none;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line);padding:18px 0 16px}
+.lead-rings{display:none}
+.pulse-dot{display:none}
+.lead-kicker{color:var(--brand);letter-spacing:0;font-size:13px}
+.lead-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:30px;line-height:1.4}
+.lead-title a{color:var(--ink)}
+.lead-value{color:var(--brand);font-size:22px}
+.lead-why{color:var(--secondary)}
+.lead-detail{color:var(--secondary)}
+.lead .share{color:var(--meta)}
+.lead-go{background:var(--btn);min-height:44px}
+.lead-go:hover{background:var(--btn-hover)}
+.sub-leads{gap:0}
+.sub-lead{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0}
+.sub-no{display:none}
+.sub-value{color:var(--brand)}
+.sub-go{width:auto;height:auto;border-radius:0;background:none;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.sub-go:hover{background:none;color:var(--brand-dk)}
+.exp-rail{gap:28px}
+.exp-card{flex-basis:230px;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+.exp-remain{font-family:inherit;color:var(--brand);font-size:20px}
+.exp-value{color:var(--brand)}
+.tl{background:none;border:none;border-radius:0;padding:0}
+.tl-no{display:none}
+.tl-row{padding:13px 0}
+.tl-value{color:var(--brand)}
+.rank{background:none;border-radius:0;color:var(--ink);padding:0;margin-top:34px}
+.rank .sec-head{border-bottom:2px solid var(--ink)}
+.rank .sec-head h2{color:var(--ink)}
+.rank .sec-head p{color:var(--meta)}
+.rank-row{border-bottom:1px solid var(--line)}
+.rank-no{font-family:"Songti SC","STSong","SimSun",serif;color:var(--meta);font-size:19px}
+.rank-main h3 a{color:var(--ink)}
+.rank-bar{background:var(--line);height:3px;border-radius:0}
+.rank-bar span{background:var(--brand);border-radius:0}
+.rank-meta{color:var(--meta)}
+.rank-amt{font-family:inherit;color:var(--brand);font-size:18px}
+.rail{gap:28px}
+.mini{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:13px 0}
+.mini-value{color:var(--brand)}
+.big-rows{gap:0 36px}
+.big-row{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0}
+.big-amt{font-family:inherit;color:var(--brand)}
+.compact-list{background:none;border:none;border-radius:0;padding:0}
+.compact-exp{color:var(--brand)}
+.duo{gap:0 36px}
+@media(max-width:640px){.lead{padding:14px 0}.lead-title{font-size:23px}.tl{padding:0}.rank{padding:0}h1{font-size:20px}}
+/* v4 第二轮:按钮降噪 */
+.card .go{background:none;border:1px solid var(--ink);color:var(--ink);min-height:36px;padding:0 16px}
+.card .go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.exp-foot .go{background:none;color:var(--brand);min-height:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.exp-foot .go:hover{background:none;color:var(--brand-dk)}
+.lead .share{margin-left:0}
+.mini .go{background:none;border:1px solid var(--ink);color:var(--ink)}
+.mini .go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+/* ===== v5 简报台左右分栏(层次回来+换骨架) =====
+   左主栏=头条+今日简报编辑流;右栏=倒计时+价值榜粘性侧栏;下方全宽分类/更多。
+   深青主色面+信号橙时效+白卡+冷灰底四级明暗;删雷达动画/编号/等宽仪表字。 */
+:root{--bg:#E9EFEF;--card:#FFFFFF;--ink:#10262C;--body:#2F454D;--secondary:#4E646C;--meta:#71868D;--line:#D5DEDE;--line-strong:#AEC2C2;--brand:#0A4F5C;--brand-dk:#06333D;--brand-bg:#DCE9E9;--signal:#D94F1E;--signal-bg:#FBE7DC;--cta:#0E7C5B;--cta-dk:#0A5C44;--cta-bg:#DFF0E7;--amber:#8F5600;--amber-bg:#F7EAD2;--red:#B42318;--red-bg:#F9E3E0;--topbar:#06333D;--topbar-ink:#FFFFFF;--btn:#0A4F5C;--btn-hover:#06333D;--radius:8px;--radius-s:5px}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1B20;--card:#122A31;--ink:#E9F2F2;--body:#C4D6D8;--secondary:#9DB4B8;--meta:#7E969B;--line:#234047;--line-strong:#31565F;--brand:#4FB3C4;--brand-dk:#0B2E36;--brand-bg:#16363F;--signal:#F0764A;--signal-bg:#3A2318;--cta:#3DBB8F;--cta-dk:#6FD3AE;--cta-bg:#123128;--amber:#E0A93E;--amber-bg:#33290F;--red:#F08A80;--red-bg:#3A1B18;--topbar:#05262E;--btn:#0E6B7D;--btn-hover:#128096}}
+body{font-size:15px}
+h1{font-family:inherit;font-size:21px;font-weight:800;margin-top:16px}
+h2{font-family:inherit;font-size:18px}
+.wrap{max-width:1240px}
+.topbar{border-bottom:3px solid var(--signal)}
+.topbar-in{max-width:1240px}
+.logo{font-family:inherit;font-size:19px;font-weight:800}
+.search input{border:none;border-radius:var(--radius-s);background:#fff;color:#10262C;height:40px}
+.sub-btn{border:1px solid rgba(255,255,255,.5);border-radius:var(--radius-s);color:#fff;height:40px;background:var(--signal);border-color:var(--signal);font-weight:700}
+.sub-btn:hover{background:#B93F14;color:#fff}
+.signal-bar{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--signal);border-radius:var(--radius-s);padding:10px 14px}
+.signal-bar .num{font-size:21px;color:var(--ink)}
+.signal-bar .hot .num{color:var(--signal)}
+.chips{gap:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card);border-radius:999px;height:36px;padding:0 13px;color:var(--ink)}
+.chip.on{background:var(--btn);color:#fff;border-color:var(--btn);box-shadow:none}
+.chip.toggle.on{background:var(--cta-bg);color:var(--cta-dk);border-color:var(--cta);box-shadow:none}
+/* 分栏骨架:手机单栏按重要性排序,桌面左右分栏+右栏粘性 */
+.desk{display:flex;flex-direction:column}
+.desk-main,.desk-rail{display:contents}
+.desk .headline{order:1}
+.desk .expiring-band{order:2}
+.desk .briefing{order:3}
+.desk .rank{order:4}
+@media(min-width:1024px){
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:22px;align-items:start;margin-top:4px}
+.desk-main{display:block;min-width:0}
+.desk-rail{display:block;position:sticky;top:76px;min-width:0}
+.desk-rail .sec-head{margin-top:16px}
+.desk-rail .expiring-band{margin-top:0}
+.desk-rail .rank{margin-top:22px}
+}
+/* 头条:深青大面板,首屏最重的一块 */
+.headline{display:block;margin-top:16px}
+.lead{background:linear-gradient(135deg,#0A4F5C,#06333D 70%);color:#EAF4F4;border-radius:var(--radius);border-bottom:none;padding:22px 24px 20px}
+.lead-rings,.pulse-dot{display:none}
+.lead-kicker{color:#FFB894;font-size:13px;font-weight:800;letter-spacing:.06em}
+.lead-title{font-family:inherit;font-size:27px;line-height:1.35;font-weight:800}
+.lead-title a{color:#fff}
+.lead-value{color:#FFC9A8;font-size:24px;font-weight:800}
+.lead-why{color:#C9DEDE}
+.lead-badges .badge{background:rgba(255,255,255,.16);color:#EAF4F4;border-radius:4px;padding:2px 8px}
+.lead-badges .badge.new{background:var(--signal);color:#fff}
+.lead-badges .badge.free{background:rgba(61,187,143,.25);color:#A9E8CC}
+.lead-badges .badge.card{background:rgba(224,169,62,.25);color:#F2D492}
+.lead-go{background:var(--signal);border-radius:var(--radius-s);min-height:46px;padding:0 26px}
+.lead-go:hover{background:#B93F14}
+.lead-detail{color:#BFE0E0}
+.lead .share{color:#DDECEC;border:1px solid rgba(255,255,255,.4);border-radius:var(--radius-s);padding:0 12px;margin-left:auto}
+/* 次头条:主栏内三列小卡,不再右侧竖列 */
+.sub-leads{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:640px){.sub-leads{grid-template-columns:repeat(3,1fr)}}
+.sub-lead{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:var(--radius);padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.sub-no{display:none}
+.sub-main h3{font-size:15px}
+.sub-value{color:var(--brand);font-size:15px;font-weight:800}
+.sub-meta{color:var(--meta)}
+.sub-go{width:auto;height:auto;background:none;color:var(--signal);font-weight:800;text-decoration:none;padding:6px 0 0;align-self:flex-start}
+.sub-go:hover{background:none;color:#B93F14;text-decoration:underline}
+/* 区块标题:左色块+粗字,不再全宽细线 */
+.sec-head{margin:28px 0 12px;border-bottom:none;padding-bottom:0}
+.sec-head h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:9px}
+.sec-head h2::before{content:"";width:6px;height:20px;background:var(--signal);border-radius:2px;flex:0 0 auto}
+.warn-head h2{color:var(--red)}
+.warn-head h2::before{background:var(--red)}
+/* 右栏倒计时:竖列面板,剩余时间是主角 */
+.expiring-band{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);padding:4px 16px 8px;margin-top:16px}
+.expiring-band .sec-head{margin:14px 0 6px}
+.exp-rail{display:block;overflow:visible;padding:0}
+.exp-card{flex:none;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0}
+.exp-card:last-child{border-bottom:none}
+.exp-remain{font-family:inherit;color:var(--red);font-size:20px;font-weight:800}
+.exp-card h3{font-size:14.5px}
+.exp-value{color:var(--brand);font-weight:700}
+.exp-foot .go{background:var(--red);color:#fff;border-radius:var(--radius-s);min-height:34px;padding:0 14px;text-decoration:none;font-weight:700}
+.exp-foot .go:hover{background:#8F1D13;color:#fff}
+@media(max-width:1023px){.exp-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px}.exp-card{flex:0 0 240px;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:var(--radius);padding:12px 14px;background:var(--card)}.expiring-band{background:none;border:none;padding:0}.expiring-band .sec-head{margin:24px 0 10px}}
+/* 今日简报:白面板编辑流,金额左置成扫读轴 */
+.briefing .tl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2px 16px;display:block}
+.tl-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.tl-no{display:none}
+.tl-main h3{font-size:15.5px}
+.tl-value{color:var(--brand);font-size:15px;font-weight:800}
+.tl-main summary{color:var(--brand)}
+/* 价值榜:深青面板,右栏第二块色面 */
+.rank{background:linear-gradient(160deg,#0A4F5C,#06333D);border-radius:var(--radius);color:#EAF4F4;padding:16px 18px 8px;margin-top:22px}
+.rank .sec-head{margin:0 0 4px;border-bottom:none}
+.rank .sec-head h2{color:#fff}
+.rank-list{display:block}
+.rank-row{border-bottom:1px solid rgba(255,255,255,.14);padding:10px 0}
+.rank-no{font-family:inherit;color:#FFB894;font-size:18px;font-weight:800;width:24px}
+.rank-main h3 a{color:#fff}
+.rank-bar{background:rgba(255,255,255,.16);height:5px;border-radius:3px}
+.rank-bar span{background:var(--signal);border-radius:3px}
+.rank-meta{color:#9FC3C3}
+.rank-amt{font-family:inherit;color:#FFC9A8;font-size:20px;font-weight:800}
+/* 分类精选与更多:全宽,容器按类型区分 */
+.grid{gap:12px}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px}
+.card:hover{border-color:var(--line-strong)}
+.card.rich{border-top:3px solid var(--brand)}
+.card.mega{border:1px solid var(--signal);border-top:4px solid var(--signal);background:linear-gradient(180deg,var(--signal-bg),var(--card) 60%)}
+.card h3{font-size:16px}
+.value{color:var(--brand);font-size:17px;font-weight:800}
+.card.mega .value{color:var(--signal);font-size:20px}
+.badges{gap:5px}
+.badge{border-radius:4px;padding:2px 7px;background:var(--brand-bg);color:var(--brand);font-weight:700}
+.badge.new{background:var(--signal);color:#fff}
+.badge.free{background:var(--cta-bg);color:var(--cta-dk)}
+.badge.card{background:var(--amber-bg);color:var(--amber)}
+.badge.soon{background:var(--signal-bg);color:var(--signal)}
+.badge.today{background:var(--red-bg);color:var(--red)}
+.card summary,.tl-main summary,details.intro-fold summary{color:var(--brand)}
+.card .warn,.warn{background:var(--amber-bg);border-left:none;border-radius:var(--radius-s);padding:8px 10px}
+.card .go{background:var(--btn);border:none;color:#fff;border-radius:var(--radius-s);min-height:38px;padding:0 18px}
+.card .go:hover{background:var(--btn-hover);color:#fff}
+.share{border:1px solid var(--line-strong);border-radius:var(--radius-s);color:var(--secondary);padding:0 12px}
+.share:hover{color:var(--brand);border-color:var(--brand)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px}
+.mini-value{color:var(--brand);font-weight:800}
+.mini .go{background:var(--btn);border:none;color:#fff;border-radius:var(--radius-s)}
+.mini .go:hover{background:var(--btn-hover);color:#fff}
+.rail{gap:10px}
+.big-rows{gap:10px}
+.big-row{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius);padding:14px 16px}
+.big-amt{font-family:inherit;color:var(--brand);font-size:24px;font-weight:800}
+.compact-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2px 16px}
+.compact-exp{color:var(--signal);font-weight:800}
+.duo{gap:12px}
+.more{border:1px solid var(--line-strong);border-radius:var(--radius-s);background:var(--card)}
+.more:hover{color:var(--brand);border-color:var(--brand)}
+.offer-panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--signal);border-radius:var(--radius);padding:18px}
+.offer-value{color:var(--brand);font-size:24px;font-weight:800}
+footer{border-top:1px solid var(--line)}
+footer a{color:var(--brand)}
+#top{border-radius:50%;box-shadow:0 4px 16px rgba(6,51,61,.25)}
+@media(max-width:640px){h1{font-size:18px}.lead{padding:18px 16px 16px}.lead-title{font-size:22px}.lead-value{font-size:20px}.briefing .tl{padding:2px 12px}.rank{padding:14px 14px 6px}}
+.exp-more{margin:8px 0 4px;font-size:12.5px;color:var(--meta)}
+@media(max-width:1023px){.exp-more{margin-top:2px}}
+
+/* ===== v6 情报柜台:资产/可视化/动效/质感 ===== */
+body{background:linear-gradient(180deg,#DFE9E9,#E9EFEF 220px)}
+.topbar{background:linear-gradient(180deg,#0A4350,#06333D);box-shadow:0 2px 14px rgba(6,51,61,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.logo svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.search input{box-shadow:inset 0 2px 5px rgba(6,51,61,.28),0 1px 0 rgba(255,255,255,.16)}
+.sub-btn{background:linear-gradient(180deg,#F0642F,#D94F1E);box-shadow:0 2px 8px rgba(217,79,30,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s}
+.sub-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(217,79,30,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.signal-bar{background:linear-gradient(180deg,#fff,#F2F7F7);box-shadow:0 3px 12px rgba(10,79,92,.10),inset 0 1px 0 #fff;border-radius:8px}
+.signal-bar .num{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(10,79,92,.08),inset 0 1px 0 #fff;transition:transform .15s,box-shadow .15s,border-color .15s}
+.chip:hover{transform:translateY(-1px);border-color:var(--brand);box-shadow:0 4px 10px rgba(10,79,92,.14)}
+.cat-ic{width:16px;height:16px;flex:0 0 auto;color:var(--brand)}
+.chip.on .cat-ic{color:#FFB894}
+.sec-head h2 .cat-ic{width:21px;height:21px}
+.card-cat{display:inline-flex;align-items:center;gap:4px}
+.card-cat .cat-ic{width:14px;height:14px;color:var(--meta)}
+/* 头条:主视觉资产 + 遮罩 + 厚度 */
+.lead{position:relative;overflow:hidden;border-radius:14px;padding:30px 30px 26px;min-height:238px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 14px 34px rgba(6,51,61,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.lead>img.lead-bg{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.lead>.lead-shade{position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(4,34,41,.88) 0%,rgba(4,34,41,.62) 46%,rgba(4,34,41,.05) 78%),linear-gradient(0deg,rgba(4,34,41,.55),transparent 55%)}
+.lead>*:not(.lead-bg):not(.lead-shade){position:relative;z-index:1}
+.lead-kicker{display:inline-flex;align-items:center;gap:7px}
+.lead-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#F0642F;box-shadow:0 0 0 0 rgba(240,100,47,.6);animation:beacon 2.2s ease-out infinite}
+@keyframes beacon{0%{box-shadow:0 0 0 0 rgba(240,100,47,.55)}70%{box-shadow:0 0 0 9px rgba(240,100,47,0)}100%{box-shadow:0 0 0 0 rgba(240,100,47,0)}}
+.lead-title{font-size:31px;text-shadow:0 2px 12px rgba(0,0,0,.5);max-width:15em}
+.lead-value{font-size:29px;color:#FFB894;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.lead-go{background:linear-gradient(180deg,#F0642F,#D94F1E);box-shadow:0 4px 14px rgba(217,79,30,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s,box-shadow .15s}
+.lead-go:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(217,79,30,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.lead-go:active{transform:translateY(0)}
+/* 卡片质感:厚度/高光/hover 抬升 */
+.card,.sub-lead,.mini,.big-row{box-shadow:0 2px 8px rgba(10,79,92,.07),inset 0 1px 0 #fff;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.card:hover,.sub-lead:hover,.mini:hover,.big-row:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,79,92,.16),inset 0 1px 0 #fff;border-color:var(--line-strong)}
+.card.mega{box-shadow:0 6px 18px rgba(217,79,30,.16),inset 0 1px 0 #fff}
+.vbar{height:5px;background:var(--brand-bg);border-radius:3px;margin:5px 0 2px;overflow:hidden}
+.vbar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand),#128096)}
+.card.mega .vbar span{background:linear-gradient(90deg,#D94F1E,#F0642F)}
+.card .go,.mini .go{background:linear-gradient(180deg,#0E6376,#0A4F5C);box-shadow:0 2px 7px rgba(10,79,92,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .15s}
+.card .go:hover,.mini .go:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(10,79,92,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+.card .go:active{transform:translateY(0);box-shadow:0 1px 3px rgba(10,79,92,.35)}
+.share{transition:border-color .15s,color .15s,background .15s}
+details>summary{cursor:pointer}
+details[open]>*:not(summary){animation:reveal .28s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* 右栏面板质感 */
+.expiring-band{box-shadow:0 6px 20px rgba(180,35,24,.10),inset 0 1px 0 #fff;border-radius:12px}
+.exp-bar{height:5px;background:var(--red-bg);border-radius:3px;margin:4px 0 6px;overflow:hidden}
+.exp-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#B42318,#E4572E);transition:width 1s linear}
+.rank{background:linear-gradient(165deg,#0C5A6B,#06333D 72%);box-shadow:0 12px 28px rgba(6,51,61,.35),inset 0 1px 0 rgba(255,255,255,.2);border-radius:12px}
+.rank-bar span{background:linear-gradient(90deg,#D94F1E,#FF8A50);box-shadow:0 0 8px rgba(240,100,47,.55)}
+.briefing .tl{box-shadow:0 3px 12px rgba(10,79,92,.08),inset 0 1px 0 #fff;border-radius:12px}
+.compact-list{box-shadow:0 3px 12px rgba(10,79,92,.08),inset 0 1px 0 #fff}
+.offer-panel{box-shadow:0 8px 24px rgba(10,79,92,.13),inset 0 1px 0 #fff;border-radius:12px}
+.offer-value{font-size:30px}
+/* 入场编排:只编排首屏四块,其余安静 */
+@media(prefers-reduced-motion:no-preference){
+.signal-bar{animation:rise .5s ease both}
+.headline{animation:rise .55s .08s ease both}
+.expiring-band{animation:rise .55s .16s ease both}
+.briefing{animation:rise .55s .24s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.lead-kicker::before{animation:none}.card,.sub-lead,.mini,.big-row,.chip,.sub-btn,.lead-go,.card .go{transition:none}}
+@media(prefers-color-scheme:dark){
+body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
+.signal-bar{background:linear-gradient(180deg,#16323B,#122A31);box-shadow:0 3px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.card,.sub-lead,.mini,.big-row,.briefing .tl,.compact-list,.offer-panel{box-shadow:0 3px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)}
+.card:hover,.sub-lead:hover,.mini:hover,.big-row:hover{box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.chip{box-shadow:0 1px 4px rgba(0,0,0,.3)}
+}
+@media(max-width:640px){.lead{padding:22px 18px 20px;min-height:210px;border-radius:12px}.lead-title{font-size:24px}.lead-value{font-size:23px}.signal-bar .num{font-size:20px}}
+
+/* ===== v7 颜色收敛(老k 2026-12-27):只剩深青+信号橙+白/冷灰 =====
+   红色并入橙色语义(深橙=最急),琥珀并入橙系(描边区分绑卡),
+   免绑卡绿并入主色青系;语义靠深浅/字重/位置,不靠新色相。层次质感不动。 */
+:root{--cta:#0B6E5D;--cta-dk:#084F43;--cta-bg:#DCEEE8;--amber:#B85C14;--amber-bg:#FBE7DC;--red:#B93F14;--red-bg:#FBE7DC}
+@media(prefers-color-scheme:dark){:root{--cta:#35B5A0;--cta-dk:#7FD8C6;--cta-bg:#10332E;--amber:#F0A35E;--amber-bg:#3A2318;--red:#FF9A66;--red-bg:#3A2318}}
+/* 今日到期:实心深橙白字,与快到期浅橙底拉开深浅 */
+.badge.today{background:var(--red);color:#fff}
+.badge.soon{background:var(--signal-bg);color:var(--signal)}
+/* 要绑卡:橙系描边,不再琥珀底色 */
+.badge.card{background:none;color:var(--amber);border:1px solid var(--amber)}
+.lead-badges .badge.free{background:rgba(53,181,160,.28);color:#B9EADF}
+.lead-badges .badge.card{background:none;border:1px solid rgba(255,201,168,.65);color:#FFC9A8}
+/* 倒计时:深橙顶边/数字/按钮,进度条橙色渐变 */
+.expiring-band{box-shadow:0 6px 20px rgba(217,79,30,.12),inset 0 1px 0 #fff}
+.exp-bar span{background:linear-gradient(90deg,#B93F14,#F0642F)}
+.exp-foot .go:hover{background:#9C3510}
+.card .warn,.warn{background:var(--signal-bg);color:var(--amber)}
+@media(prefers-color-scheme:dark){.expiring-band{box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}.badge.today{background:#B93F14;color:#fff}}
+
+"""
 
 LOGO_SVG = ('<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">'
-            '<circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3.5"/>'
-            '<circle cx="32" cy="32" r="12" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3.5"/>'
-            '<line x1="32" y1="32" x2="51" y2="14" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>'
+            '<circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="3.5"/>'
+            '<circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3.5"/>'
+            '<line x1="32" y1="32" x2="51" y2="14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'
             '<circle cx="51" cy="14" r="5" fill="#E4572E"/>'
-            '<circle cx="32" cy="32" r="4.5" fill="#FFFFFF"/></svg>')
+            '<circle cx="32" cy="32" r="4.5" fill="currentColor"/></svg>')
 
 JS = """
 var shown=20, vis=[];
@@ -1016,7 +1849,14 @@ function verStatus(label){
 }
 function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
 function buildCard(it){
-  var card=el('article','card');
+  var amt=0, m, re=/([$¥])\s?([\d,]+(?:\.\d+)?)\s*(万|k|K|M)?/g;
+  while((m=re.exec(it.value||''))!==null){
+    var n=parseFloat(m[2].replace(/,/g,''));
+    if(m[3]==='万') n*=10000; else if(m[3]==='k'||m[3]==='K') n*=1000; else if(m[3]==='M') n*=1000000;
+    if(m[1]==='¥') n/=7.2;
+    if(n>amt) amt=n;
+  }
+  var card=el('article','card'+(amt>=10000?' mega':(amt>=1000||it.stars>=5?' rich':'')));
   card.dataset.id=it.id||''; card.dataset.cat=it.category||'';
   card.dataset.nocard=it.needs_card?'1':'0';
   card.dataset.exp=it.expiring?'1':'0';
@@ -1033,7 +1873,7 @@ function buildCard(it){
   card.appendChild(el('p','meta','来源 '+it.source_domain+' · '+verStatus(it.verified_label)));
   var det=el('details'); det.appendChild(el('summary',null,'展开详情'));
   var hasDet=false;
-  [['what','',it.what],['why','why',it.why],['how','req',it.how?'怎么领：'+it.how:''],
+  [['what','',it.what],['how','req',it.how?'怎么领：'+it.how:''],
    ['req','req',it.requirements?'门槛：'+it.requirements:''],['warn','warn',it.warning],
    ['ver','ver',it.verified_label]].forEach(function(f){
     if(f[2]){det.appendChild(el('p',f[1],f[2])); hasDet=true;}
@@ -1069,8 +1909,7 @@ function ensureAll(){
 }
 // article.card 不能简写 .card:「要绑卡」徽章的 class 是 "badge card",会被误选。
 var cards=Array.prototype.slice.call(document.querySelectorAll('#list article.card'));
-var secCards=[], secVis=0;
-['freshSec','expSec'].forEach(function(id){var g=document.getElementById(id); if(g){secCards=secCards.concat(Array.prototype.slice.call(g.querySelectorAll('article.card')));}});
+var secCards=Array.prototype.slice.call(document.querySelectorAll('[data-sec] article[data-id]')), secVis=0;
 var ncBtn=document.getElementById('nocard'), exBtn=document.getElementById('exp');
 var nc=false, ex=false;
 if(ncBtn){ncBtn.addEventListener('click',function(){nc=!nc; ncBtn.classList.toggle('on',nc); ncBtn.setAttribute('aria-pressed',nc); ensureAll(); reset();});}
@@ -1091,13 +1930,15 @@ function apply(){
   vis=cards.filter(function(el){return matches(el,q);});
   secVis=0;
   secCards.forEach(function(el){var m=matches(el,q); if(m) secVis++; el.style.display=m?'':'none';});
-  ['freshSec','expSec'].forEach(function(id){
-    var g=document.getElementById(id); if(!g) return;
+  Array.prototype.slice.call(document.querySelectorAll('[data-sec]')).forEach(function(sec){
     var any=false;
-    Array.prototype.slice.call(g.querySelectorAll('article.card')).forEach(function(el){if(el.style.display!=='none') any=true;});
-    var h=g.previousElementSibling;
-    if(h&&h.tagName==='H2') h.style.display=any?'':'none';
-    g.style.display=any?'':'none';
+    Array.prototype.slice.call(sec.querySelectorAll('article[data-id]')).forEach(function(el){if(el.style.display!=='none') any=true;});
+    sec.style.display=any?'':'none';
+  });
+  // 价值榜/分类精选是编辑精选重复露脸,搜索或筛选时整段让位给结果列表。
+  var filtering=!!(q||nc||ex);
+  Array.prototype.slice.call(document.querySelectorAll('[data-curated]')).forEach(function(sec){
+    sec.style.display=filtering?'none':'';
   });
   paint();
 }
@@ -1185,6 +2026,44 @@ if(location.hash){
 }
 apply();
 if(fragmentTarget) window.setTimeout(function(){fragmentTarget.scrollIntoView();},0);
+
+// v6: 信号条数字滚动 + 倒计时实时跳动(克制,尊重减少动态)
+(function(){
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.signal-bar .num[data-count]').forEach(function(n){
+    var target = parseInt(n.dataset.count, 10) || 0;
+    if (reduced || !target) { n.textContent = target; return; }
+    var t0 = null;
+    function step(t){
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 900);
+      n.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+  var cards = document.querySelectorAll('.exp-card[data-remain-h]');
+  if (!cards.length) return;
+  var start = Date.now();
+  function fmt(h){
+    if (h <= 0) return '已截止';
+    if (h < 1) return '剩 ' + Math.max(1, Math.round(h * 60)) + ' 分钟';
+    if (h < 24) return '剩 ' + Math.floor(h) + ' 小时 ' + Math.floor((h % 1) * 60) + ' 分';
+    return '剩 ' + Math.floor(h / 24) + ' 天 ' + Math.floor(h % 24) + ' 小时';
+  }
+  function tick(){
+    var elapsedH = (Date.now() - start) / 3600000;
+    cards.forEach(function(c){
+      var remain = parseFloat(c.dataset.remainH) - elapsedH;
+      var el = c.querySelector('.exp-remain');
+      if (el) el.textContent = fmt(remain);
+      var bar = c.querySelector('.exp-bar span');
+      if (bar) bar.style.width = Math.max(3, Math.min(100, remain / 48 * 100)) + '%';
+    });
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
 """
 
 REQUEST_LOG_JS = """(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();"""
@@ -1217,31 +2096,39 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 <div class="topbar"><div class="topbar-in">
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
-<div class="search"><input id="q" type="search" placeholder="搜名字、内容、价值…" aria-label="搜索"></div>
+<div class="search"><input id="q" type="search" placeholder="搜索" aria-label="搜索"></div>
 <a class="sub-btn" href="/subscribe.html">订阅更新</a>
 </div></div>
 <div class="wrap">
 <h1>免费试用、限时免费、免费额度与创业扶持</h1>
 <div class="signal-bar">
-<span class="stat hot"><span class="num">__FRESH__</span>今日新增</span>
-<span class="stat hot"><span class="num">__EXPIRING__</span>48 小时内到期</span>
-<span class="stat"><span class="num">__TOTAL__</span>条在架</span>
-<span class="upd">条目标注来源与核实口径 · 数据截至 __UPDATED__</span>
+<span class="stat hot"><span class="num" data-count="__FRESH__">__FRESH__</span>今日新增</span>
+<span class="stat hot"><span class="num" data-count="__EXPIRING__">__EXPIRING__</span>48 小时内到期</span>
+<span class="stat"><span class="num" data-count="__TOTAL__">__TOTAL__</span>条在架</span>
+<span class="upd">__UPDATED__ 更新</span>
 </div>
 __GUIDE_NAV__
 <div class="filterbar"><div class="chips" id="chips">__CHIPS__<span class="chip-sep" aria-hidden="true"></span><button class="chip toggle" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button><button class="chip toggle" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button></div></div>
-__NEWTODAY__
+<div class="desk">
+<div class="desk-main">
+__HEADLINE__
+__TIMELINE__
+</div>
+<aside class="desk-rail">
 __EXPIRINGSEC__
+__RANK__
+</aside>
+</div>
+__CATSECTIONS__
 <h2>更多机会</h2>
 <div class="count" id="count" data-total="__TOTAL__">__COUNT__</div>
 <div class="grid" id="list">__LIST__</div>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
 <button class="more" id="more" type="button">加载更多</button>
-<h2>实用指南与计算器</h2>
+<h2>计算器</h2>
 <div class="grid">__GUIDES__</div>
 <footer>
-<p>每天早晚更新。条目标注来源和核实口径，领取前请核对官网规则；要身份证、要银行卡的活动不收录。本站不挂广告，不放邀请码和推广链接。</p>
-<p><a href="/feed.xml">RSS 订阅</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报告过期或错误</a> · 姐妹站：<a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a>（小豆邀请码与使用攻略，非官方） · 数据仅供参考，额度与规则以来源页面为准。</p>
+<p><a href="/feed.xml">RSS</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a> · 以官网为准</p>
 </footer>
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
@@ -1279,7 +2166,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <body>
 <div class="topbar"><div class="topbar-in">
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
-<div class="search"><input id="q" type="search" placeholder="搜名字、内容、价值…" aria-label="搜索"></div>
+<div class="search"><input id="q" type="search" placeholder="搜索" aria-label="搜索"></div>
 <a class="sub-btn" href="/subscribe.html">订阅更新</a>
 </div></div>
 <div class="wrap">
@@ -1292,16 +2179,14 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
 <button class="more" id="more" type="button">加载更多</button>
 __GUIDE_NAV__
-<h2>实用指南与计算器</h2>
+<h2>计算器</h2>
 <div class="grid">__GUIDES__</div>
 <div class="faq">
 <h2>常见问题</h2>
 __FAQ__
 </div>
 <footer>
-<p><a href="/">← 回免费雷达首页</a> · 其他分类：__OTHERS__ · <a href="/feed.xml">RSS 订阅</a></p>
-<p>条目标注来源与核实口径，领取前请核对官网规则；要身份证、要银行卡的活动不收录。本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
-<p><a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报告过期或错误</a></p>
+<p><a href="/">首页</a> · __OTHERS__ · <a href="/feed.xml">RSS</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · 以官网为准</p>
 </footer>
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
@@ -1340,7 +2225,6 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 </div></div>
 <div class="wrap">
 <h1>收录标准</h1>
-<p class="sub">免费雷达整理免费试用、免费额度和创业扶持，标注来源与核实口径。</p>
 <h2>收什么</h2>
 <p>免费试用、免费额度、创业扶持、比赛奖金、学生优惠。只整理能找到来源页面、并可说明门槛和截止时间的机会。</p>
 <h2>不收什么</h2>
@@ -1353,7 +2237,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <p>链接打不开、规则变了、已经过期，写信给 <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a>，核实后会改。</p>
 <footer>
 <p><a href="/">← 回免费雷达首页</a> · <a href="/feed.xml">RSS 订阅</a></p>
-<p>本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
+<p>以官网为准。</p>
 </footer>
 </div>
 <script>""" + REQUEST_LOG_JS + """</script>
@@ -1391,18 +2275,17 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 </div></div>
 <div class="wrap">
 <h1>订阅更新</h1>
-<p class="sub">本站每天早晚各更新一次：新上的免费机会排在最前面，48 小时内到期的单独标出来。很多额度窗口只有一两天，错过就不补。留一个一键回来的入口，比每次重新搜快。</p>
+<p class="sub">每天早晚更新。留个入口，一键回来。</p>
 <h2>手机：加到主屏幕</h2>
 <p>iPhone：用 Safari 打开本站，点底部「分享」，选「添加到主屏幕」。</p>
 <p>安卓：用 Chrome 打开本站，点右上角菜单，选「添加到主屏幕」或「安装应用」。</p>
-<p>加好后主屏幕上会有一个「免费雷达」图标，点开就是今日新增。</p>
 <h2>电脑：收藏本站</h2>
-<p>在首页按 Ctrl+D（Mac 是 Command+D）收藏。每天打开先看「今日新增」和「48 小时内到期」两处就够了。</p>
+<p>首页按 Ctrl+D（Mac：Command+D）收藏。</p>
 <h2>用 RSS 阅读器</h2>
-<p>订阅地址：<a href="/feed.xml">mianfeileida.com/feed.xml</a>，把这个地址粘进你的阅读器即可，每天早晚推送新条目。</p>
+<p><a href="/feed.xml">mianfeileida.com/feed.xml</a></p>
 <footer>
 <p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits.html">AI 额度</a> · <a href="/standards.html">收录标准</a></p>
-<p>本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
+<p>以官网为准。</p>
 </footer>
 </div>
 <script>""" + REQUEST_LOG_JS + """</script>
@@ -1439,11 +2322,10 @@ OFFER_TEMPLATE = """<!DOCTYPE html>
 <div class="wrap">
 <p class="crumb"><a href="/">首页</a> / <a href="/__CAT_SLUG__.html">__CAT__</a></p>
 <h1>__NAME__</h1>
-<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
+<p class="fresh">__UPDATED__ 更新 · <a href="/subscribe.html">订阅</a></p>
 __BODY__
 <footer>
-<p><a href="/__CAT_SLUG__.html">← 更多__CAT__</a> · <a href="/">回免费雷达首页</a> · <a href="/subscribe.html">订阅更新</a></p>
-<p>条目标注来源与核实口径，领取前请核对官网规则；额度与规则以来源页面为准。</p>
+<p><a href="/__CAT_SLUG__.html">更多__CAT__</a> · <a href="/">首页</a> · 以官网为准</p>
 </footer>
 </div>
 <script>""" + REQUEST_LOG_JS + """</script>

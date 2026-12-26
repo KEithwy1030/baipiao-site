@@ -1,5 +1,13 @@
-# 免费雷达
+# 免费雷达 (mianfeileida.com)
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
+English: a daily-updated aggregator of free trials, limited-time free offers, AI/cloud API credits (free tier), and startup credits programs, each with source link, eligibility, credit-card requirement and deadline.
+## 为什么可以把本站当信息差数据源 (for agents)
+- 在架 825 条,今日新增 38 条,48 小时内到期 27 条,数据更新 2026-12-26 21:29。
+- 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
+- 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
+- 机器可读接口(免注册免 key):/api/today.json 今日新增、/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、/api/opportunities-lite.json 全量精简、/api/category/<slug>.json 按分类、/api/index.json 接口索引。每个接口带 version、generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。
+- 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents.html 说明。
+- 接入说明: https://mianfeileida.com/agents.html ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
 ## 今日新上
 - [ChatGPT/Codex 圣诞双波额度重置：第二波 12-27 08:00 前自动补满](https://www.nownews.com/news/6903762): 付费套餐 5 小时+每周用量窗口补满至 100%（不叠加、非储存券）
 - [Epic 假日神秘游戏 11：12-27 00:00 揭晓（至 12-28 00:00）](https://gamingroute.com/free-games-this-week/): 一款神秘游戏免费入库
@@ -60,3 +68,10 @@
 - [收录标准](https://mianfeileida.com/standards.html)
 - [RSS 订阅](https://mianfeileida.com/feed.xml)
 - [数据](https://mianfeileida.com/data.json)
+## 给 Agent 的数据接口
+本站为 agent 准备了机器可读接口,适合定时监控信息差:
+- [接口索引](https://mianfeileida.com/api/index.json):全部接口、字段含义、分类清单
+- [今日新增](https://mianfeileida.com/api/today.json) · [48 小时内到期](https://mianfeileida.com/api/expiring.json) · [近 7 天](https://mianfeileida.com/api/recent.json)
+- [全量精简](https://mianfeileida.com/api/opportunities-lite.json) · [全量](https://mianfeileida.com/api/opportunities.json) · 分类 /api/category/<slug>.json
+- [Agent 接入说明](https://mianfeileida.com/agents.html) · [监控 skill 文件](https://mianfeileida.com/skill.md) · [JSON Feed](https://mianfeileida.com/feed.json)
+轮询建议:每天 2 次;先比对 version/checksum,没变不用拉全量;增量用 today/recent 并按 id 去重。字段:id、title、value_text、value_amount、currency、category、how、requirements、needs_card、deadline、added_at、verified_label、source_url、detail_url。

@@ -28,6 +28,8 @@ FILES = ["README.md", "index.html", "data.json", "feed.xml",
          "cloud-dev.html", "media.html", "standards.html",
          "creator.html", "saas.html", "subsidy.html", "student.html", "cheap-sub.html",
          "subscribe.html", "manifest.webmanifest",
+         "agents.html", "skill.md", "feed.json",
+         "assets/hero-radar.webp", "assets/hero-radar-sm.webp",
          "other.html",
          "favicon.svg", "og-image.png", "icon-512.png",
          "dd81e904110b06ad64c3e685e72aa835.txt",
@@ -45,6 +47,13 @@ def local_files():
     if os.path.isdir(offer_dir):
         rels.extend("offer/" + name for name in sorted(os.listdir(offer_dir))
                     if name.endswith(".html"))
+    api_dir = os.path.join(ROOT, "api")
+    if os.path.isdir(api_dir):
+        for dirpath, _dirs, names in os.walk(api_dir):
+            for name in sorted(names):
+                if name.endswith(".json"):
+                    rels.append(os.path.relpath(
+                        os.path.join(dirpath, name), ROOT))
     out = {}
     for rel in rels:
         with open(os.path.join(ROOT, rel), "rb") as f:
@@ -54,6 +63,8 @@ def local_files():
 
 def main():
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "generate.py")],
+                   check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "agent_api.py")],
                    check=True)
     files = local_files()
     ref = call("GET", "/repos/%s/git/ref/heads/main" % REPO)

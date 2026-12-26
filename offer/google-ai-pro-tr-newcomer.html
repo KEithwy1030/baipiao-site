@@ -80,7 +80,7 @@ h2.sec .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);flex
 .card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card h3 a:hover{color:var(--brand);text-decoration:underline}
-.value{font-size:16px;font-weight:700;color:var(--brand);margin:6px 0 0;line-height:1.5;font-variant-numeric:tabular-nums;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.value{font-size:16px;font-weight:700;color:var(--brand);margin:6px 0 0;line-height:1.5;font-variant-numeric:tabular-nums;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:12.5px;color:var(--meta);margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card details{margin-top:6px}
 .card summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:600;padding:6px 0;list-style:none}
@@ -124,21 +124,500 @@ footer a{color:var(--brand)}
 .faq p{margin:4px 0 8px;font-size:14.5px;color:var(--body);line-height:1.7}
 #top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(10,40,48,.18);display:none;z-index:20}
 #top.show{display:block}
-@media(max-width:560px){h1{font-size:18px;margin-top:14px}.logo{font-size:16px}.sub-btn{padding:0 10px}.signal-bar{gap:4px 14px;padding:9px 12px}.signal-bar .num{font-size:17px}.signal-bar .upd{margin-left:0;width:100%}.offer-value{font-size:19px}}</style>
+@media(max-width:560px){h1{font-size:18px;margin-top:14px}.logo{font-size:16px}.sub-btn{padding:0 10px}.signal-bar{gap:4px 14px;padding:9px 12px}.signal-bar .num{font-size:17px}.signal-bar .upd{margin-left:0;width:100%}.offer-value{font-size:19px}}
+/* ===== 第二轮:版式节奏(头条/倒计时带/简报流/价值榜/分类精选) ===== */
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px;flex-wrap:wrap}
+.sec-head h2{margin:0;display:flex;align-items:center;gap:8px}
+.sec-head p{margin:0;color:var(--meta);font-size:13px}
+.sec-head .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);animation:pulse 2s ease-in-out infinite}
+.warn-head h2{color:var(--red)}
+.go.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.card.rich{border-top:3px solid var(--brand)}
+.card.rich .value{font-size:18px}
+.card.mega{border:1px solid var(--brand);border-top:3px solid var(--signal);background:linear-gradient(180deg,var(--brand-bg),var(--card) 55%)}
+.card.mega .value{font-size:20px;color:var(--brand-dk)}
+/* 头条 */
+.headline{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+@media(min-width:900px){.headline{grid-template-columns:1.65fr 1fr;gap:12px}}
+.lead{position:relative;overflow:hidden;background:var(--brand-dk);color:#EAF4F4;border-radius:var(--radius);padding:20px 22px 18px}
+.lead-rings{position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(255,255,255,.09) 34px 35.5px)}
+.lead-rings::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,rgba(228,87,46,.35),transparent 70deg);animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lead-rings::after{animation:none}.sec-head .dot{animation:none}}
+.lead>*:not(.lead-rings){position:relative}
+.lead-kicker{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;color:#F5B79E;display:flex;align-items:center;gap:8px}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(228,87,46,.55);animation:pulse 2s ease-in-out infinite}
+.lead-title{margin:10px 0 0;font-size:26px;line-height:1.35;font-weight:800;max-width:640px}
+.lead-title a{color:#fff;text-decoration:none}
+.lead-title a:hover{text-decoration:underline}
+.lead-value{margin:10px 0 0;font-size:21px;font-weight:800;color:#FFD9C7;font-variant-numeric:tabular-nums;line-height:1.45;max-width:620px}
+.lead-why{margin:8px 0 0;font-size:14px;line-height:1.7;color:#C9DEDE;max-width:600px}
+.lead-badges{margin-top:14px}
+.badge.ghost{background:rgba(255,255,255,.14);color:#EAF4F4}
+.lead-foot{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.lead-go{background:var(--signal);min-height:46px;padding:0 24px;font-size:15.5px}
+.lead-go:hover{background:#C94A24}
+.lead-detail{color:#BFE0E0;font-size:14px;font-weight:600}
+.lead .share{border-color:rgba(255,255,255,.4);color:#DDECEC;margin-left:auto}
+.sub-leads{display:grid;grid-template-rows:repeat(3,1fr);gap:10px}
+.sub-lead{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--signal);border-radius:var(--radius);padding:13px 14px}
+.sub-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:20px;font-weight:800;color:var(--signal);line-height:1.2}
+.sub-main{flex:1;min-width:0}
+.sub-main h3{margin:0;font-size:15.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub-main h3 a{color:var(--ink);text-decoration:none}
+.sub-main h3 a:hover{color:var(--brand);text-decoration:underline}
+.sub-value{margin:4px 0 0;font-size:14.5px;font-weight:700;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.sub-meta{margin:4px 0 0;font-size:12.5px;color:var(--meta)}
+.sub-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--btn);color:#fff;font-weight:800;text-decoration:none}
+.sub-go:hover{background:var(--btn-hover)}
+/* 倒计时带 */
+.exp-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.exp-rail::-webkit-scrollbar{display:none}
+.exp-card{flex:0 0 248px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column}
+.exp-remain{margin:0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:21px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.exp-card h3{margin:6px 0 0;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.exp-card h3 a{color:var(--ink);text-decoration:none}
+.exp-value{margin:5px 0 0;font-size:13.5px;font-weight:600;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.exp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;font-size:12.5px;color:var(--meta)}
+/* 简报时间线 */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 16px}
+@media(min-width:900px){.tl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
+.tl-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:none}
+.tl-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;font-weight:700;color:var(--meta);padding-top:3px;position:relative}
+.tl-no::after{content:"";position:absolute;left:50%;top:26px;bottom:-14px;width:1px;background:var(--line)}
+.tl-main{flex:1;min-width:0}
+.tl-main h3{margin:0;font-size:15.5px;line-height:1.45}
+.tl-main h3 a{color:var(--ink);text-decoration:none}
+.tl-main h3 a:hover{color:var(--brand);text-decoration:underline}
+.tl-value{margin:3px 0 0;font-size:14.5px;font-weight:700;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.tl-main details{margin-top:2px}
+.tl-main summary{cursor:pointer;color:var(--brand);font-size:13px;font-weight:600;padding:4px 0;list-style:none}
+.tl-main summary::-webkit-details-marker{display:none}
+.tl-main details p{margin:6px 0;font-size:14px;line-height:1.65;color:var(--body)}
+.tl-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tl-side .badges{justify-content:flex-end}
+.tl-actions{display:flex;gap:6px;align-items:center}
+.tl-actions .share{min-height:36px;margin-left:0}
+/* 价值榜 */
+.rank{margin-top:34px;background:var(--brand-dk);border-radius:var(--radius);padding:18px 20px 10px;color:#EAF4F4}
+.rank .sec-head{margin:0 0 6px}
+.rank .sec-head h2{color:#fff}
+.rank .sec-head p{color:#9FC3C3}
+.rank-list{list-style:none;margin:0;padding:0}
+@media(min-width:900px){.rank-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}}
+.rank-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.13);min-width:0}
+.tl-badges{margin-top:7px}
+.rank-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:22px;font-weight:800;color:#F5B79E;width:28px;text-align:center;flex:0 0 auto}
+.rank-main{flex:1;min-width:0}
+.rank-main h3{margin:0;font-size:15px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-main h3 a{color:#fff;text-decoration:none}
+.rank-main h3 a:hover{text-decoration:underline}
+.rank-bar{margin:6px 0 0;height:5px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+.rank-bar span{display:block;height:100%;background:var(--signal);border-radius:3px}
+.rank-meta{margin:5px 0 0;font-size:12px;color:#9FC3C3}
+.rank-amt{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:19px;font-weight:800;color:#FFD9C7;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 分类精选轮换版式 */
+.cat-sec .sec-head h2{font-size:19px}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;display:flex;flex-direction:column;gap:6px}
+.mini h3{margin:0;font-size:15.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini h3 a{color:var(--ink);text-decoration:none}
+.mini h3 a:hover{color:var(--brand);text-decoration:underline}
+.mini-value{margin:0;font-size:14.5px;font-weight:700;color:var(--brand);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.mini .go{align-self:flex-start;margin-top:auto}
+.rail-card{flex:0 0 272px}
+.big-rows{display:grid;gap:10px}
+@media(min-width:900px){.big-rows{grid-template-columns:1fr 1fr}}
+.big-row{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px}
+.big-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.big-main h3{margin:0;font-size:16.5px;line-height:1.45}
+.big-main h3 a{color:var(--ink);text-decoration:none}
+.big-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px}
+.big-amt{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:24px;font-weight:800;color:var(--brand-dk);font-variant-numeric:tabular-nums}
+.compact-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2px 16px}
+.compact-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.compact-row:last-child{border-bottom:none}
+.compact-exp{flex:0 0 108px;font-size:13px;font-weight:700;color:var(--signal);font-variant-numeric:tabular-nums}
+.compact-main{flex:1;min-width:0}
+.compact-main h3{margin:0;font-size:15px;line-height:1.4}
+.compact-main h3 a{color:var(--ink);text-decoration:none}
+.duo{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.duo{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.lead{padding:16px 16px 14px}
+.lead-title{font-size:21px}
+.lead-value{font-size:18px}
+.lead-why{display:none}
+.sub-leads{grid-template-rows:none}
+.tl{padding:2px 12px}
+.tl-side .badges .badge:not(.new){display:none}
+.tl-actions .share{display:none}
+.compact-exp{flex-basis:84px}
+.big-amt{font-size:19px}
+.rank{padding:16px 14px 6px}
+.rank-amt{font-size:16px}
+.rank-main h3{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* ===== v4 去AI味:什么值得买爆料流参照(2026-12-27) =====
+   白底、墨字、价格红;行式列表+分隔线替代盒子;无圆角无阴影无徽章底色无等宽仪表字 */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#1F1F1F;--body:#3D3D3D;--secondary:#5C5C5C;--meta:#8A8A8A;--line:#E6E6E6;--line-strong:#C9C9C9;--brand:#C81E1E;--brand-dk:#A31616;--brand-bg:#FFFFFF;--signal:#C81E1E;--signal-bg:#FFFFFF;--cta:#1E7B34;--cta-dk:#1E7B34;--cta-bg:#FFFFFF;--amber:#9A6200;--amber-bg:#FFFFFF;--red:#C81E1E;--red-bg:#FFFFFF;--topbar:#FFFFFF;--topbar-ink:#1F1F1F;--btn:#C81E1E;--btn-hover:#A31616;--radius:2px;--radius-s:2px}
+@media(prefers-color-scheme:dark){:root{--bg:#171717;--card:#171717;--ink:#EDEDED;--body:#CFCFCF;--secondary:#A8A8A8;--meta:#7D7D7D;--line:#2E2E2E;--line-strong:#454545;--brand:#FF7A6B;--brand-dk:#FF7A6B;--signal:#FF7A6B;--cta:#5FBF77;--cta-dk:#5FBF77;--amber:#D9A441;--red:#FF7A6B;--topbar:#171717;--topbar-ink:#EDEDED;--btn:#C81E1E;--btn-hover:#A31616}}
+body{font-size:15px;line-height:1.6}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:25px;font-weight:700;letter-spacing:.01em}
+h2{font-family:"Songti SC","STSong","SimSun",serif;font-size:20px}
+.topbar{border-bottom:2px solid var(--ink)}
+.logo{font-family:"Songti SC","STSong","SimSun",serif;font-size:21px;font-weight:700}
+.search input{border:1px solid var(--line-strong);border-radius:2px;background:var(--bg);color:var(--ink);height:38px}
+.search input::placeholder{color:var(--meta)}
+.sub-btn{border:1px solid var(--ink);border-radius:2px;color:var(--ink);height:38px}
+.sub-btn:hover{background:var(--ink);color:var(--bg)}
+.signal-bar{background:none;border:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:9px 0}
+.signal-bar .num{font-family:inherit;font-size:18px;color:var(--brand)}
+.signal-bar .stat{color:var(--secondary)}
+.chips{gap:2px}
+.chip{border:none;background:none;border-radius:0;height:36px;padding:0 10px;color:var(--secondary)}
+.chip:hover{color:var(--ink)}
+.chip.on{background:none;color:var(--brand);border:none;font-weight:700;box-shadow:inset 0 -2px 0 var(--brand)}
+.chip.toggle.on{background:none;color:var(--cta);box-shadow:inset 0 -2px 0 var(--cta)}
+.sec-head{margin:34px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.sec-head .dot,h2.sec .dot{display:none}
+.warn-head h2{color:var(--ink)}
+.grid{gap:0 36px}
+.card{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0 12px}
+.card:hover{border-color:var(--line)}
+.card.rich{border-top:none}
+.card.mega{border:none;border-bottom:1px solid var(--line);background:none}
+.card.mega .value{font-size:19px;color:var(--brand)}
+.card h3{font-size:16.5px}
+.card h3 a:hover{color:var(--brand)}
+.value{color:var(--brand);font-size:16.5px}
+.badges{gap:10px}
+.badge{background:none;border-radius:0;padding:0;font-weight:600;color:var(--meta)}
+.badge.new{background:none;color:var(--brand);font-weight:700}
+.badge.free{background:none;color:var(--cta)}
+.badge.card{background:none;color:var(--amber)}
+.badge.soon,.badge.today{background:none;color:var(--brand);font-weight:700}
+.badge.ghost{background:none;color:var(--meta)}
+.card summary,.tl-main summary,details.intro-fold summary{color:var(--secondary)}
+.card .warn,.warn{background:none;border-left:3px solid var(--amber);border-radius:0;padding:2px 0 2px 10px}
+.go{border-radius:2px;min-height:38px;padding:0 20px}
+.share{border:none;border-radius:0;color:var(--meta);padding:0 4px}
+.share:hover{color:var(--ink)}
+.more{border:1px solid var(--ink);border-radius:2px;background:none}
+.more:hover{color:var(--brand);border-color:var(--brand)}
+.offer-panel{background:none;border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+.offer-value{color:var(--brand);font-size:23px}
+footer{border-top:2px solid var(--ink)}
+footer a{color:var(--secondary)}
+#top{border-radius:2px;box-shadow:none}
+.headline{gap:0 36px;margin-top:8px}
+.lead{background:none;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line);padding:18px 0 16px}
+.lead-rings{display:none}
+.pulse-dot{display:none}
+.lead-kicker{color:var(--brand);letter-spacing:0;font-size:13px}
+.lead-title{font-family:"Songti SC","STSong","SimSun",serif;font-size:30px;line-height:1.4}
+.lead-title a{color:var(--ink)}
+.lead-value{color:var(--brand);font-size:22px}
+.lead-why{color:var(--secondary)}
+.lead-detail{color:var(--secondary)}
+.lead .share{color:var(--meta)}
+.lead-go{background:var(--btn);min-height:44px}
+.lead-go:hover{background:var(--btn-hover)}
+.sub-leads{gap:0}
+.sub-lead{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0}
+.sub-no{display:none}
+.sub-value{color:var(--brand)}
+.sub-go{width:auto;height:auto;border-radius:0;background:none;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px 2px}
+.sub-go:hover{background:none;color:var(--brand-dk)}
+.exp-rail{gap:28px}
+.exp-card{flex-basis:230px;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+.exp-remain{font-family:inherit;color:var(--brand);font-size:20px}
+.exp-value{color:var(--brand)}
+.tl{background:none;border:none;border-radius:0;padding:0}
+.tl-no{display:none}
+.tl-row{padding:13px 0}
+.tl-value{color:var(--brand)}
+.rank{background:none;border-radius:0;color:var(--ink);padding:0;margin-top:34px}
+.rank .sec-head{border-bottom:2px solid var(--ink)}
+.rank .sec-head h2{color:var(--ink)}
+.rank .sec-head p{color:var(--meta)}
+.rank-row{border-bottom:1px solid var(--line)}
+.rank-no{font-family:"Songti SC","STSong","SimSun",serif;color:var(--meta);font-size:19px}
+.rank-main h3 a{color:var(--ink)}
+.rank-bar{background:var(--line);height:3px;border-radius:0}
+.rank-bar span{background:var(--brand);border-radius:0}
+.rank-meta{color:var(--meta)}
+.rank-amt{font-family:inherit;color:var(--brand);font-size:18px}
+.rail{gap:28px}
+.mini{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:13px 0}
+.mini-value{color:var(--brand)}
+.big-rows{gap:0 36px}
+.big-row{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0}
+.big-amt{font-family:inherit;color:var(--brand)}
+.compact-list{background:none;border:none;border-radius:0;padding:0}
+.compact-exp{color:var(--brand)}
+.duo{gap:0 36px}
+@media(max-width:640px){.lead{padding:14px 0}.lead-title{font-size:23px}.tl{padding:0}.rank{padding:0}h1{font-size:20px}}
+/* v4 第二轮:按钮降噪 */
+.card .go{background:none;border:1px solid var(--ink);color:var(--ink);min-height:36px;padding:0 16px}
+.card .go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.exp-foot .go{background:none;color:var(--brand);min-height:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.exp-foot .go:hover{background:none;color:var(--brand-dk)}
+.lead .share{margin-left:0}
+.mini .go{background:none;border:1px solid var(--ink);color:var(--ink)}
+.mini .go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+/* ===== v5 简报台左右分栏(层次回来+换骨架) =====
+   左主栏=头条+今日简报编辑流;右栏=倒计时+价值榜粘性侧栏;下方全宽分类/更多。
+   深青主色面+信号橙时效+白卡+冷灰底四级明暗;删雷达动画/编号/等宽仪表字。 */
+:root{--bg:#E9EFEF;--card:#FFFFFF;--ink:#10262C;--body:#2F454D;--secondary:#4E646C;--meta:#71868D;--line:#D5DEDE;--line-strong:#AEC2C2;--brand:#0A4F5C;--brand-dk:#06333D;--brand-bg:#DCE9E9;--signal:#D94F1E;--signal-bg:#FBE7DC;--cta:#0E7C5B;--cta-dk:#0A5C44;--cta-bg:#DFF0E7;--amber:#8F5600;--amber-bg:#F7EAD2;--red:#B42318;--red-bg:#F9E3E0;--topbar:#06333D;--topbar-ink:#FFFFFF;--btn:#0A4F5C;--btn-hover:#06333D;--radius:8px;--radius-s:5px}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1B20;--card:#122A31;--ink:#E9F2F2;--body:#C4D6D8;--secondary:#9DB4B8;--meta:#7E969B;--line:#234047;--line-strong:#31565F;--brand:#4FB3C4;--brand-dk:#0B2E36;--brand-bg:#16363F;--signal:#F0764A;--signal-bg:#3A2318;--cta:#3DBB8F;--cta-dk:#6FD3AE;--cta-bg:#123128;--amber:#E0A93E;--amber-bg:#33290F;--red:#F08A80;--red-bg:#3A1B18;--topbar:#05262E;--btn:#0E6B7D;--btn-hover:#128096}}
+body{font-size:15px}
+h1{font-family:inherit;font-size:21px;font-weight:800;margin-top:16px}
+h2{font-family:inherit;font-size:18px}
+.wrap{max-width:1240px}
+.topbar{border-bottom:3px solid var(--signal)}
+.topbar-in{max-width:1240px}
+.logo{font-family:inherit;font-size:19px;font-weight:800}
+.search input{border:none;border-radius:var(--radius-s);background:#fff;color:#10262C;height:40px}
+.sub-btn{border:1px solid rgba(255,255,255,.5);border-radius:var(--radius-s);color:#fff;height:40px;background:var(--signal);border-color:var(--signal);font-weight:700}
+.sub-btn:hover{background:#B93F14;color:#fff}
+.signal-bar{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--signal);border-radius:var(--radius-s);padding:10px 14px}
+.signal-bar .num{font-size:21px;color:var(--ink)}
+.signal-bar .hot .num{color:var(--signal)}
+.chips{gap:8px}
+.chip{border:1px solid var(--line-strong);background:var(--card);border-radius:999px;height:36px;padding:0 13px;color:var(--ink)}
+.chip.on{background:var(--btn);color:#fff;border-color:var(--btn);box-shadow:none}
+.chip.toggle.on{background:var(--cta-bg);color:var(--cta-dk);border-color:var(--cta);box-shadow:none}
+/* 分栏骨架:手机单栏按重要性排序,桌面左右分栏+右栏粘性 */
+.desk{display:flex;flex-direction:column}
+.desk-main,.desk-rail{display:contents}
+.desk .headline{order:1}
+.desk .expiring-band{order:2}
+.desk .briefing{order:3}
+.desk .rank{order:4}
+@media(min-width:1024px){
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:22px;align-items:start;margin-top:4px}
+.desk-main{display:block;min-width:0}
+.desk-rail{display:block;position:sticky;top:76px;min-width:0}
+.desk-rail .sec-head{margin-top:16px}
+.desk-rail .expiring-band{margin-top:0}
+.desk-rail .rank{margin-top:22px}
+}
+/* 头条:深青大面板,首屏最重的一块 */
+.headline{display:block;margin-top:16px}
+.lead{background:linear-gradient(135deg,#0A4F5C,#06333D 70%);color:#EAF4F4;border-radius:var(--radius);border-bottom:none;padding:22px 24px 20px}
+.lead-rings,.pulse-dot{display:none}
+.lead-kicker{color:#FFB894;font-size:13px;font-weight:800;letter-spacing:.06em}
+.lead-title{font-family:inherit;font-size:27px;line-height:1.35;font-weight:800}
+.lead-title a{color:#fff}
+.lead-value{color:#FFC9A8;font-size:24px;font-weight:800}
+.lead-why{color:#C9DEDE}
+.lead-badges .badge{background:rgba(255,255,255,.16);color:#EAF4F4;border-radius:4px;padding:2px 8px}
+.lead-badges .badge.new{background:var(--signal);color:#fff}
+.lead-badges .badge.free{background:rgba(61,187,143,.25);color:#A9E8CC}
+.lead-badges .badge.card{background:rgba(224,169,62,.25);color:#F2D492}
+.lead-go{background:var(--signal);border-radius:var(--radius-s);min-height:46px;padding:0 26px}
+.lead-go:hover{background:#B93F14}
+.lead-detail{color:#BFE0E0}
+.lead .share{color:#DDECEC;border:1px solid rgba(255,255,255,.4);border-radius:var(--radius-s);padding:0 12px;margin-left:auto}
+/* 次头条:主栏内三列小卡,不再右侧竖列 */
+.sub-leads{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:640px){.sub-leads{grid-template-columns:repeat(3,1fr)}}
+.sub-lead{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--signal);border-radius:var(--radius);padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.sub-no{display:none}
+.sub-main h3{font-size:15px}
+.sub-value{color:var(--brand);font-size:15px;font-weight:800}
+.sub-meta{color:var(--meta)}
+.sub-go{width:auto;height:auto;background:none;color:var(--signal);font-weight:800;text-decoration:none;padding:6px 0 0;align-self:flex-start}
+.sub-go:hover{background:none;color:#B93F14;text-decoration:underline}
+/* 区块标题:左色块+粗字,不再全宽细线 */
+.sec-head{margin:28px 0 12px;border-bottom:none;padding-bottom:0}
+.sec-head h2{font-size:19px;font-weight:800;display:flex;align-items:center;gap:9px}
+.sec-head h2::before{content:"";width:6px;height:20px;background:var(--signal);border-radius:2px;flex:0 0 auto}
+.warn-head h2{color:var(--red)}
+.warn-head h2::before{background:var(--red)}
+/* 右栏倒计时:竖列面板,剩余时间是主角 */
+.expiring-band{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);padding:4px 16px 8px;margin-top:16px}
+.expiring-band .sec-head{margin:14px 0 6px}
+.exp-rail{display:block;overflow:visible;padding:0}
+.exp-card{flex:none;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0}
+.exp-card:last-child{border-bottom:none}
+.exp-remain{font-family:inherit;color:var(--red);font-size:20px;font-weight:800}
+.exp-card h3{font-size:14.5px}
+.exp-value{color:var(--brand);font-weight:700}
+.exp-foot .go{background:var(--red);color:#fff;border-radius:var(--radius-s);min-height:34px;padding:0 14px;text-decoration:none;font-weight:700}
+.exp-foot .go:hover{background:#8F1D13;color:#fff}
+@media(max-width:1023px){.exp-rail{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px}.exp-card{flex:0 0 240px;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:var(--radius);padding:12px 14px;background:var(--card)}.expiring-band{background:none;border:none;padding:0}.expiring-band .sec-head{margin:24px 0 10px}}
+/* 今日简报:白面板编辑流,金额左置成扫读轴 */
+.briefing .tl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2px 16px;display:block}
+.tl-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.tl-no{display:none}
+.tl-main h3{font-size:15.5px}
+.tl-value{color:var(--brand);font-size:15px;font-weight:800}
+.tl-main summary{color:var(--brand)}
+/* 价值榜:深青面板,右栏第二块色面 */
+.rank{background:linear-gradient(160deg,#0A4F5C,#06333D);border-radius:var(--radius);color:#EAF4F4;padding:16px 18px 8px;margin-top:22px}
+.rank .sec-head{margin:0 0 4px;border-bottom:none}
+.rank .sec-head h2{color:#fff}
+.rank-list{display:block}
+.rank-row{border-bottom:1px solid rgba(255,255,255,.14);padding:10px 0}
+.rank-no{font-family:inherit;color:#FFB894;font-size:18px;font-weight:800;width:24px}
+.rank-main h3 a{color:#fff}
+.rank-bar{background:rgba(255,255,255,.16);height:5px;border-radius:3px}
+.rank-bar span{background:var(--signal);border-radius:3px}
+.rank-meta{color:#9FC3C3}
+.rank-amt{font-family:inherit;color:#FFC9A8;font-size:20px;font-weight:800}
+/* 分类精选与更多:全宽,容器按类型区分 */
+.grid{gap:12px}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px}
+.card:hover{border-color:var(--line-strong)}
+.card.rich{border-top:3px solid var(--brand)}
+.card.mega{border:1px solid var(--signal);border-top:4px solid var(--signal);background:linear-gradient(180deg,var(--signal-bg),var(--card) 60%)}
+.card h3{font-size:16px}
+.value{color:var(--brand);font-size:17px;font-weight:800}
+.card.mega .value{color:var(--signal);font-size:20px}
+.badges{gap:5px}
+.badge{border-radius:4px;padding:2px 7px;background:var(--brand-bg);color:var(--brand);font-weight:700}
+.badge.new{background:var(--signal);color:#fff}
+.badge.free{background:var(--cta-bg);color:var(--cta-dk)}
+.badge.card{background:var(--amber-bg);color:var(--amber)}
+.badge.soon{background:var(--signal-bg);color:var(--signal)}
+.badge.today{background:var(--red-bg);color:var(--red)}
+.card summary,.tl-main summary,details.intro-fold summary{color:var(--brand)}
+.card .warn,.warn{background:var(--amber-bg);border-left:none;border-radius:var(--radius-s);padding:8px 10px}
+.card .go{background:var(--btn);border:none;color:#fff;border-radius:var(--radius-s);min-height:38px;padding:0 18px}
+.card .go:hover{background:var(--btn-hover);color:#fff}
+.share{border:1px solid var(--line-strong);border-radius:var(--radius-s);color:var(--secondary);padding:0 12px}
+.share:hover{color:var(--brand);border-color:var(--brand)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px}
+.mini-value{color:var(--brand);font-weight:800}
+.mini .go{background:var(--btn);border:none;color:#fff;border-radius:var(--radius-s)}
+.mini .go:hover{background:var(--btn-hover);color:#fff}
+.rail{gap:10px}
+.big-rows{gap:10px}
+.big-row{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius);padding:14px 16px}
+.big-amt{font-family:inherit;color:var(--brand);font-size:24px;font-weight:800}
+.compact-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2px 16px}
+.compact-exp{color:var(--signal);font-weight:800}
+.duo{gap:12px}
+.more{border:1px solid var(--line-strong);border-radius:var(--radius-s);background:var(--card)}
+.more:hover{color:var(--brand);border-color:var(--brand)}
+.offer-panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--signal);border-radius:var(--radius);padding:18px}
+.offer-value{color:var(--brand);font-size:24px;font-weight:800}
+footer{border-top:1px solid var(--line)}
+footer a{color:var(--brand)}
+#top{border-radius:50%;box-shadow:0 4px 16px rgba(6,51,61,.25)}
+@media(max-width:640px){h1{font-size:18px}.lead{padding:18px 16px 16px}.lead-title{font-size:22px}.lead-value{font-size:20px}.briefing .tl{padding:2px 12px}.rank{padding:14px 14px 6px}}
+.exp-more{margin:8px 0 4px;font-size:12.5px;color:var(--meta)}
+@media(max-width:1023px){.exp-more{margin-top:2px}}
+
+/* ===== v6 情报柜台:资产/可视化/动效/质感 ===== */
+body{background:linear-gradient(180deg,#DFE9E9,#E9EFEF 220px)}
+.topbar{background:linear-gradient(180deg,#0A4350,#06333D);box-shadow:0 2px 14px rgba(6,51,61,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.logo svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.search input{box-shadow:inset 0 2px 5px rgba(6,51,61,.28),0 1px 0 rgba(255,255,255,.16)}
+.sub-btn{background:linear-gradient(180deg,#F0642F,#D94F1E);box-shadow:0 2px 8px rgba(217,79,30,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s}
+.sub-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(217,79,30,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.signal-bar{background:linear-gradient(180deg,#fff,#F2F7F7);box-shadow:0 3px 12px rgba(10,79,92,.10),inset 0 1px 0 #fff;border-radius:8px}
+.signal-bar .num{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(10,79,92,.08),inset 0 1px 0 #fff;transition:transform .15s,box-shadow .15s,border-color .15s}
+.chip:hover{transform:translateY(-1px);border-color:var(--brand);box-shadow:0 4px 10px rgba(10,79,92,.14)}
+.cat-ic{width:16px;height:16px;flex:0 0 auto;color:var(--brand)}
+.chip.on .cat-ic{color:#FFB894}
+.sec-head h2 .cat-ic{width:21px;height:21px}
+.card-cat{display:inline-flex;align-items:center;gap:4px}
+.card-cat .cat-ic{width:14px;height:14px;color:var(--meta)}
+/* 头条:主视觉资产 + 遮罩 + 厚度 */
+.lead{position:relative;overflow:hidden;border-radius:14px;padding:30px 30px 26px;min-height:238px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 14px 34px rgba(6,51,61,.38),inset 0 1px 0 rgba(255,255,255,.22)}
+.lead>img.lead-bg{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.lead>.lead-shade{position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(4,34,41,.88) 0%,rgba(4,34,41,.62) 46%,rgba(4,34,41,.05) 78%),linear-gradient(0deg,rgba(4,34,41,.55),transparent 55%)}
+.lead>*:not(.lead-bg):not(.lead-shade){position:relative;z-index:1}
+.lead-kicker{display:inline-flex;align-items:center;gap:7px}
+.lead-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#F0642F;box-shadow:0 0 0 0 rgba(240,100,47,.6);animation:beacon 2.2s ease-out infinite}
+@keyframes beacon{0%{box-shadow:0 0 0 0 rgba(240,100,47,.55)}70%{box-shadow:0 0 0 9px rgba(240,100,47,0)}100%{box-shadow:0 0 0 0 rgba(240,100,47,0)}}
+.lead-title{font-size:31px;text-shadow:0 2px 12px rgba(0,0,0,.5);max-width:15em}
+.lead-value{font-size:29px;color:#FFB894;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.lead-go{background:linear-gradient(180deg,#F0642F,#D94F1E);box-shadow:0 4px 14px rgba(217,79,30,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s,box-shadow .15s}
+.lead-go:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(217,79,30,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.lead-go:active{transform:translateY(0)}
+/* 卡片质感:厚度/高光/hover 抬升 */
+.card,.sub-lead,.mini,.big-row{box-shadow:0 2px 8px rgba(10,79,92,.07),inset 0 1px 0 #fff;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.card:hover,.sub-lead:hover,.mini:hover,.big-row:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,79,92,.16),inset 0 1px 0 #fff;border-color:var(--line-strong)}
+.card.mega{box-shadow:0 6px 18px rgba(217,79,30,.16),inset 0 1px 0 #fff}
+.vbar{height:5px;background:var(--brand-bg);border-radius:3px;margin:5px 0 2px;overflow:hidden}
+.vbar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand),#128096)}
+.card.mega .vbar span{background:linear-gradient(90deg,#D94F1E,#F0642F)}
+.card .go,.mini .go{background:linear-gradient(180deg,#0E6376,#0A4F5C);box-shadow:0 2px 7px rgba(10,79,92,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .15s}
+.card .go:hover,.mini .go:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(10,79,92,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+.card .go:active{transform:translateY(0);box-shadow:0 1px 3px rgba(10,79,92,.35)}
+.share{transition:border-color .15s,color .15s,background .15s}
+details>summary{cursor:pointer}
+details[open]>*:not(summary){animation:reveal .28s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* 右栏面板质感 */
+.expiring-band{box-shadow:0 6px 20px rgba(180,35,24,.10),inset 0 1px 0 #fff;border-radius:12px}
+.exp-bar{height:5px;background:var(--red-bg);border-radius:3px;margin:4px 0 6px;overflow:hidden}
+.exp-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#B42318,#E4572E);transition:width 1s linear}
+.rank{background:linear-gradient(165deg,#0C5A6B,#06333D 72%);box-shadow:0 12px 28px rgba(6,51,61,.35),inset 0 1px 0 rgba(255,255,255,.2);border-radius:12px}
+.rank-bar span{background:linear-gradient(90deg,#D94F1E,#FF8A50);box-shadow:0 0 8px rgba(240,100,47,.55)}
+.briefing .tl{box-shadow:0 3px 12px rgba(10,79,92,.08),inset 0 1px 0 #fff;border-radius:12px}
+.compact-list{box-shadow:0 3px 12px rgba(10,79,92,.08),inset 0 1px 0 #fff}
+.offer-panel{box-shadow:0 8px 24px rgba(10,79,92,.13),inset 0 1px 0 #fff;border-radius:12px}
+.offer-value{font-size:30px}
+/* 入场编排:只编排首屏四块,其余安静 */
+@media(prefers-reduced-motion:no-preference){
+.signal-bar{animation:rise .5s ease both}
+.headline{animation:rise .55s .08s ease both}
+.expiring-band{animation:rise .55s .16s ease both}
+.briefing{animation:rise .55s .24s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.lead-kicker::before{animation:none}.card,.sub-lead,.mini,.big-row,.chip,.sub-btn,.lead-go,.card .go{transition:none}}
+@media(prefers-color-scheme:dark){
+body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
+.signal-bar{background:linear-gradient(180deg,#16323B,#122A31);box-shadow:0 3px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.card,.sub-lead,.mini,.big-row,.briefing .tl,.compact-list,.offer-panel{box-shadow:0 3px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)}
+.card:hover,.sub-lead:hover,.mini:hover,.big-row:hover{box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.chip{box-shadow:0 1px 4px rgba(0,0,0,.3)}
+}
+@media(max-width:640px){.lead{padding:22px 18px 20px;min-height:210px;border-radius:12px}.lead-title{font-size:24px}.lead-value{font-size:23px}.signal-bar .num{font-size:20px}}
+
+/* ===== v7 颜色收敛(老k 2026-12-27):只剩深青+信号橙+白/冷灰 =====
+   红色并入橙色语义(深橙=最急),琥珀并入橙系(描边区分绑卡),
+   免绑卡绿并入主色青系;语义靠深浅/字重/位置,不靠新色相。层次质感不动。 */
+:root{--cta:#0B6E5D;--cta-dk:#084F43;--cta-bg:#DCEEE8;--amber:#B85C14;--amber-bg:#FBE7DC;--red:#B93F14;--red-bg:#FBE7DC}
+@media(prefers-color-scheme:dark){:root{--cta:#35B5A0;--cta-dk:#7FD8C6;--cta-bg:#10332E;--amber:#F0A35E;--amber-bg:#3A2318;--red:#FF9A66;--red-bg:#3A2318}}
+/* 今日到期:实心深橙白字,与快到期浅橙底拉开深浅 */
+.badge.today{background:var(--red);color:#fff}
+.badge.soon{background:var(--signal-bg);color:var(--signal)}
+/* 要绑卡:橙系描边,不再琥珀底色 */
+.badge.card{background:none;color:var(--amber);border:1px solid var(--amber)}
+.lead-badges .badge.free{background:rgba(53,181,160,.28);color:#B9EADF}
+.lead-badges .badge.card{background:none;border:1px solid rgba(255,201,168,.65);color:#FFC9A8}
+/* 倒计时:深橙顶边/数字/按钮,进度条橙色渐变 */
+.expiring-band{box-shadow:0 6px 20px rgba(217,79,30,.12),inset 0 1px 0 #fff}
+.exp-bar span{background:linear-gradient(90deg,#B93F14,#F0642F)}
+.exp-foot .go:hover{background:#9C3510}
+.card .warn,.warn{background:var(--signal-bg);color:var(--amber)}
+@media(prefers-color-scheme:dark){.expiring-band{box-shadow:0 6px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}.badge.today{background:#B93F14;color:#fff}}
+
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
-<a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3.5"/><circle cx="32" cy="32" r="12" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3.5"/><line x1="32" y1="32" x2="51" y2="14" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><circle cx="51" cy="14" r="5" fill="#E4572E"/><circle cx="32" cy="32" r="4.5" fill="#FFFFFF"/></svg>免费雷达</a>
+<a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="3.5"/><circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="3.5"/><line x1="32" y1="32" x2="51" y2="14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="51" cy="14" r="5" fill="#E4572E"/><circle cx="32" cy="32" r="4.5" fill="currentColor"/></svg>免费雷达</a>
 </div></div>
 <div class="wrap">
 <p class="crumb"><a href="/">首页</a> / <a href="/cheap-sub.html">便宜订阅</a></p>
 <h1>Google AI Pro 土耳其区新人价：前 3 个月 TRY 219.99/月（约 ¥29/月）</h1>
-<p class="fresh">数据截至 2026-12-26 21:29 · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
-<section class="offer-panel"><div class="badges"><span class="badge card">要绑卡</span></div><p class="offer-value">3 个月合计约 ¥86，美区原价 $19.99/月约 ¥134</p><dl class="offer-facts"><div><dt>绑卡要求</dt><dd>要绑卡</dd></div><div><dt>截止</dt><dd>长期</dd></div><div><dt>来源</dt><dd>linux.do</dd></div><div><dt>核实</dt><dd>多来源交叉核实</dd></div></dl><a class="go big" href="https://linux.do/t/topic/3307345?page=2" target="_blank" rel="noopener">去来源页面领取</a><span class="offer-src">来源：linux.do</span></section><h2>是什么</h2><p>部分新账号在 iOS 内购能刷到的新人价，官方公开页不展示；3 个月后按土区价续费（网页 TRY 869.99/月约 ¥114，App Store 已涨到 TRY 999.99 约 ¥131，以结算页为准）</p><p>便宜用上付费服务，本身就是信息差</p><h2>怎么领</h2><p>土区 Apple 账号在 App 内查看 Google AI Pro 订阅价，新账号才可能刷出</p><h2>门槛</h2><p>土区 Apple 账号 + 当地支付方式；部分新 Google 账号才有</p><h2>注意</h2><p class="warn">刷不出是常态；续费价不确定，自动续费，记得提前取消或确认续费价。跨区订阅通用风险：官方区域价是给当地居民的，通常要求账号地区与当地支付方式匹配；不匹配会付款失败，厂商可取消订阅或要求验证，区域价随时调价。价格为 2026-12-13 查询折算，不含税费换汇费，以结算页为准</p><p class="ver">据多家交叉核实（2026-12-13 查）</p><h2>同类推荐</h2><div class="grid"><article class="card" data-id="vidai-christmas-2026" data-cat="cheap_sub" data-nocard="1" data-exp="1"><div class="card-top"><div class="badges"><span class="badge today">剩不到 24 小时</span><span class="badge card">要绑卡</span></div><span class="card-cat">便宜订阅</span></div><h3><a href="/offer/vidai-christmas-2026.html">Vid.AI 圣诞促销：首月 $26.55 起（45 折），首年 7 折</a></h3><p class="value">Starter 首月 $26.55≈¥178（原 $59/月）；Plus 首月 $44.55≈¥298；首年 Starter $384.30≈¥2,575（2026-12-17 查询）</p><p class="meta">来源 freeaihub.org · 多来源交叉核实</p><details><summary>展开详情</summary><p>新用户首月 55% off 或首年 30% off</p><p class="why">AI 视频工具首月试水价</p><p class="req">怎么领：官网定价页选套餐，结账填公开码 XMAS55</p><p class="req">门槛：仅新用户；须绑卡，首月/首年后按原价自动续费</p><p class="warn">续费价跳回原价；付款前在结账页确认折扣与续费价</p><p class="ver">据多家交叉核实（聚合站称已核官方页，未直读官网）</p></details><div class="card-foot"><a class="go" href="https://freeaihub.org/en/benefits/vid-ai-christmas-2026-xmas55/" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/vidai-christmas-2026.html" data-share-title="Vid.AI 圣诞促销：首月 $26.55 起（45 折），首年 7 折">分享</button></div></article><article class="card" data-id="elevenlabs-students-creator-3mo" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">官方未公布领取截止</span><span class="badge card">要绑卡</span></div><span class="card-cat">便宜订阅</span></div><h3><a href="/offer/elevenlabs-students-creator-3mo.html">ElevenLabs 学生计划：Creator 免费 3 个月（限美/加/欧盟/英/澳）</a></h3><p class="value">Creator $22/月（约 ¥147/月，2026-12-25 查）×3 个月=$66；另 ElevenReader Ultra 免费 1 年</p><p class="meta">来源 elevenlabs.io · 多来源交叉核实</p><details><summary>展开详情</summary><p>覆盖语音生成/Agent/API 三条线</p><p class="why">符合资格者最省正规法</p><p class="req">怎么领：elevenlabs.io/students 点 Get 3 months free → SheerID 验证学生身份 → 订阅 Creator 自动抵扣前 3 个月</p><p class="req">门槛：18 岁以上在读大学生；居住地限美国/加拿大/欧盟 27 国/澳大利亚/英国；SheerID 验证</p><p class="warn">中国大陆不在 eligible 名单，国内学生领不了；免费期后 Creator $22/月续费，是否需绑卡自动扣以结账页为准；ElevenReader Ultra 免费年后自动续费，不用提前取消</p><p class="ver">据多家交叉核实</p></details><div class="card-foot"><a class="go" href="https://elevenlabs.io/students" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/elevenlabs-students-creator-3mo.html" data-share-title="ElevenLabs 学生计划：Creator 免费 3 个月（限美/加/欧盟/英/澳）">分享</button></div></article><article class="card" data-id="spotify-student-hulu" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">无公布截止（常驻学生价）</span><span class="badge card">要绑卡</span></div><span class="card-cat">便宜订阅</span></div><h3><a href="/offer/spotify-student-hulu.html">Spotify Premium Student（美区）：首月$0，后$6.99/月含Hulu（约¥47/月，查询日2026-12-24）</a></h3><p class="value">$6.99/月（约¥47/月，2026-12-24查），原价Premium $12.99+Hulu $12.49</p><p class="meta">来源 spotify.com · 官方来源已核实</p><details><summary>展开详情</summary><p>美区学生价含Hulu (With Ads)，首月免费（限未试过Premium者），一账单付两服务</p><p class="why">已有条目只有低价区与新人3个月</p><p class="req">怎么领：spotify.com/us/student 经SheerID验证后开通，Hulu另行激活</p><p class="req">门槛：18+、美国Title IV认可高校在读、SheerID验证、每12个月复验最多4年；要绑支付方式自动续费</p><p class="warn">绑卡自动续费，首月后$6.99/月+税；毕业/复验失败转回原价记得取消；仅美区学生资格，跨区付款可能失败/被取消</p><p class="ver">已核实（2026-12-24点开Spotify官方学生页）</p></details><div class="card-foot"><a class="go" href="https://www.spotify.com/us/student/?c=s" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/spotify-student-hulu.html" data-share-title="Spotify Premium Student（美区）：首月$0，后$6.99/月含Hulu（约¥47/月，查询日2026-12-24）">分享</button></div></article><article class="card" data-id="creatify-holiday-sale" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">截止 1月1日 · 剩5天</span><span class="badge card">要绑卡</span></div><span class="card-cat">便宜订阅</span></div><h3><a href="/offer/creatify-holiday-sale.html">Creatify Holiday Sale：年付最高 5 折，Pro $27/月（约 ¥181/月）</a></h3><p class="value">Pro年付等效$27/月≈¥181/月（月付$55≈¥369）；Standard$10/月≈¥67、Ultra$47/月≈¥315，2026-12-23官网查</p><p class="meta">来源 creatify.AI · 已核实（说明见详情）</p><details><summary>展开详情</summary><p>AI广告视频生成工具年付促销</p><p class="req">怎么领：官网定价页选年付新订阅，折扣自动生效无需码</p><p class="req">门槛：仅新订阅；年付一次付清；绑卡自动续费</p><p class="warn">年付锁一年；付款前看结账页续费金额；免费档每月仅10 credits带水印</p><p class="ver">已核实（2026-12-23点开官网定价页）</p></details><div class="card-foot"><a class="go" href="https://creatify.AI/pricing" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/creatify-holiday-sale.html" data-share-title="Creatify Holiday Sale：年付最高 5 折，Pro $27/月（约 ¥181/月）">分享</button></div></article><article class="card" data-id="zed-student-pro-free-year" data-cat="cheap_sub" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">常驻学生计划</span><span class="badge free">免绑卡</span></div><span class="card-cat">便宜订阅</span></div><h3><a href="/offer/zed-student-pro-free-year.html">Zed 学生计划：Pro 免费 1 年（查询日 2026-12-22）</a></h3><p class="value">$0/12 个月（Pro 原价 $10/月约 ¥67/月，含每月 $10 AI 额度）</p><p class="meta">来源 zed.dev · 官方来源已核实</p><details><summary>展开详情</summary><p>Zed 编辑器 Pro 学生免费</p><p class="why">便宜订阅新方法</p><p class="req">怎么领：大学邮箱验证开通</p><p class="req">门槛：18+、认可大学在读、GitHub 账号满 30 天；不绑卡到期自动降免费版</p><p class="warn">顶级模型排除（Claude Opus/GPT Pro 级不在内）；学生资格不符不可用</p><p class="ver">已核实（Zed 官方博客原文，2026-12-22 核）</p></details><div class="card-foot"><a class="go" href="https://zed.dev/blog/student-plan" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/zed-student-pro-free-year.html" data-share-title="Zed 学生计划：Pro 免费 1 年（查询日 2026-12-22）">分享</button></div></article><article class="card" data-id="grammarly-student-50off" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">限时，未公布截止</span><span class="badge card">要绑卡</span></div><span class="card-cat">便宜订阅</span></div><h3><a href="/offer/grammarly-student-50off.html">Grammarly Pro 学生 5 折：约 $72/年（须学生验证+绑卡）</a></h3><p class="value">省约 $72/年；5 折后约 $72/年、等效 $6/月（约 ¥40/月，2026-12-21 查）</p><p class="meta">来源 shop.sheerid.com · 官方来源已核实</p><details><summary>展开详情</summary><p>SheerID 学生验证后 Pro 全年 5 折；官网现价 Pro 年付 $12/月（$144/年）</p><p class="req">怎么领：SheerID 页验证→邮件优惠链接→官网开通</p><p class="req">门槛：学生身份 SheerID 验证；订阅需绑卡</p><p class="warn">到期按全价 $144/年自动续费；非学生不适用</p><p class="ver">据 SheerID 与官网定价交叉核实（2026-12-21 核，官方支持页登录墙未直读）</p></details><div class="card-foot"><a class="go" href="https://shop.sheerid.com/offers/grammarly-student-offer/" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/grammarly-student-50off.html" data-share-title="Grammarly Pro 学生 5 折：约 $72/年（须学生验证+绑卡）">分享</button></div></article></div>
+<p class="fresh">2026-12-26 21:29 更新 · <a href="/subscribe.html">订阅</a></p>
+<section class="offer-panel"><div class="badges"><span class="badge card">要绑卡</span></div><p class="offer-value">3 个月合计约 ¥86，美区原价 $19.99/月约 ¥134</p><dl class="offer-facts"><div><dt>绑卡要求</dt><dd>要绑卡</dd></div><div><dt>截止</dt><dd>长期</dd></div><div><dt>来源</dt><dd>linux.do</dd></div><div><dt>核实</dt><dd>多来源交叉核实</dd></div></dl><a class="go big" href="https://linux.do/t/topic/3307345?page=2" target="_blank" rel="noopener">去官网领</a></section><h2>是什么</h2><p>部分新账号在 iOS 内购能刷到的新人价，官方公开页不展示；3 个月后按土区价续费（网页 TRY 869.99/月约 ¥114，App Store 已涨到 TRY 999.99 约 ¥131，以结算页为准）</p><h2>怎么领</h2><p>土区 Apple 账号在 App 内查看 Google AI Pro 订阅价，新账号才可能刷出</p><h2>门槛</h2><p>土区 Apple 账号 + 当地支付方式；部分新 Google 账号才有</p><h2>注意</h2><p class="warn">刷不出是常态；续费价不确定，自动续费，记得提前取消或确认续费价。跨区订阅通用风险：官方区域价是给当地居民的，通常要求账号地区与当地支付方式匹配；不匹配会付款失败，厂商可取消订阅或要求验证，区域价随时调价。价格为 2026-12-13 查询折算，不含税费换汇费，以结算页为准</p><p class="ver">据多家交叉核实（2026-12-13 查）</p><h2>同类推荐</h2><div class="grid"><article class="card" data-id="vidai-christmas-2026" data-cat="cheap_sub" data-nocard="1" data-exp="1"><div class="card-top"><div class="badges"><span class="badge today">剩不到 24 小时</span><span class="badge card">要绑卡</span></div><span class="card-cat"><svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.6"/></svg>便宜订阅</span></div><h3><a href="/offer/vidai-christmas-2026.html">Vid.AI 圣诞促销：首月 $26.55 起（45 折），首年 7 折</a></h3><p class="value">Starter 首月 $26.55≈¥178（原 $59/月）；Plus 首月 $44.55≈¥298；首年 Starter $384.30≈¥2,575（2026-12-17 查询）</p><p class="vbar" aria-hidden="true"><span style="width:39%"></span></p><details><summary>详情</summary><p>新用户首月 55% off 或首年 30% off</p><p class="req">怎么领：官网定价页选套餐，结账填公开码 XMAS55</p><p class="req">门槛：仅新用户；须绑卡，首月/首年后按原价自动续费</p><p class="warn">续费价跳回原价；付款前在结账页确认折扣与续费价</p><p class="ver">据多家交叉核实（聚合站称已核官方页，未直读官网）</p></details><div class="card-foot"><a class="go" href="https://freeaihub.org/en/benefits/vid-ai-christmas-2026-xmas55/" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/vidai-christmas-2026.html" data-share-title="Vid.AI 圣诞促销：首月 $26.55 起（45 折），首年 7 折">分享</button></div></article><article class="card" data-id="elevenlabs-students-creator-3mo" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">官方未公布领取截止</span><span class="badge card">要绑卡</span></div><span class="card-cat"><svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.6"/></svg>便宜订阅</span></div><h3><a href="/offer/elevenlabs-students-creator-3mo.html">ElevenLabs 学生计划：Creator 免费 3 个月（限美/加/欧盟/英/澳）</a></h3><p class="value">Creator $22/月（约 ¥147/月，2026-12-25 查）×3 个月=$66；另 ElevenReader Ultra 免费 1 年</p><p class="vbar" aria-hidden="true"><span style="width:20%"></span></p><details><summary>详情</summary><p>覆盖语音生成/Agent/API 三条线</p><p class="req">怎么领：elevenlabs.io/students 点 Get 3 months free → SheerID 验证学生身份 → 订阅 Creator 自动抵扣前 3 个月</p><p class="req">门槛：18 岁以上在读大学生；居住地限美国/加拿大/欧盟 27 国/澳大利亚/英国；SheerID 验证</p><p class="warn">中国大陆不在 eligible 名单，国内学生领不了；免费期后 Creator $22/月续费，是否需绑卡自动扣以结账页为准；ElevenReader Ultra 免费年后自动续费，不用提前取消</p><p class="ver">据多家交叉核实</p></details><div class="card-foot"><a class="go" href="https://elevenlabs.io/students" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/elevenlabs-students-creator-3mo.html" data-share-title="ElevenLabs 学生计划：Creator 免费 3 个月（限美/加/欧盟/英/澳）">分享</button></div></article><article class="card" data-id="spotify-student-hulu" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">无公布截止（常驻学生价）</span><span class="badge card">要绑卡</span></div><span class="card-cat"><svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.6"/></svg>便宜订阅</span></div><h3><a href="/offer/spotify-student-hulu.html">Spotify Premium Student（美区）：首月$0，后$6.99/月含Hulu（约¥47/月，查询日2026-12-24）</a></h3><p class="value">$6.99/月（约¥47/月，2026-12-24查），原价Premium $12.99+Hulu $12.49</p><p class="vbar" aria-hidden="true"><span style="width:6%"></span></p><details><summary>详情</summary><p>美区学生价含Hulu (With Ads)，首月免费（限未试过Premium者），一账单付两服务</p><p class="req">怎么领：spotify.com/us/student 经SheerID验证后开通，Hulu另行激活</p><p class="req">门槛：18+、美国Title IV认可高校在读、SheerID验证、每12个月复验最多4年；要绑支付方式自动续费</p><p class="warn">绑卡自动续费，首月后$6.99/月+税；毕业/复验失败转回原价记得取消；仅美区学生资格，跨区付款可能失败/被取消</p><p class="ver">已核实（2026-12-24点开Spotify官方学生页）</p></details><div class="card-foot"><a class="go" href="https://www.spotify.com/us/student/?c=s" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/spotify-student-hulu.html" data-share-title="Spotify Premium Student（美区）：首月$0，后$6.99/月含Hulu（约¥47/月，查询日2026-12-24）">分享</button></div></article><article class="card" data-id="creatify-holiday-sale" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">截止 1月1日 · 剩5天</span><span class="badge card">要绑卡</span></div><span class="card-cat"><svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.6"/></svg>便宜订阅</span></div><h3><a href="/offer/creatify-holiday-sale.html">Creatify Holiday Sale：年付最高 5 折，Pro $27/月（约 ¥181/月）</a></h3><p class="value">Pro年付等效$27/月≈¥181/月（月付$55≈¥369）；Standard$10/月≈¥67、Ultra$47/月≈¥315，2026-12-23官网查</p><p class="vbar" aria-hidden="true"><span style="width:18%"></span></p><details><summary>详情</summary><p>AI广告视频生成工具年付促销</p><p class="req">怎么领：官网定价页选年付新订阅，折扣自动生效无需码</p><p class="req">门槛：仅新订阅；年付一次付清；绑卡自动续费</p><p class="warn">年付锁一年；付款前看结账页续费金额；免费档每月仅10 credits带水印</p><p class="ver">已核实（2026-12-23点开官网定价页）</p></details><div class="card-foot"><a class="go" href="https://creatify.AI/pricing" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/creatify-holiday-sale.html" data-share-title="Creatify Holiday Sale：年付最高 5 折，Pro $27/月（约 ¥181/月）">分享</button></div></article><article class="card" data-id="zed-student-pro-free-year" data-cat="cheap_sub" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">常驻学生计划</span><span class="badge free">免绑卡</span></div><span class="card-cat"><svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.6"/></svg>便宜订阅</span></div><h3><a href="/offer/zed-student-pro-free-year.html">Zed 学生计划：Pro 免费 1 年（查询日 2026-12-22）</a></h3><p class="value">$0/12 个月（Pro 原价 $10/月约 ¥67/月，含每月 $10 AI 额度）</p><p class="vbar" aria-hidden="true"><span style="width:6%"></span></p><details><summary>详情</summary><p>Zed 编辑器 Pro 学生免费</p><p class="req">怎么领：大学邮箱验证开通</p><p class="req">门槛：18+、认可大学在读、GitHub 账号满 30 天；不绑卡到期自动降免费版</p><p class="warn">顶级模型排除（Claude Opus/GPT Pro 级不在内）；学生资格不符不可用</p><p class="ver">已核实（Zed 官方博客原文，2026-12-22 核）</p></details><div class="card-foot"><a class="go" href="https://zed.dev/blog/student-plan" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/zed-student-pro-free-year.html" data-share-title="Zed 学生计划：Pro 免费 1 年（查询日 2026-12-22）">分享</button></div></article><article class="card" data-id="grammarly-student-50off" data-cat="cheap_sub" data-nocard="1" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">限时，未公布截止</span><span class="badge card">要绑卡</span></div><span class="card-cat"><svg class="cat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8" cy="8" r="1.6"/></svg>便宜订阅</span></div><h3><a href="/offer/grammarly-student-50off.html">Grammarly Pro 学生 5 折：约 $72/年（须学生验证+绑卡）</a></h3><p class="value">省约 $72/年；5 折后约 $72/年、等效 $6/月（约 ¥40/月，2026-12-21 查）</p><p class="vbar" aria-hidden="true"><span style="width:21%"></span></p><details><summary>详情</summary><p>SheerID 学生验证后 Pro 全年 5 折；官网现价 Pro 年付 $12/月（$144/年）</p><p class="req">怎么领：SheerID 页验证→邮件优惠链接→官网开通</p><p class="req">门槛：学生身份 SheerID 验证；订阅需绑卡</p><p class="warn">到期按全价 $144/年自动续费；非学生不适用</p><p class="ver">据 SheerID 与官网定价交叉核实（2026-12-21 核，官方支持页登录墙未直读）</p></details><div class="card-foot"><a class="go" href="https://shop.sheerid.com/offers/grammarly-student-offer/" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/grammarly-student-50off.html" data-share-title="Grammarly Pro 学生 5 折：约 $72/年（须学生验证+绑卡）">分享</button></div></article></div>
 <footer>
-<p><a href="/cheap-sub.html">← 更多便宜订阅</a> · <a href="/">回免费雷达首页</a> · <a href="/subscribe.html">订阅更新</a></p>
-<p>条目标注来源与核实口径，领取前请核对官网规则；额度与规则以来源页面为准。</p>
+<p><a href="/cheap-sub.html">更多便宜订阅</a> · <a href="/">首页</a> · 以官网为准</p>
 </footer>
 </div>
 <script>(function(){try{fetch("https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests",{method:"POST",headers:{"apikey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4","Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({site:"mianfeileida.com",path:location.pathname,user_agent:navigator.userAgent,referer:document.referrer||null}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
