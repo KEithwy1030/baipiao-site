@@ -10,6 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#F7F6F2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="免费云服务器、GPU 与开发者额度｜免费雷达">
@@ -96,7 +97,7 @@ footer a{color:var(--brand)}
 <h1>免费云服务器、GPU 与开发者额度</h1>
 <p class="sub">这里是还能领的云与开发，一共 64 条，数据截至 2026-12-26 09:05，每天早晚更新。其中 58 条不用绑卡，0 条 48 小时内到期。</p>
 <p class="cat-intro">这一页收的是云服务器、GPU、数据库和开发工具的免费额度。云厂商的免费档分两种：长期免费档（每月固定额度，用超才收费）和一次性试用金（到期清零）。领之前重点看绑卡要求和超额计费规则——绑了卡又忘了关服务，是这类额度最常见的扣费坑。GPU 类额度通常要排队或审核，标注的领取方式里写了要不要申请。</p>
-<p class="fresh">数据截至 2026-12-26 09:05 · 每天早晚更新 · <a href="/feed.xml">订阅更新</a></p>
+<p class="fresh">数据截至 2026-12-26 09:05 · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
 <div class="chips" id="chips"><a class="chip" href="/">全部（808）</a><a class="chip" href="/ai-credits.html">AI 额度（354）</a><a class="chip" href="/startup.html">创业额度（113）</a><a class="chip" href="/contest.html">比赛奖金（49）</a><a class="chip on" href="/cloud-dev.html">云与开发（64）</a><a class="chip" href="/media.html">影视媒体（17）</a><a class="chip" href="/creator.html">创作者（13）</a><a class="chip" href="/saas.html">SaaS 工具（42）</a><a class="chip" href="/subsidy.html">政府补贴（15）</a><a class="chip" href="/student.html">学生（10）</a><a class="chip" href="/cheap-sub.html">便宜订阅（65）</a><a class="chip" href="/other.html">其他分类（66）</a></div>
 <nav class="guide-nav" aria-label="实用指南"><a data-guide-link="free-search-api" href="/free-search-api.html">搜索 API计算器</a><a data-guide-link="cloudflare-free" href="/cloudflare-free.html">Cloudflare计算器</a><a data-guide-link="speech-to-text" href="/speech-to-text.html">录音转文字计算器</a></nav>
 <div class="toggles">
@@ -265,6 +266,11 @@ document.addEventListener('click',function(event){
         window.setTimeout(function(){share.textContent='分享';},1800);
       }).catch(function(){share.textContent='复制失败';});
     }
+    return;
+  }
+  var subPage=event.target.closest('a[href="/subscribe.html"]');
+  if(subPage&&typeof gtag==='function'){
+    gtag('event','subscribe_open',{page_path:location.pathname});
     return;
   }
   var subscribe=event.target.closest('a[href="/feed.xml"]');

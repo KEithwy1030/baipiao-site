@@ -677,6 +677,27 @@ def main():
               encoding="utf-8") as f:
         f.write(std)
 
+    sub = SUBSCRIBE_TEMPLATE.replace("__SITE_URL__", SITE_URL)
+    with open(os.path.join(out_dir, "subscribe.html"), "w",
+              encoding="utf-8") as f:
+        f.write(sub)
+    manifest = {
+        "name": "免费雷达",
+        "short_name": "免费雷达",
+        "description": "每天更新免费试用、限时免费、AI 与云服务额度和创业扶持。",
+        "lang": "zh-CN",
+        "start_url": "/?utm_source=homescreen",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#F7F6F2",
+        "theme_color": "#F7F6F2",
+        "icons": [{"src": "/icon-512.png", "sizes": "512x512",
+                   "type": "image/png", "purpose": "any"}],
+    }
+    with open(os.path.join(out_dir, "manifest.webmanifest"), "w",
+              encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=1)
+
     item_by_id = {item["id"]: item for item in items}
     for guide_slug, guide in GUIDES.items():
         default_summary, default_results = guide_estimate(
@@ -793,6 +814,7 @@ def main():
         urls.append((SITE_URL + "/" + c.replace("_", "-") + ".html",
                      today, "daily", "0.8"))
     urls.append((SITE_URL + "/standards.html", today, "weekly", "0.5"))
+    urls.append((SITE_URL + "/subscribe.html", today, "monthly", "0.4"))
     for guide_slug, guide in GUIDES.items():
         urls.append((SITE_URL + "/" + guide_slug + ".html",
                      guide["reviewed"], "weekly", "0.7"))
@@ -1058,6 +1080,11 @@ document.addEventListener('click',function(event){
     }
     return;
   }
+  var subPage=event.target.closest('a[href="/subscribe.html"]');
+  if(subPage&&typeof gtag==='function'){
+    gtag('event','subscribe_open',{page_path:location.pathname});
+    return;
+  }
   var subscribe=event.target.closest('a[href="/feed.xml"]');
   if(subscribe&&typeof gtag==='function'){
     gtag('event','rss_feed_open',{page_path:location.pathname});
@@ -1107,6 +1134,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#F7F6F2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="__HOME_TITLE__">
@@ -1126,7 +1154,7 @@ TEMPLATE = """<!DOCTYPE html>
 </div></div>
 <div class="wrap">
 <h1>免费试用、限时免费、免费额度与创业扶持</h1>
-<p class="fresh">今日新增 <b>__FRESH__</b> 条 · <b>__EXPIRING__</b> 条 48 小时内到期 · 条目标注来源与核实口径 · 数据截至 __UPDATED__ · <a href="/feed.xml">订阅更新</a></p>
+<p class="fresh">今日新增 <b>__FRESH__</b> 条 · <b>__EXPIRING__</b> 条 48 小时内到期 · 条目标注来源与核实口径 · 数据截至 __UPDATED__ · <a href="/subscribe.html">订阅更新</a></p>
 __GUIDE_NAV__
 <div class="chips" id="chips">__CHIPS__</div>
 <div class="toggles">
@@ -1166,6 +1194,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#F7F6F2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="__SEO_TITLE__">
@@ -1187,7 +1216,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <h1>__SEO_HEADING__</h1>
 <p class="sub">__ANSWER__</p>
 <p class="cat-intro">__INTRO__</p>
-<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/feed.xml">订阅更新</a></p>
+<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
 <div class="chips" id="chips">__CHIPS__</div>
 __GUIDE_NAV__
 <div class="toggles">
@@ -1259,6 +1288,55 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <p>链接打不开、规则变了、已经过期，写信给 <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a>，核实后会改。</p>
 <footer>
 <p><a href="/">← 回免费雷达首页</a> · <a href="/feed.xml">RSS 订阅</a></p>
+<p>本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
+</footer>
+</div>
+<script>""" + REQUEST_LOG_JS + """</script>
+</body>
+</html>
+"""
+
+SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订阅更新 - 免费雷达</title>
+<meta name="description" content="免费雷达每天早晚更新。把本站加到手机主屏幕或收藏起来，下次一键打开看今日新增和即将到期的免费机会。">
+<link rel="canonical" href="__SITE_URL__/subscribe.html">
+<link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#F7F6F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="订阅更新 - 免费雷达">
+<meta property="og:description" content="每天早晚更新。加到手机主屏幕或收藏起来，一键回来看今日新增。">
+<meta property="og:url" content="__SITE_URL__/subscribe.html">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
+<style>""" + CSS + """</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
+</div></div>
+<div class="wrap">
+<h1>订阅更新</h1>
+<p class="sub">本站每天早晚各更新一次：新上的免费机会排在最前面，48 小时内到期的单独标出来。很多额度窗口只有一两天，错过就不补。留一个一键回来的入口，比每次重新搜快。</p>
+<h2>手机：加到主屏幕</h2>
+<p>iPhone：用 Safari 打开本站，点底部「分享」，选「添加到主屏幕」。</p>
+<p>安卓：用 Chrome 打开本站，点右上角菜单，选「添加到主屏幕」或「安装应用」。</p>
+<p>加好后主屏幕上会有一个「免费雷达」图标，点开就是今日新增。</p>
+<h2>电脑：收藏本站</h2>
+<p>在首页按 Ctrl+D（Mac 是 Command+D）收藏。每天打开先看「今日新增」和「48 小时内到期」两处就够了。</p>
+<h2>用 RSS 阅读器</h2>
+<p>订阅地址：<a href="/feed.xml">mianfeileida.com/feed.xml</a>，把这个地址粘进你的阅读器即可，每天早晚推送新条目。</p>
+<footer>
+<p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits.html">AI 额度</a> · <a href="/standards.html">收录标准</a></p>
 <p>本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
 </footer>
 </div>

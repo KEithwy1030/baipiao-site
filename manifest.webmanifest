@@ -1,0 +1,19 @@
+{
+ "name": "免费雷达",
+ "short_name": "免费雷达",
+ "description": "每天更新免费试用、限时免费、AI 与云服务额度和创业扶持。",
+ "lang": "zh-CN",
+ "start_url": "/?utm_source=homescreen",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#F7F6F2",
+ "theme_color": "#F7F6F2",
+ "icons": [
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

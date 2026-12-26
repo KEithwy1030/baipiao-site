@@ -10,6 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#F7F6F2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="免费试用、限时免费与免费额度，每天更新｜免费雷达">
@@ -94,7 +95,7 @@ footer a{color:var(--brand)}
 </div></div>
 <div class="wrap">
 <h1>免费试用、限时免费、免费额度与创业扶持</h1>
-<p class="fresh">今日新增 <b>21</b> 条 · <b>21</b> 条 48 小时内到期 · 条目标注来源与核实口径 · 数据截至 2026-12-26 09:05 · <a href="/feed.xml">订阅更新</a></p>
+<p class="fresh">今日新增 <b>21</b> 条 · <b>21</b> 条 48 小时内到期 · 条目标注来源与核实口径 · 数据截至 2026-12-26 09:05 · <a href="/subscribe.html">订阅更新</a></p>
 <nav class="guide-nav" aria-label="实用指南"><a data-guide-link="free-search-api" href="/free-search-api.html">搜索 API计算器</a><a data-guide-link="cloudflare-free" href="/cloudflare-free.html">Cloudflare计算器</a><a data-guide-link="speech-to-text" href="/speech-to-text.html">录音转文字计算器</a></nav>
 <div class="chips" id="chips"><a class="chip on" href="/">全部（808）</a><a class="chip" href="/ai-credits.html">AI 额度（354）</a><a class="chip" href="/startup.html">创业额度（113）</a><a class="chip" href="/contest.html">比赛奖金（49）</a><a class="chip" href="/cloud-dev.html">云与开发（64）</a><a class="chip" href="/media.html">影视媒体（17）</a><a class="chip" href="/creator.html">创作者（13）</a><a class="chip" href="/saas.html">SaaS 工具（42）</a><a class="chip" href="/subsidy.html">政府补贴（15）</a><a class="chip" href="/student.html">学生（10）</a><a class="chip" href="/cheap-sub.html">便宜订阅（65）</a><a class="chip" href="/other.html">其他分类（66）</a></div>
 <div class="toggles">
@@ -261,6 +262,11 @@ document.addEventListener('click',function(event){
         window.setTimeout(function(){share.textContent='分享';},1800);
       }).catch(function(){share.textContent='复制失败';});
     }
+    return;
+  }
+  var subPage=event.target.closest('a[href="/subscribe.html"]');
+  if(subPage&&typeof gtag==='function'){
+    gtag('event','subscribe_open',{page_path:location.pathname});
     return;
   }
   var subscribe=event.target.closest('a[href="/feed.xml"]');
