@@ -1845,6 +1845,26 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 .desk-rail{max-height:none;overflow:visible}
 }
 
+/* ===== 小豆互链导流位(2026-12-27):页脚入口太隐蔽,升为头条下方推荐卡 =====
+   青橙白守色,质感与站内卡片一致;手机单栏排在头条之后、倒计时之前。 */
+.sister{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--signal);border-radius:var(--radius);padding:14px 18px;box-shadow:0 4px 14px rgba(6,51,61,.08),inset 0 1px 0 #fff;text-decoration:none}
+.sister:hover{border-color:var(--line-strong)}
+.sister-tag{flex:0 0 auto;background:var(--signal-bg);color:var(--signal);font-size:12px;font-weight:800;border-radius:4px;padding:3px 8px}
+.sister-main{min-width:0;flex:1}
+.sister-title{display:block;color:var(--ink);font-size:16px;font-weight:800;line-height:1.35}
+.sister-desc{display:block;color:var(--secondary);font-size:13px;margin-top:2px}
+.sister-go{flex:0 0 auto;background:var(--signal);color:#fff;font-weight:800;border-radius:var(--radius-s);padding:10px 18px}
+.sister:hover .sister-go{background:#B93F14}
+@media(max-width:1023px){
+.desk .sister{order:2;margin-top:14px}
+.desk .expiring-band{order:3}
+.desk .briefing{order:4}
+.desk .rank{order:5}
+.sister{padding:12px 14px;gap:10px}
+.sister-go{padding:9px 13px}
+}
+@media(prefers-color-scheme:dark){.sister{box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}}
+
 """
 
 LOGO_SVG = ('<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">'
@@ -2135,6 +2155,11 @@ __GUIDE_NAV__
 <div class="desk">
 <div class="desk-main">
 __HEADLINE__
+<a class="sister" data-curated href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=sister_card&utm_campaign=sister_site" target="_blank" rel="noopener" aria-label="小豆指南：邀请码动态与付费群入口">
+<span class="sister-tag">姊妹站</span>
+<span class="sister-main"><span class="sister-title">小豆指南 · 邀请码动态</span><span class="sister-desc">邀请码放码动态与付费群入口，领取前先看规则</span></span>
+<span class="sister-go">去看看</span>
+</a>
 __TIMELINE__
 </div>
 <aside class="desk-rail">
