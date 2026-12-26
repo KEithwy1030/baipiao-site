@@ -276,27 +276,30 @@ def expiry_info(it, updated):
     return ("长期", "")
 
 
-def card_html(it, anchor=False):
-    badges = ('<span class="badge free">免绑卡</span>' if not it["needs_card"]
-              else '<span class="badge card">要绑卡</span>')
+def card_html(it, anchor=False, fresh=False):
+    badges = ""
+    if fresh:
+        badges += '<span class="badge new">今日新增</span>'
     if it["expiry_cls"]:
         badges += ('<span class="badge ' + it["expiry_cls"] + '">'
                    + esc(it["expiry_text"]) + '</span>')
-    elif it["expiry_text"]:
+    elif it["expiry_text"] and it["expiry_text"] != "长期":
         badges += '<span class="badge">' + esc(it["expiry_text"]) + '</span>'
+    badges += ('<span class="badge free">免绑卡</span>' if not it["needs_card"]
+               else '<span class="badge card">要绑卡</span>')
     anchor_attr = (' id="' + esc(offer_anchor(it)) + '"' if anchor else '')
     h = ('<article class="card"' + anchor_attr
          + ' data-id="' + esc(it["id"]) + '" data-cat="' + esc(it["category"])
          + '" data-nocard="' + ("1" if it["needs_card"] else "0")
          + '" data-exp="' + ("1" if it["expiring"] else "0") + '">')
+    h += ('<div class="card-top"><div class="badges">' + badges + '</div>'
+          + '<span class="card-cat">' + esc(it["cat"]) + '</span></div>')
     h += ('<h3><a href="/offer/' + esc(it["id"]) + '.html">'
           + esc(it["name"]) + '</a></h3>')
     if it["value"]:
         h += '<p class="value">' + esc(it["value"]) + '</p>'
-    h += ('<p class="meta">' + esc(it["cat"]) + ' · 来源 '
-          + esc(it["source_domain"]) + ' · '
+    h += ('<p class="meta">来源 ' + esc(it["source_domain"]) + ' · '
           + esc(verification_status(it)) + '</p>')
-    h += '<div class="badges">' + badges + '</div>'
     det = ""
     if it["what"]:
         det += '<p>' + esc(it["what"]) + '</p>'
@@ -312,12 +315,13 @@ def card_html(it, anchor=False):
         det += '<p class="ver">' + esc(it["verified_label"]) + '</p>'
     if det:
         h += '<details><summary>展开详情</summary>' + det + '</details>'
+    h += '<div class="card-foot">'
     h += ('<a class="go" href="' + esc(it["source_url"])
-          + '" target="_blank" rel="noopener">去官网看看 →</a>')
+          + '" target="_blank" rel="noopener">去官网领</a>')
     share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ".html"
     h += ('<button class="share" type="button" data-share-url="'
           + esc(share_url) + '" data-share-title="' + esc(it["name"])
-          + '">分享</button></article>')
+          + '">分享</button></div></article>')
     return h
 
 
@@ -420,7 +424,8 @@ def guide_cards(guides):
 
 
 def guide_nav(current=None):
-    return '<nav class="guide-nav" aria-label="实用指南">' + "".join(
+    return ('<nav class="guide-links" aria-label="实用指南">'
+            '<span class="gl-label">实用计算器</span>') + "".join(
         '<a data-guide-link="' + esc(slug) + '" href="/' + esc(slug) + '.html"'
         + (' aria-current="page"' if slug == current else '') + '>'
         + esc(guide["short"]) + '计算器</a>' for slug, guide in GUIDES.items()) + '</nav>'
@@ -536,12 +541,16 @@ def main():
 
     # ---- 首页 ----
     if fresh:
-        newtoday = ("<h2>今日新增</h2><div class=\"grid\" id=\"freshSec\">"
-                    + "".join(card_html(i) for i in fresh) + "</div>")
+        newtoday = ('<h2 class="sec"><span class="dot" aria-hidden="true"></span>今日新增'
+                    '<span class="sec-n">%d 条</span></h2><div class="grid" id="freshSec">'
+                    % len(fresh)
+                    + "".join(card_html(i, fresh=True) for i in fresh) + "</div>")
     else:
         newtoday = ""
     if expiring_sec:
-        expsec = ("<h2>即将过期</h2><div class=\"grid\" id=\"expSec\">"
+        expsec = ('<h2 class="sec warn-sec">即将过期'
+                  '<span class="sec-n">%d 条 · 48 小时内</span></h2><div class="grid" id="expSec">'
+                  % len(expiring_sec)
                   + "".join(card_html(i) for i in expiring_sec) + "</div>")
     else:
         expsec = ""
@@ -658,7 +667,9 @@ def main():
                             json_for_script(page_ld))
         page = page.replace("__FAQ__", faq_html)
         page = page.replace("__LIST__",
-                            "".join(card_html(i, anchor=True) for i in lst))
+                            "".join(card_html(i, anchor=True,
+                                              fresh=(i.get("added_at") == today))
+                                    for i in lst))
         page = page.replace("__COUNT__", "共 %d 条" % len(lst))
         page = page.replace("__TOTAL__", str(len(lst)))
         page = page.replace("__OTHERS__", others)
@@ -687,8 +698,8 @@ def main():
         "start_url": "/?utm_source=homescreen",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#F7F6F2",
-        "theme_color": "#F7F6F2",
+        "background_color": "#EEF2F2",
+        "theme_color": "#0A4F5C",
         "icons": [{"src": "/icon-512.png", "sizes": "512x512",
                    "type": "image/png", "purpose": "any"}],
     }
@@ -749,9 +760,8 @@ def main():
         cat_slug = (it["category"] if it["category"] in CAT_PAGES else "other").replace("_", "-")
         related = [o for o in offer_items
                    if o["category"] == it["category"] and o["id"] != it["id"]][:6]
-        rel_html = "".join(
-            '<li><a href="/offer/%s.html">%s</a>：%s</li>'
-            % (esc(o["id"]), esc(o["name"]), esc(o["value"])) for o in related)
+        rel_html = "".join(card_html(o, fresh=(o.get("added_at") == today))
+                           for o in related)
         desc = (it["value"] + "。" + it["what"])[:150]
         title = it["name"] + "｜免费雷达"
         ld = {"@context": "https://schema.org", "@type": "WebPage",
@@ -759,24 +769,40 @@ def main():
               "url": SITE_URL + "/offer/" + it["id"] + ".html",
               "inLanguage": "zh-CN",
               "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}}
-        body = ""
-        body += '<p class="value">' + esc(it["value"]) + '</p>'
+        badges = ""
+        if it.get("added_at") == today:
+            badges += '<span class="badge new">今日新增</span>'
+        if it["expiry_cls"]:
+            badges += ('<span class="badge ' + it["expiry_cls"] + '">'
+                       + esc(it["expiry_text"]) + '</span>')
+        badges += ('<span class="badge free">免绑卡</span>' if not it["needs_card"]
+                   else '<span class="badge card">要绑卡</span>')
+        body = '<section class="offer-panel">'
+        body += '<div class="badges">' + badges + '</div>'
+        body += '<p class="offer-value">' + esc(it["value"]) + '</p>'
+        body += ('<dl class="offer-facts">'
+                 '<div><dt>绑卡要求</dt><dd>'
+                 + ("要绑卡" if it["needs_card"] else "免绑卡") + '</dd></div>'
+                 '<div><dt>截止</dt><dd>' + esc(it["expiry_text"] or "长期")
+                 + '</dd></div>'
+                 '<div><dt>来源</dt><dd>' + esc(it["source_domain"]) + '</dd></div>'
+                 '<div><dt>核实</dt><dd>' + esc(verification_status(it))
+                 + '</dd></div></dl>')
+        body += ('<a class="go big" href="' + esc(it["source_url"])
+                 + '" target="_blank" rel="noopener">去来源页面领取</a>'
+                 + '<span class="offer-src">来源：' + esc(it["source_domain"])
+                 + '</span></section>')
         body += '<h2>是什么</h2><p>' + esc(it["what"]) + '</p>'
         if it["why"]:
             body += '<p>' + esc(it["why"]) + '</p>'
         body += '<h2>怎么领</h2><p>' + esc(it["how"]) + '</p>'
         body += '<h2>门槛</h2><p>' + esc(it["requirements"]) + '</p>'
-        body += ('<p>绑卡要求：' + ("要绑卡" if it["needs_card"] else "免绑卡")
-                 + ' · 截止：' + esc(it["expiry_text"] or "长期") + '</p>')
         if it["warning"]:
             body += '<h2>注意</h2><p class="warn">' + esc(it["warning"]) + '</p>'
         if it["verified_label"]:
             body += '<p class="ver">' + esc(it["verified_label"]) + '</p>'
-        body += ('<p><a class="go" href="' + esc(it["source_url"])
-                 + '" target="_blank" rel="noopener">去来源页面领取 →</a>'
-                 + '（来源：' + esc(it["source_domain"]) + '）</p>')
         if rel_html:
-            body += '<h2>同类推荐</h2><ul>' + rel_html + '</ul>'
+            body += '<h2>同类推荐</h2><div class="grid">' + rel_html + '</div>'
         page = OFFER_TEMPLATE.replace("__SITE_URL__", SITE_URL)
         page = page.replace("__TITLE__", esc(title))
         page = page.replace("__DESC__", esc(desc))
@@ -856,80 +882,121 @@ def main():
              len(fresh), len(page_ids), len(GUIDES), redacted_fields, out_dir))
 
 
-CSS = """:root{--bg:#F7F6F2;--card:#fff;--ink:#17181A;--body:#3A3D42;--secondary:#5B5F66;--meta:#6B7280;--line:#E5E2DA;--brand:#0F4C5C;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E6F4EF;--amber:#B45309;--amber-bg:#FEF3C7;--red:#B42318;--red-bg:#FEF3F2}
+CSS = """:root{--bg:#EEF2F2;--card:#FFFFFF;--ink:#12262B;--body:#33474D;--secondary:#52666C;--meta:#6E8288;--line:#D8E1E1;--line-strong:#B9CACA;--brand:#0A4F5C;--brand-dk:#073A44;--brand-bg:#E0EDED;--signal:#E4572E;--signal-bg:#FDECE4;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E2F2EB;--amber:#9A5B00;--amber-bg:#FBF0D9;--red:#B42318;--red-bg:#FDECEA;--topbar:#0A4F5C;--topbar-ink:#FFFFFF;--btn:#0A4F5C;--btn-hover:#073A44;--radius:10px;--radius-s:6px}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1A1E;--card:#12262B;--ink:#E8F1F1;--body:#C3D4D6;--secondary:#9DB4B8;--meta:#7E969B;--line:#234047;--line-strong:#31565F;--brand:#3FA7B8;--brand-dk:#7FC6D2;--brand-bg:#14333B;--signal:#F0764A;--signal-bg:#3A2318;--cta:#3DBB8F;--cta-dk:#6FD3AE;--cta-bg:#123128;--amber:#E0A93E;--amber-bg:#33290F;--red:#F08A80;--red-bg:#3A1B18;--topbar:#073A44;--topbar-ink:#FFFFFF;--btn:#0E6B7D;--btn-hover:#128096}}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
 a{color:var(--brand)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
-.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
-.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+:where(a,button,input,summary):focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px 56px}
+.topbar{position:sticky;top:0;z-index:30;background:var(--topbar);color:var(--topbar-ink)}
+.topbar-in{max-width:1140px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:.02em;color:var(--topbar-ink);text-decoration:none;white-space:nowrap}
 .logo svg{flex:0 0 auto}
-.search{flex:1}
-.search input{width:100%;height:44px;padding:0 14px;font-size:16px;border:1px solid #C9C4B8;border-radius:8px;background:#fff;font-family:inherit}
-.search input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
-h1{margin:24px 0 0;font-size:24px;line-height:1.4}
-.sub{color:var(--secondary);margin:8px 0 0;font-size:15px;line-height:1.7}
-.cat-intro{color:var(--secondary);margin:12px 0 0;font-size:14px;line-height:1.8;max-width:760px}
-.fresh{font-size:13px;color:var(--meta);margin:16px 0 0}
-.fresh b{color:var(--ink)}
-h2{font-size:19px;margin:32px 0 16px;border-left:4px solid var(--brand);padding-left:10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none}
+.search{flex:1;min-width:0}
+.search input{width:100%;height:42px;padding:0 14px;font-size:16px;border:1px solid transparent;border-radius:var(--radius-s);background:rgba(255,255,255,.96);color:#12262B;font-family:inherit}
+.search input::placeholder{color:#6E8288}
+.sub-btn{flex:0 0 auto;display:inline-flex;align-items:center;height:42px;padding:0 14px;border:1px solid rgba(255,255,255,.45);border-radius:var(--radius-s);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.sub-btn:hover{background:rgba(255,255,255,.14)}
+h1{margin:18px 0 0;font-size:22px;line-height:1.35;font-weight:800;letter-spacing:.01em}
+.sub{color:var(--secondary);margin:6px 0 0;font-size:14px;line-height:1.65}
+.signal-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin:12px 0 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:var(--radius-s)}
+.signal-bar .stat{font-size:13px;color:var(--secondary);white-space:nowrap}
+.signal-bar .num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);margin-right:4px}
+.signal-bar .hot .num{color:var(--signal)}
+.signal-bar .upd{margin-left:auto;font-size:12px;color:var(--meta);white-space:nowrap}
+.signal-bar a{font-weight:600;text-decoration:none}
+.guide-links{display:flex;flex-wrap:nowrap;gap:16px;margin:10px 0 0;font-size:13px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.guide-links::-webkit-scrollbar{display:none}
+.guide-links a{color:var(--secondary);text-decoration:none}
+.guide-links a:hover{color:var(--brand);text-decoration:underline}
+.guide-links .gl-label{color:var(--meta)}
+.filterbar{position:relative;margin:12px -16px 0;padding:0 16px}
+.filterbar::after{content:"";position:absolute;right:0;top:0;bottom:6px;width:36px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 24px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none}
-.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.guide-nav a{display:inline-block;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;text-decoration:none}
-.guide-nav a:hover,.guide-nav a[aria-current="page"]{border-color:var(--brand);background:var(--cta-bg)}
-.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
-.pill{height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
-.pill.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk);font-weight:600}
-.count{color:var(--meta);font-size:13px;margin:16px 0}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;gap:16px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.card h3{margin:0;font-size:17px;line-height:1.45;font-weight:600}
-.card h3 a{color:var(--ink);text-decoration:none}
-.card h3 a:hover{color:var(--brand);text-decoration:underline}
-.value{font-size:20px;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.meta{font-size:13px;color:var(--meta);margin:8px 0 0}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 8px;background:#EEF2F7;color:#445;border:1px solid transparent}
+.chip{display:inline-flex;align-items:center;flex:0 0 auto;height:38px;padding:0 14px;border:1px solid var(--line-strong);background:var(--card);border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--btn);color:#fff;border-color:var(--btn);font-weight:700}
+.chip.toggle.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk)}
+.chip-sep{flex:0 0 auto;align-self:center;width:1px;height:22px;background:var(--line-strong)}
+h2{font-size:18px;margin:26px 0 12px;font-weight:800}
+h2.sec{display:flex;align-items:center;gap:8px}
+h2.sec .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);flex:0 0 auto;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){h2.sec .dot{animation:none}*{transition:none!important}}
+.sec-n{font-size:13px;font-weight:600;color:var(--signal);font-variant-numeric:tabular-nums}
+.warn-sec .sec-n{color:var(--red)}
+.count{color:var(--meta);font-size:13px;margin:12px 0;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(min-width:1024px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px}
+.card:hover{border-color:var(--line-strong)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.card-cat{font-size:12px;color:var(--meta);white-space:nowrap}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px;background:var(--brand-bg);color:var(--brand-dk);font-variant-numeric:tabular-nums;line-height:1.5}
+.badge.new{background:var(--signal);color:#fff}
 .badge.free{background:var(--cta-bg);color:var(--cta-dk)}
 .badge.card{background:var(--amber-bg);color:var(--amber)}
-.badge.soon{background:var(--amber-bg);color:var(--amber)}
+.badge.soon{background:var(--signal-bg);color:var(--signal)}
 .badge.today{background:var(--red-bg);color:var(--red)}
-.card details{margin-top:8px}
-.card summary{cursor:pointer;color:var(--brand);font-size:14px;padding:8px 0}
-.card details p{margin:8px 0;font-size:15px;line-height:1.7;color:var(--body)}
+.card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--brand);text-decoration:underline}
+.value{font-size:16px;font-weight:700;color:var(--brand);margin:6px 0 0;line-height:1.5;font-variant-numeric:tabular-nums;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12.5px;color:var(--meta);margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card details{margin-top:6px}
+.card summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:600;padding:6px 0;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:" ▾";font-size:11px}
+.card details[open] summary::after{content:" ▴"}
+.card details p{margin:6px 0;font-size:14px;line-height:1.65;color:var(--body)}
 .card .why{color:var(--secondary)}
-.card .warn{color:var(--amber);background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;font-size:14px}
-.card .req{color:var(--secondary);font-size:14px}
-.card .ver{color:var(--meta);font-size:13px}
-.go{display:inline-block;margin-top:12px;color:var(--brand);text-decoration:none;font-size:14px;font-weight:600;padding:10px 0}
-.go:hover{text-decoration:underline}
-.share{margin:12px 0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--brand);font:inherit;font-size:14px;cursor:pointer}
-.share:hover{border-color:var(--brand)}
-.more{display:block;width:100%;height:48px;margin:16px 0 0;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit}
+.card .warn,.warn{color:var(--amber);background:var(--amber-bg);border-radius:var(--radius-s);padding:8px 10px;font-size:13.5px}
+.card .req{color:var(--secondary);font-size:13.5px}
+.card .ver,.ver{color:var(--meta);font-size:12.5px}
+.card-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;background:var(--btn);color:#fff;text-decoration:none;font-size:14px;font-weight:700;border-radius:var(--radius-s)}
+.go:hover{background:var(--btn-hover)}
+.go.big{min-height:48px;padding:0 26px;font-size:16px}
+.share{min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:transparent;color:var(--secondary);font:inherit;font-size:13.5px;cursor:pointer;margin-left:auto}
+.share:hover{border-color:var(--brand);color:var(--brand)}
+.more{display:block;width:100%;height:48px;margin:14px 0 0;border:1px solid var(--line-strong);background:var(--card);border-radius:var(--radius-s);font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);font-family:inherit}
 .more:hover{border-color:var(--brand);color:var(--brand)}
-footer{color:var(--meta);font-size:13px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+.cat-intro{color:var(--secondary);font-size:13.5px;line-height:1.75;max-width:820px}
+details.intro-fold{margin:14px 0 0}
+details.intro-fold summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:600;padding:6px 0}
+.offer-panel{margin:14px 0 4px;padding:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:var(--radius)}
+.offer-value{font-size:21px;font-weight:800;color:var(--brand-dk);line-height:1.45;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.offer-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;margin:14px 0}
+@media(min-width:700px){.offer-facts{grid-template-columns:repeat(4,1fr)}}
+.offer-facts div{border-top:1px solid var(--line);padding-top:8px}
+.offer-facts dt{font-size:12px;color:var(--meta)}
+.offer-facts dd{margin:2px 0 0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.offer-src{margin-left:12px;font-size:13px;color:var(--meta)}
+.crumb{font-size:13px;color:var(--meta);margin:16px 0 0}
+.crumb a{color:var(--secondary);text-decoration:none}
+.crumb a:hover{color:var(--brand);text-decoration:underline}
+.fresh{font-size:13px;color:var(--meta);margin:8px 0 0}
+.fresh b{color:var(--ink)}
+.wrap>p{line-height:1.75;color:var(--body)}
+footer{color:var(--meta);font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:16px;line-height:1.75}
 footer a{color:var(--brand)}
 .empty{color:var(--meta);text-align:center;padding:32px 0}
-.faq h3{font-size:16px;margin:16px 0 4px}
-.faq p{margin:4px 0 8px;font-size:15px;color:var(--body);line-height:1.7}
-#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.12);display:none;z-index:20}
+.faq h3{font-size:15.5px;margin:16px 0 4px}
+.faq p{margin:4px 0 8px;font-size:14.5px;color:var(--body);line-height:1.7}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(10,40,48,.18);display:none;z-index:20}
 #top.show{display:block}
-@media(max-width:480px){h1{font-size:20px}.value{font-size:18px}}
-"""
+@media(max-width:560px){h1{font-size:18px;margin-top:14px}.logo{font-size:16px}.sub-btn{padding:0 10px}.signal-bar{gap:4px 14px;padding:9px 12px}.signal-bar .num{font-size:17px}.signal-bar .upd{margin-left:0;width:100%}.offer-value{font-size:19px}}"""
 
 LOGO_SVG = ('<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">'
-            '<circle cx="32" cy="32" r="30" fill="#0F4C5C"/>'
-            '<circle cx="32" cy="32" r="21" fill="none" stroke="#F7F6F2" stroke-width="3"/>'
-            '<circle cx="32" cy="32" r="12" fill="none" stroke="#F7F6F2" stroke-width="3"/>'
-            '<line x1="32" y1="32" x2="50" y2="16" stroke="#F7F6F2" stroke-width="3" stroke-linecap="round"/>'
-            '<circle cx="50" cy="16" r="3.5" fill="#D97706"/>'
-            '<circle cx="32" cy="32" r="4" fill="#F7F6F2"/></svg>')
+            '<circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3.5"/>'
+            '<circle cx="32" cy="32" r="12" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3.5"/>'
+            '<line x1="32" y1="32" x2="51" y2="14" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>'
+            '<circle cx="51" cy="14" r="5" fill="#E4572E"/>'
+            '<circle cx="32" cy="32" r="4.5" fill="#FFFFFF"/></svg>')
 
 JS = """
 var shown=20, vis=[];
@@ -953,15 +1020,17 @@ function buildCard(it){
   card.dataset.id=it.id||''; card.dataset.cat=it.category||'';
   card.dataset.nocard=it.needs_card?'1':'0';
   card.dataset.exp=it.expiring?'1':'0';
+  var top=el('div','card-top'), badges=el('div','badges');
+  if(window.__radarToday&&it.added_at===window.__radarToday) badges.appendChild(el('span','badge new','今日新增'));
+  if(it.expiry_text&&it.expiry_text!=='长期') badges.appendChild(el('span','badge'+(it.expiry_cls?' '+it.expiry_cls:''),it.expiry_text));
+  badges.appendChild(el('span','badge '+(it.needs_card?'card':'free'),it.needs_card?'要绑卡':'免绑卡'));
+  top.appendChild(badges); top.appendChild(el('span','card-cat',it.cat));
+  card.appendChild(top);
   var h3=el('h3'), a=el('a',null,it.name);
   a.href='/offer/'+encodeURIComponent(it.id||'')+'.html';
   h3.appendChild(a); card.appendChild(h3);
   if(it.value) card.appendChild(el('p','value',it.value));
-  card.appendChild(el('p','meta',it.cat+' · 来源 '+it.source_domain+' · '+verStatus(it.verified_label)));
-  var badges=el('div','badges');
-  badges.appendChild(el('span','badge '+(it.needs_card?'card':'free'),it.needs_card?'要绑卡':'免绑卡'));
-  if(it.expiry_text) badges.appendChild(el('span','badge'+(it.expiry_cls?' '+it.expiry_cls:''),it.expiry_text));
-  card.appendChild(badges);
+  card.appendChild(el('p','meta','来源 '+it.source_domain+' · '+verStatus(it.verified_label)));
   var det=el('details'); det.appendChild(el('summary',null,'展开详情'));
   var hasDet=false;
   [['what','',it.what],['why','why',it.why],['how','req',it.how?'怎么领：'+it.how:''],
@@ -970,13 +1039,14 @@ function buildCard(it){
     if(f[2]){det.appendChild(el('p',f[1],f[2])); hasDet=true;}
   });
   if(hasDet) card.appendChild(det);
-  var go=el('a','go','去官网看看 →');
+  var foot=el('div','card-foot');
+  var go=el('a','go','去官网领');
   go.href=it.source_url; go.target='_blank'; go.rel='noopener';
-  card.appendChild(go);
+  foot.appendChild(go);
   var share=el('button','share','分享'); share.type='button';
   share.dataset.shareUrl=location.origin+'/offer/'+encodeURIComponent(it.id||'')+'.html';
   share.dataset.shareTitle=it.name;
-  card.appendChild(share);
+  foot.appendChild(share); card.appendChild(foot);
   return card;
 }
 function ensureAll(){
@@ -985,7 +1055,7 @@ function ensureAll(){
   var list=document.getElementById('list');
   if(!cnt||!list||Number(cnt.dataset.total||0)<=cards.length) return;
   allLoading=true; paint();
-  fetch('/data.json').then(function(r){return r.json();}).then(function(d){
+  fetch('/data.json').then(function(r){return r.json();}).then(function(d){window.__radarToday=(d.meta||{}).today;
     var seen={};
     cards.forEach(function(c){seen[c.dataset.id]=1;});
     secCards.forEach(function(c){seen[c.dataset.id]=1;});
@@ -1042,7 +1112,7 @@ function paint(){
     if(allLoading) cnt.textContent='全站 '+total+' 条，正在加载全部条目…';
     else if(q||nc||ex) cnt.textContent='全站 '+total+' 条，匹配 '+(vis.length+secVis)+' 条'
       +(vis.length>shown?'（下方当前显示 '+Math.min(shown,vis.length)+' 条）':'');
-    else cnt.textContent=(total>scope?'共 '+total+' 条 · 下方显示 '+scope+' 条，全部见上方分类页':'共 '+vis.length+' 条')
+    else cnt.textContent='共 '+total+' 条'
       +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
   }
   var nr=document.getElementById('noresult');
@@ -1132,7 +1202,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="__HOME_TITLE__">
 <meta property="og:description" content="__SITE_DESC__">
@@ -1148,16 +1218,18 @@ TEMPLATE = """<!DOCTYPE html>
 <div class="topbar"><div class="topbar-in">
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
 <div class="search"><input id="q" type="search" placeholder="搜名字、内容、价值…" aria-label="搜索"></div>
+<a class="sub-btn" href="/subscribe.html">订阅更新</a>
 </div></div>
 <div class="wrap">
 <h1>免费试用、限时免费、免费额度与创业扶持</h1>
-<p class="fresh">今日新增 <b>__FRESH__</b> 条 · <b>__EXPIRING__</b> 条 48 小时内到期 · 条目标注来源与核实口径 · 数据截至 __UPDATED__ · <a href="/subscribe.html">订阅更新</a></p>
-__GUIDE_NAV__
-<div class="chips" id="chips">__CHIPS__</div>
-<div class="toggles">
-<button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
-<button class="pill" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button>
+<div class="signal-bar">
+<span class="stat hot"><span class="num">__FRESH__</span>今日新增</span>
+<span class="stat hot"><span class="num">__EXPIRING__</span>48 小时内到期</span>
+<span class="stat"><span class="num">__TOTAL__</span>条在架</span>
+<span class="upd">条目标注来源与核实口径 · 数据截至 __UPDATED__</span>
 </div>
+__GUIDE_NAV__
+<div class="filterbar"><div class="chips" id="chips">__CHIPS__<span class="chip-sep" aria-hidden="true"></span><button class="chip toggle" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button><button class="chip toggle" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button></div></div>
 __NEWTODAY__
 __EXPIRINGSEC__
 <h2>更多机会</h2>
@@ -1192,7 +1264,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="__SEO_TITLE__">
 <meta property="og:description" content="__DESC__">
@@ -1208,22 +1280,18 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <div class="topbar"><div class="topbar-in">
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
 <div class="search"><input id="q" type="search" placeholder="搜名字、内容、价值…" aria-label="搜索"></div>
+<a class="sub-btn" href="/subscribe.html">订阅更新</a>
 </div></div>
 <div class="wrap">
 <h1>__SEO_HEADING__</h1>
 <p class="sub">__ANSWER__</p>
-<p class="cat-intro">__INTRO__</p>
-<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
-<div class="chips" id="chips">__CHIPS__</div>
-__GUIDE_NAV__
-<div class="toggles">
-<button class="pill" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button>
-<button class="pill" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button>
-</div>
+<div class="filterbar"><div class="chips" id="chips">__CHIPS__<span class="chip-sep" aria-hidden="true"></span><button class="chip toggle" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button><button class="chip toggle" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button></div></div>
+<details class="intro-fold"><summary>这一页怎么挑</summary><p class="cat-intro">__INTRO__</p></details>
 <div class="count" id="count" data-total="__TOTAL__">__COUNT__</div>
 <div class="grid" id="list">__LIST__</div>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
 <button class="more" id="more" type="button">加载更多</button>
+__GUIDE_NAV__
 <h2>实用指南与计算器</h2>
 <div class="grid">__GUIDES__</div>
 <div class="faq">
@@ -1255,7 +1323,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="收录标准 - 免费雷达">
 <meta property="og:description" content="免费雷达整理免费试用、免费额度和创业扶持，标注来源与核实口径。">
@@ -1306,7 +1374,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="订阅更新 - 免费雷达">
 <meta property="og:description" content="每天早晚更新。加到手机主屏幕或收藏起来，一键回来看今日新增。">
@@ -1352,7 +1420,7 @@ OFFER_TEMPLATE = """<!DOCTYPE html>
 <link rel="canonical" href="__SITE_URL__/offer/__ID__.html">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="article">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESC__">
@@ -1369,7 +1437,7 @@ OFFER_TEMPLATE = """<!DOCTYPE html>
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
 </div></div>
 <div class="wrap">
-<p class="meta"><a href="/">首页</a> · <a href="/__CAT_SLUG__.html">__CAT__</a></p>
+<p class="crumb"><a href="/">首页</a> / <a href="/__CAT_SLUG__.html">__CAT__</a></p>
 <h1>__NAME__</h1>
 <p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
 __BODY__
@@ -1407,9 +1475,9 @@ GUIDE_TEMPLATE = """<!DOCTYPE html>
 .guide-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
 .guide-input{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 .guide-input span{font-size:12px;color:var(--meta);font-weight:400}
-.guide-input input{height:44px;padding:0 12px;border:1px solid #C9C4B8;border-radius:8px;font:inherit;background:white}
+.guide-input input{height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
 .guide-presets{display:flex;flex-wrap:wrap;gap:8px}
-.guide-preset,.guide-share{min-height:42px;padding:8px 12px;background:white;border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+.guide-preset,.guide-share{min-height:42px;padding:8px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
 .guide-preset:hover,.guide-share:hover{border-color:var(--brand);color:var(--brand)}
 .guide-result{margin:16px 0;padding:14px 16px;background:var(--cta-bg);border-left:4px solid var(--cta);border-radius:8px;font-size:18px;font-weight:700}
 .guide-input input:focus-visible,.guide-share:focus-visible,.guide-preset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
@@ -1417,9 +1485,9 @@ GUIDE_TEMPLATE = """<!DOCTYPE html>
 .guide-share-url{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px}
 .guide-share-url[hidden]{display:none}
 .guide-table tr.over-budget td[data-result]{color:var(--red);font-weight:600}
-.guide-formula,.guide-hint{padding:12px 14px;background:white;border:1px solid var(--line);border-radius:8px;color:var(--body)}
+.guide-formula,.guide-hint{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--body)}
 .guide-table-wrap{overflow-x:auto;margin-top:16px}
-.guide-table{width:100%;border-collapse:collapse;background:white;font-size:14px}
+.guide-table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
 .guide-table th,.guide-table td{padding:10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
 .guide-table small{display:block;color:var(--meta);font-weight:400}
 .guide-article{margin-top:32px}

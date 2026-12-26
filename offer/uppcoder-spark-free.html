@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://mianfeileida.com/offer/uppcoder-spark-free.html">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="https://mianfeileida.com/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Uppcoder Spark 免费云端开发环境：免卡无期限，带 SSH 与每日备份｜免费雷达">
 <meta property="og:description" content="免费档无时间限制：云端编辑器+SSH+终端+自动证书+指标+每晚备份（保留 7 天日备+4 周周备）。云端开发/部署环境，跑在自家基础设施；AI builder 无账号无卡可用；免费档规格以门户为准（第三方称 1 app+1 数据库、2GB RAM/2GB 存储、不休眠）">
@@ -17,83 +17,125 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mianfeileida.com/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Uppcoder Spark 免费云端开发环境：免卡无期限，带 SSH 与每日备份｜免费雷达", "description": "免费档无时间限制：云端编辑器+SSH+终端+自动证书+指标+每晚备份（保留 7 天日备+4 周周备）。云端开发/部署环境，跑在自家基础设施；AI builder 无账号无卡可用；免费档规格以门户为准（第三方称 1 app+1 数据库、2GB RAM/2GB 存储、不休眠）", "url": "https://mianfeileida.com/offer/uppcoder-spark-free.html", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "免费雷达", "url": "https://mianfeileida.com/"}}</script>
-<style>:root{--bg:#F7F6F2;--card:#fff;--ink:#17181A;--body:#3A3D42;--secondary:#5B5F66;--meta:#6B7280;--line:#E5E2DA;--brand:#0F4C5C;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E6F4EF;--amber:#B45309;--amber-bg:#FEF3C7;--red:#B42318;--red-bg:#FEF3F2}
+<style>:root{--bg:#EEF2F2;--card:#FFFFFF;--ink:#12262B;--body:#33474D;--secondary:#52666C;--meta:#6E8288;--line:#D8E1E1;--line-strong:#B9CACA;--brand:#0A4F5C;--brand-dk:#073A44;--brand-bg:#E0EDED;--signal:#E4572E;--signal-bg:#FDECE4;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E2F2EB;--amber:#9A5B00;--amber-bg:#FBF0D9;--red:#B42318;--red-bg:#FDECEA;--topbar:#0A4F5C;--topbar-ink:#FFFFFF;--btn:#0A4F5C;--btn-hover:#073A44;--radius:10px;--radius-s:6px}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1A1E;--card:#12262B;--ink:#E8F1F1;--body:#C3D4D6;--secondary:#9DB4B8;--meta:#7E969B;--line:#234047;--line-strong:#31565F;--brand:#3FA7B8;--brand-dk:#7FC6D2;--brand-bg:#14333B;--signal:#F0764A;--signal-bg:#3A2318;--cta:#3DBB8F;--cta-dk:#6FD3AE;--cta-bg:#123128;--amber:#E0A93E;--amber-bg:#33290F;--red:#F08A80;--red-bg:#3A1B18;--topbar:#073A44;--topbar-ink:#FFFFFF;--btn:#0E6B7D;--btn-hover:#128096}}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
 a{color:var(--brand)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
-.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
-.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+:where(a,button,input,summary):focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px 56px}
+.topbar{position:sticky;top:0;z-index:30;background:var(--topbar);color:var(--topbar-ink)}
+.topbar-in{max-width:1140px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:.02em;color:var(--topbar-ink);text-decoration:none;white-space:nowrap}
 .logo svg{flex:0 0 auto}
-.search{flex:1}
-.search input{width:100%;height:44px;padding:0 14px;font-size:16px;border:1px solid #C9C4B8;border-radius:8px;background:#fff;font-family:inherit}
-.search input:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
-h1{margin:24px 0 0;font-size:24px;line-height:1.4}
-.sub{color:var(--secondary);margin:8px 0 0;font-size:15px;line-height:1.7}
-.cat-intro{color:var(--secondary);margin:12px 0 0;font-size:14px;line-height:1.8;max-width:760px}
-.fresh{font-size:13px;color:var(--meta);margin:16px 0 0}
-.fresh b{color:var(--ink)}
-h2{font-size:19px;margin:32px 0 16px;border-left:4px solid var(--brand);padding-left:10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 8px;scrollbar-width:none}
+.search{flex:1;min-width:0}
+.search input{width:100%;height:42px;padding:0 14px;font-size:16px;border:1px solid transparent;border-radius:var(--radius-s);background:rgba(255,255,255,.96);color:#12262B;font-family:inherit}
+.search input::placeholder{color:#6E8288}
+.sub-btn{flex:0 0 auto;display:inline-flex;align-items:center;height:42px;padding:0 14px;border:1px solid rgba(255,255,255,.45);border-radius:var(--radius-s);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.sub-btn:hover{background:rgba(255,255,255,.14)}
+h1{margin:18px 0 0;font-size:22px;line-height:1.35;font-weight:800;letter-spacing:.01em}
+.sub{color:var(--secondary);margin:6px 0 0;font-size:14px;line-height:1.65}
+.signal-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin:12px 0 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:var(--radius-s)}
+.signal-bar .stat{font-size:13px;color:var(--secondary);white-space:nowrap}
+.signal-bar .num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);margin-right:4px}
+.signal-bar .hot .num{color:var(--signal)}
+.signal-bar .upd{margin-left:auto;font-size:12px;color:var(--meta);white-space:nowrap}
+.signal-bar a{font-weight:600;text-decoration:none}
+.guide-links{display:flex;flex-wrap:nowrap;gap:16px;margin:10px 0 0;font-size:13px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.guide-links::-webkit-scrollbar{display:none}
+.guide-links a{color:var(--secondary);text-decoration:none}
+.guide-links a:hover{color:var(--brand);text-decoration:underline}
+.guide-links .gl-label{color:var(--meta)}
+.filterbar{position:relative;margin:12px -16px 0;padding:0 16px}
+.filterbar::after{content:"";position:absolute;right:0;top:0;bottom:6px;width:36px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 24px 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;flex:0 0 auto;height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none}
-.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.guide-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.guide-nav a{display:inline-block;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:14px;text-decoration:none}
-.guide-nav a:hover,.guide-nav a[aria-current="page"]{border-color:var(--brand);background:var(--cta-bg)}
-.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
-.pill{height:44px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
-.pill.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk);font-weight:600}
-.count{color:var(--meta);font-size:13px;margin:16px 0}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;gap:16px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.card h3{margin:0;font-size:17px;line-height:1.45;font-weight:600}
-.card h3 a{color:var(--ink);text-decoration:none}
-.card h3 a:hover{color:var(--brand);text-decoration:underline}
-.value{font-size:20px;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.meta{font-size:13px;color:var(--meta);margin:8px 0 0}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 8px;background:#EEF2F7;color:#445;border:1px solid transparent}
+.chip{display:inline-flex;align-items:center;flex:0 0 auto;height:38px;padding:0 14px;border:1px solid var(--line-strong);background:var(--card);border-radius:999px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit;text-decoration:none;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--btn);color:#fff;border-color:var(--btn);font-weight:700}
+.chip.toggle.on{background:var(--cta-bg);border-color:var(--cta);color:var(--cta-dk)}
+.chip-sep{flex:0 0 auto;align-self:center;width:1px;height:22px;background:var(--line-strong)}
+h2{font-size:18px;margin:26px 0 12px;font-weight:800}
+h2.sec{display:flex;align-items:center;gap:8px}
+h2.sec .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);flex:0 0 auto;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){h2.sec .dot{animation:none}*{transition:none!important}}
+.sec-n{font-size:13px;font-weight:600;color:var(--signal);font-variant-numeric:tabular-nums}
+.warn-sec .sec-n{color:var(--red)}
+.count{color:var(--meta);font-size:13px;margin:12px 0;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(min-width:1024px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px}
+.card:hover{border-color:var(--line-strong)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.card-cat{font-size:12px;color:var(--meta);white-space:nowrap}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px;background:var(--brand-bg);color:var(--brand-dk);font-variant-numeric:tabular-nums;line-height:1.5}
+.badge.new{background:var(--signal);color:#fff}
 .badge.free{background:var(--cta-bg);color:var(--cta-dk)}
 .badge.card{background:var(--amber-bg);color:var(--amber)}
-.badge.soon{background:var(--amber-bg);color:var(--amber)}
+.badge.soon{background:var(--signal-bg);color:var(--signal)}
 .badge.today{background:var(--red-bg);color:var(--red)}
-.card details{margin-top:8px}
-.card summary{cursor:pointer;color:var(--brand);font-size:14px;padding:8px 0}
-.card details p{margin:8px 0;font-size:15px;line-height:1.7;color:var(--body)}
+.card h3{margin:0;font-size:16px;line-height:1.45;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--brand);text-decoration:underline}
+.value{font-size:16px;font-weight:700;color:var(--brand);margin:6px 0 0;line-height:1.5;font-variant-numeric:tabular-nums;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12.5px;color:var(--meta);margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card details{margin-top:6px}
+.card summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:600;padding:6px 0;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:" ▾";font-size:11px}
+.card details[open] summary::after{content:" ▴"}
+.card details p{margin:6px 0;font-size:14px;line-height:1.65;color:var(--body)}
 .card .why{color:var(--secondary)}
-.card .warn{color:var(--amber);background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;font-size:14px}
-.card .req{color:var(--secondary);font-size:14px}
-.card .ver{color:var(--meta);font-size:13px}
-.go{display:inline-block;margin-top:12px;color:var(--brand);text-decoration:none;font-size:14px;font-weight:600;padding:10px 0}
-.go:hover{text-decoration:underline}
-.share{margin:12px 0 0 12px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--brand);font:inherit;font-size:14px;cursor:pointer}
-.share:hover{border-color:var(--brand)}
-.more{display:block;width:100%;height:48px;margin:16px 0 0;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;cursor:pointer;color:var(--ink);font-family:inherit}
+.card .warn,.warn{color:var(--amber);background:var(--amber-bg);border-radius:var(--radius-s);padding:8px 10px;font-size:13.5px}
+.card .req{color:var(--secondary);font-size:13.5px}
+.card .ver,.ver{color:var(--meta);font-size:12.5px}
+.card-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;background:var(--btn);color:#fff;text-decoration:none;font-size:14px;font-weight:700;border-radius:var(--radius-s)}
+.go:hover{background:var(--btn-hover)}
+.go.big{min-height:48px;padding:0 26px;font-size:16px}
+.share{min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:transparent;color:var(--secondary);font:inherit;font-size:13.5px;cursor:pointer;margin-left:auto}
+.share:hover{border-color:var(--brand);color:var(--brand)}
+.more{display:block;width:100%;height:48px;margin:14px 0 0;border:1px solid var(--line-strong);background:var(--card);border-radius:var(--radius-s);font-size:15px;font-weight:600;cursor:pointer;color:var(--ink);font-family:inherit}
 .more:hover{border-color:var(--brand);color:var(--brand)}
-footer{color:var(--meta);font-size:13px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+.cat-intro{color:var(--secondary);font-size:13.5px;line-height:1.75;max-width:820px}
+details.intro-fold{margin:14px 0 0}
+details.intro-fold summary{cursor:pointer;color:var(--brand);font-size:13.5px;font-weight:600;padding:6px 0}
+.offer-panel{margin:14px 0 4px;padding:16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--signal);border-radius:var(--radius)}
+.offer-value{font-size:21px;font-weight:800;color:var(--brand-dk);line-height:1.45;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.offer-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;margin:14px 0}
+@media(min-width:700px){.offer-facts{grid-template-columns:repeat(4,1fr)}}
+.offer-facts div{border-top:1px solid var(--line);padding-top:8px}
+.offer-facts dt{font-size:12px;color:var(--meta)}
+.offer-facts dd{margin:2px 0 0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.offer-src{margin-left:12px;font-size:13px;color:var(--meta)}
+.crumb{font-size:13px;color:var(--meta);margin:16px 0 0}
+.crumb a{color:var(--secondary);text-decoration:none}
+.crumb a:hover{color:var(--brand);text-decoration:underline}
+.fresh{font-size:13px;color:var(--meta);margin:8px 0 0}
+.fresh b{color:var(--ink)}
+.wrap>p{line-height:1.75;color:var(--body)}
+footer{color:var(--meta);font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:16px;line-height:1.75}
 footer a{color:var(--brand)}
 .empty{color:var(--meta);text-align:center;padding:32px 0}
-.faq h3{font-size:16px;margin:16px 0 4px}
-.faq p{margin:4px 0 8px;font-size:15px;color:var(--body);line-height:1.7}
-#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.12);display:none;z-index:20}
+.faq h3{font-size:15.5px;margin:16px 0 4px}
+.faq p{margin:4px 0 8px;font-size:14.5px;color:var(--body);line-height:1.7}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(10,40,48,.18);display:none;z-index:20}
 #top.show{display:block}
-@media(max-width:480px){h1{font-size:20px}.value{font-size:18px}}
-</style>
+@media(max-width:560px){h1{font-size:18px;margin-top:14px}.logo{font-size:16px}.sub-btn{padding:0 10px}.signal-bar{gap:4px 14px;padding:9px 12px}.signal-bar .num{font-size:17px}.signal-bar .upd{margin-left:0;width:100%}.offer-value{font-size:19px}}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
-<a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0F4C5C"/><circle cx="32" cy="32" r="21" fill="none" stroke="#F7F6F2" stroke-width="3"/><circle cx="32" cy="32" r="12" fill="none" stroke="#F7F6F2" stroke-width="3"/><line x1="32" y1="32" x2="50" y2="16" stroke="#F7F6F2" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="16" r="3.5" fill="#D97706"/><circle cx="32" cy="32" r="4" fill="#F7F6F2"/></svg>免费雷达</a>
+<a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3.5"/><circle cx="32" cy="32" r="12" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3.5"/><line x1="32" y1="32" x2="51" y2="14" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><circle cx="51" cy="14" r="5" fill="#E4572E"/><circle cx="32" cy="32" r="4.5" fill="#FFFFFF"/></svg>免费雷达</a>
 </div></div>
 <div class="wrap">
-<p class="meta"><a href="/">首页</a> · <a href="/other.html">free_tool</a></p>
+<p class="crumb"><a href="/">首页</a> / <a href="/other.html">free_tool</a></p>
 <h1>Uppcoder Spark 免费云端开发环境：免卡无期限，带 SSH 与每日备份</h1>
 <p class="fresh">数据截至 2026-12-26 21:29 · 每天早晚更新 · <a href="/subscribe.html">订阅更新</a></p>
-<p class="value">免费档无时间限制：云端编辑器+SSH+终端+自动证书+指标+每晚备份（保留 7 天日备+4 周周备）</p><h2>是什么</h2><p>云端开发/部署环境，跑在自家基础设施；AI builder 无账号无卡可用；免费档规格以门户为准（第三方称 1 app+1 数据库、2GB RAM/2GB 存储、不休眠）</p><p>能接场景的免费工具②站内版：挂小工具/demo 的免费环境</p><h2>怎么领</h2><p>portal.uppcoder.com 注册开 Spark 免费档</p><h2>门槛</h2><p>注册账号，免费档不绑卡；自定义域名是付费档</p><p>绑卡要求：免绑卡 · 截止：无期限；若调整/关停免费版官方承诺提前至少 60 天邮件通知</p><h2>注意</h2><p class="warn">免费档具体资源量官网定价页未逐项列明，以门户内为准；小厂服务，别放生产命脉</p><p class="ver">已核实（官网定价页，2026-12-24 点开）</p><p><a class="go" href="https://portal.uppcoder.com/pricing" target="_blank" rel="noopener">去来源页面领取 →</a>（来源：portal.uppcoder.com）</p><h2>同类推荐</h2><ul><li><a href="/offer/aetherhub-free-gpu-gateway.html">AetherHub：把五家免费 GPU 聚合成一个 OpenAI/Anthropic 兼容接口</a>：工具免费开源（Apache-2.0）；聚合魔搭 AMD 192G、Radeon Cloud 48G、Kaggle 双 T4、魔搭 A10、Colab T4</li><li><a href="/offer/altare-always-free-hosting.html">Altare 永久免费档：1 个应用 4GiB 内存 + 数据库全家桶</a>：$0 永久档；同规格付费 Plus $7.99/月</li><li><a href="/offer/hygraph-hobby-free-cms.html">Hygraph 无头 CMS 永久免费档：每月 50 万 API 调用 + 100GB 流量</a>：$0 永久；下一档 Growth $199/月</li><li><a href="/offer/h-company-hover-free-20261231.html">H Company Hover 限时免费至 12-31（Mac 语音操控桌面）</a>：限时免费（原价未公布）</li><li><a href="/offer/perfloop-100-free-budget.html">Perfloop：连接首个代码仓库送 $100 免费预算，免绑卡</a>：$100 免费预算（pay-as-you-go，无平台费）</li><li><a href="/offer/wolfsms-free.html">WolfSMS 免费档：安卓短信同步给 AI Agent 读（1 台手机）</a>：$0 永久：1 台手机、无限 Agent</li></ul>
+<section class="offer-panel"><div class="badges"><span class="badge free">免绑卡</span></div><p class="offer-value">免费档无时间限制：云端编辑器+SSH+终端+自动证书+指标+每晚备份（保留 7 天日备+4 周周备）</p><dl class="offer-facts"><div><dt>绑卡要求</dt><dd>免绑卡</dd></div><div><dt>截止</dt><dd>无期限；若调整/关停免费版官方承诺提前至少 60 天邮件通知</dd></div><div><dt>来源</dt><dd>portal.uppcoder.com</dd></div><div><dt>核实</dt><dd>已核实（说明见详情）</dd></div></dl><a class="go big" href="https://portal.uppcoder.com/pricing" target="_blank" rel="noopener">去来源页面领取</a><span class="offer-src">来源：portal.uppcoder.com</span></section><h2>是什么</h2><p>云端开发/部署环境，跑在自家基础设施；AI builder 无账号无卡可用；免费档规格以门户为准（第三方称 1 app+1 数据库、2GB RAM/2GB 存储、不休眠）</p><p>能接场景的免费工具②站内版：挂小工具/demo 的免费环境</p><h2>怎么领</h2><p>portal.uppcoder.com 注册开 Spark 免费档</p><h2>门槛</h2><p>注册账号，免费档不绑卡；自定义域名是付费档</p><h2>注意</h2><p class="warn">免费档具体资源量官网定价页未逐项列明，以门户内为准；小厂服务，别放生产命脉</p><p class="ver">已核实（官网定价页，2026-12-24 点开）</p><h2>同类推荐</h2><div class="grid"><article class="card" data-id="aetherhub-free-gpu-gateway" data-cat="free_tool" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge new">今日新增</span><span class="badge">常驻（开源项目，无活动截止）</span><span class="badge free">免绑卡</span></div><span class="card-cat">free_tool</span></div><h3><a href="/offer/aetherhub-free-gpu-gateway.html">AetherHub：把五家免费 GPU 聚合成一个 OpenAI/Anthropic 兼容接口</a></h3><p class="value">工具免费开源（Apache-2.0）；聚合魔搭 AMD 192G、Radeon Cloud 48G、Kaggle 双 T4、魔搭 A10、Colab T4</p><p class="meta">来源 ping4u.cc · 多来源交叉核实</p><details><summary>展开详情</summary><p>开源算力编排网关，uvx aetherhub 零安装启动，走各平台官方无头授权，统一成 OpenAI/Anthropic 兼容接口或本地 MCP，可给编码 Agent 调度免费 GPU，带空闲释放与低余额熔断</p><p class="req">怎么领：装 AetherHub 后逐个绑定各平台账号授权，再把网关地址接进客户端</p><p class="req">门槛：各平台账号先要有（魔搭需绑阿里云、Kaggle 需手机验证等）；本机能跑 Python/uvx</p><p class="warn">免费 GPU 池经常满员排队，不能当稳定生产算力；绑定 0.0.0.0 必须设管理员口令；各平台授权信息存本机注意保管</p><p class="ver">据多家交叉核实（Ping4U 12-26 日报 + PyPI 项目页摘要一致，未实际安装实测）</p></details><div class="card-foot"><a class="go" href="https://ping4u.cc/deals/daily" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/aetherhub-free-gpu-gateway.html" data-share-title="AetherHub：把五家免费 GPU 聚合成一个 OpenAI/Anthropic 兼容接口">分享</button></div></article><article class="card" data-id="altare-always-free-hosting" data-cat="free_tool" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge new">今日新增</span><span class="badge">常驻免费档</span><span class="badge free">免绑卡</span></div><span class="card-cat">free_tool</span></div><h3><a href="/offer/altare-always-free-hosting.html">Altare 永久免费档：1 个应用 4GiB 内存 + 数据库全家桶</a></h3><p class="value">$0 永久档；同规格付费 Plus $7.99/月</p><p class="meta">来源 altare.gg · 官方来源已核实</p><details><summary>展开详情</summary><p>Always Free：每团队 1 应用、4GiB RAM、125% CPU、15GiB 磁盘、10GB 对象存储、1GB KV、Postgres/MySQL/Valkey 各 1、每月 300 万 Edge 请求</p><p class="req">怎么领：注册建团队选 Always Free 部署</p><p class="req">门槛：每人 1 个免费团队；空闲游戏服休眠；不含 AI Token Plan</p><p class="warn">定价页未明说注册是否绑卡；超额按 bolts 计费；新平台稳定性未知，别放生产主力</p><p class="ver">已核实（2026-12-26 打开官方定价页）</p></details><div class="card-foot"><a class="go" href="https://altare.gg/en/pricing" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/altare-always-free-hosting.html" data-share-title="Altare 永久免费档：1 个应用 4GiB 内存 + 数据库全家桶">分享</button></div></article><article class="card" data-id="hygraph-hobby-free-cms" data-cat="free_tool" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge new">今日新增</span><span class="badge">常驻免费档</span><span class="badge free">免绑卡</span></div><span class="card-cat">free_tool</span></div><h3><a href="/offer/hygraph-hobby-free-cms.html">Hygraph 无头 CMS 永久免费档：每月 50 万 API 调用 + 100GB 流量</a></h3><p class="value">$0 永久；下一档 Growth $199/月</p><p class="meta">来源 hygraph.com · 官方来源已核实</p><details><summary>展开详情</summary><p>Hobby 档 3 席位、1,000 条内容、每月 500,000 API 调用、100GB 资源流量、10 万 AI Token；超限暂停不扣费</p><p class="req">怎么领：邮箱或 GitHub/Google 注册选 Hobby 建项目</p><p class="req">门槛：内容上限 1,000 条；未缓存 5 RPS</p><p class="warn">别误选付费试用；Growth 超额自动扣卡</p><p class="ver">已核实（2026-12-26 打开官方定价页，FAQ 明说 Hobby 注册不要信用卡）</p></details><div class="card-foot"><a class="go" href="https://hygraph.com/pricing" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/hygraph-hobby-free-cms.html" data-share-title="Hygraph 无头 CMS 永久免费档：每月 50 万 API 调用 + 100GB 流量">分享</button></div></article><article class="card" data-id="h-company-hover-free-20261231" data-cat="free_tool" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">截止 12月31日 · 剩5天</span><span class="badge free">免绑卡</span></div><span class="card-cat">free_tool</span></div><h3><a href="/offer/h-company-hover-free-20261231.html">H Company Hover 限时免费至 12-31（Mac 语音操控桌面）</a></h3><p class="value">限时免费（原价未公布）</p><p class="meta">来源 jidan.si · 未独立核实</p><details><summary>展开详情</summary><p>Holo4 27B 桌面助手语音点屏跨应用干活</p><p class="why">Mac 场景可试</p><p class="req">怎么领：注册 H Company 账号 → GitHub 发布页下 Hover.dmg → 授权辅助功能/录屏/麦克风 → Control+H 语音操控</p><p class="req">门槛：Apple Silicon Mac、macOS 14+</p><p class="warn">直接操作真实桌面，截图发给所选模型；付款/不可逆操作别交给它；模型权重仅研究非商业</p><p class="ver">据聚合站整理（引官方页+开源仓库，未独立核实）</p></details><div class="card-foot"><a class="go" href="https://jidan.si/free/629-h-company-hover-free-until-dec-31" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/h-company-hover-free-20261231.html" data-share-title="H Company Hover 限时免费至 12-31（Mac 语音操控桌面）">分享</button></div></article><article class="card" data-id="perfloop-100-free-budget" data-cat="free_tool" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">官方未公布截止</span><span class="badge free">免绑卡</span></div><span class="card-cat">free_tool</span></div><h3><a href="/offer/perfloop-100-free-budget.html">Perfloop：连接首个代码仓库送 $100 免费预算，免绑卡</a></h3><p class="value">$100 免费预算（pay-as-you-go，无平台费）</p><p class="meta">来源 perfloop.ai · 官方来源已核实</p><details><summary>展开详情</summary><p>后台查性能问题与 bug，验证过的修改以 PR 提交，不能自己合并；带 MCP 可接编码 Agent</p><p class="why">能接进多站代码巡检修 bug 场景，$100 免绑卡；卡在选哪个仓库授权这一步</p><p class="req">怎么领：perfloop.ai 注册 pay-as-you-go（不绑卡）→ 创建工作区首次连接 GitHub/GitLab 代码仓库 → $100 自动入 Usage 余额</p><p class="req">门槛：工作邮箱；工作区管理员；授权选定仓库的 GitHub App</p><p class="warn">它会读选定仓库代码，敏感仓库慎连，先挑公开/低敏感仓库；自动充值须另行绑卡同意，默认不自动扣</p><p class="ver">已核实（2026-12-25 编辑直开官方定价页：$100 free、no card at signup、连接首个 code host 入账）</p></details><div class="card-foot"><a class="go" href="https://perfloop.ai/pricing" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/perfloop-100-free-budget.html" data-share-title="Perfloop：连接首个代码仓库送 $100 免费预算，免绑卡">分享</button></div></article><article class="card" data-id="wolfsms-free" data-cat="free_tool" data-nocard="0" data-exp="0"><div class="card-top"><div class="badges"><span class="badge">长期免费档</span><span class="badge free">免绑卡</span></div><span class="card-cat">free_tool</span></div><h3><a href="/offer/wolfsms-free.html">WolfSMS 免费档：安卓短信同步给 AI Agent 读（1 台手机）</a></h3><p class="value">$0 永久：1 台手机、无限 Agent</p><p class="meta">来源 usewolfsms.com · 已核实（说明见详情）</p><details><summary>展开详情</summary><p>把安卓手机短信同步到 AI Agent 可读的存储，含一次性登录验证码场景；Pro $10/月加到 3 台+按 Agent 限权+审计日志</p><p class="why">能接场景的免费工具②站内版：Agent 读短信验证码的现成件</p><p class="req">怎么领：usewolfsms.com 注册连接手机与 Agent</p><p class="req">门槛：安卓手机；免费档轻量个人用</p><p class="warn">短信含验证码，属敏感通道，接入前想清信任边界；升级走 Stripe 付费，不碰</p><p class="ver">已核实（官网定价页，2026-12-24 点开；12-21 新入 free-for-dev）</p></details><div class="card-foot"><a class="go" href="https://usewolfsms.com/pricing" target="_blank" rel="noopener">去官网领</a><button class="share" type="button" data-share-url="https://mianfeileida.com/offer/wolfsms-free.html" data-share-title="WolfSMS 免费档：安卓短信同步给 AI Agent 读（1 台手机）">分享</button></div></article></div>
 <footer>
 <p><a href="/other.html">← 更多free_tool</a> · <a href="/">回免费雷达首页</a> · <a href="/subscribe.html">订阅更新</a></p>
 <p>条目标注来源与核实口径，领取前请核对官网规则；额度与规则以来源页面为准。</p>
