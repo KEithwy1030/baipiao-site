@@ -630,13 +630,13 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 
 /* ===== 小豆互链导流位(2026-12-27):页脚入口太隐蔽,升为头条下方推荐卡 =====
    青橙白守色,质感与站内卡片一致;手机单栏排在头条之后、倒计时之前。 */
-.sister{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--signal);border-radius:var(--radius);padding:14px 18px;box-shadow:0 4px 14px rgba(6,51,61,.08),inset 0 1px 0 #fff;text-decoration:none}
+.sister{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--signal);border-radius:var(--radius);padding:26px 28px;min-height:132px;box-shadow:0 10px 28px rgba(6,51,61,.12),inset 0 1px 0 #fff;text-decoration:none}
 .sister:hover{border-color:var(--line-strong)}
-.sister-tag{flex:0 0 auto;background:var(--signal-bg);color:var(--signal);font-size:12px;font-weight:800;border-radius:4px;padding:3px 8px}
+.sister-icon{flex:0 0 auto;width:88px;height:88px;border-radius:20px;object-fit:cover;box-shadow:0 6px 16px rgba(6,51,61,.18)}
 .sister-main{min-width:0;flex:1}
-.sister-title{display:block;color:var(--ink);font-size:16px;font-weight:800;line-height:1.35}
-.sister-desc{display:block;color:var(--secondary);font-size:13px;margin-top:2px}
-.sister-go{flex:0 0 auto;background:var(--signal);color:#fff;font-weight:800;border-radius:var(--radius-s);padding:10px 18px}
+.sister-title{display:block;color:var(--ink);font-size:23px;font-weight:800;line-height:1.3}
+.sister-desc{display:block;color:var(--secondary);font-size:15px;line-height:1.55;margin-top:6px}
+.sister-go{flex:0 0 auto;background:var(--signal);color:#fff;font-size:16px;font-weight:800;border-radius:var(--radius-s);padding:14px 26px}
 .sister:hover .sister-go{background:#B93F14}
 @media(min-width:1024px){
 .desk-main .headline{order:1}
@@ -648,8 +648,11 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 .desk .expiring-band{order:3}
 .desk .briefing{order:4}
 .desk .rank{order:5}
-.sister{padding:12px 14px;gap:10px}
-.sister-go{padding:9px 13px}
+.sister{padding:20px;gap:16px;min-height:112px}
+.sister-icon{width:72px;height:72px;border-radius:16px}
+.sister-title{font-size:19px}
+.sister-desc{font-size:14px}
+.sister-go{padding:12px 18px}
 }
 @media(prefers-color-scheme:dark){.sister{box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}}
 
