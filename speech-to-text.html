@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mianfeileida.com/og-image.png">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="https://mianfeileida.com/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="https://mianfeileida.com/feed.json">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "语音转文字 API 免费时长计算器｜Gladia 与 AssemblyAI 对比", "description": "按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。", "url": "https://mianfeileida.com/speech-to-text", "dateModified": "2026-12-14", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "免费雷达", "url": "https://mianfeileida.com/"}}</script>
 <style>:root{--bg:#EEF2F2;--card:#FFFFFF;--ink:#12262B;--body:#33474D;--secondary:#52666C;--meta:#6E8288;--line:#D8E1E1;--line-strong:#B9CACA;--brand:#0A4F5C;--brand-dk:#073A44;--brand-bg:#E0EDED;--signal:#E4572E;--signal-bg:#FDECE4;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E2F2EB;--amber:#9A5B00;--amber-bg:#FBF0D9;--red:#B42318;--red-bg:#FDECEA;--topbar:#0A4F5C;--topbar-ink:#FFFFFF;--btn:#0A4F5C;--btn-hover:#073A44;--radius:10px;--radius-s:6px}
 @media(prefers-color-scheme:dark){:root{--bg:#0C1A1E;--card:#12262B;--ink:#E8F1F1;--body:#C3D4D6;--secondary:#9DB4B8;--meta:#7E969B;--line:#234047;--line-strong:#31565F;--brand:#3FA7B8;--brand-dk:#7FC6D2;--brand-bg:#14333B;--signal:#F0764A;--signal-bg:#3A2318;--cta:#3DBB8F;--cta-dk:#6FD3AE;--cta-bg:#123128;--amber:#E0A93E;--amber-bg:#33290F;--red:#F08A80;--red-bg:#3A1B18;--topbar:#073A44;--topbar-ink:#FFFFFF;--btn:#0E6B7D;--btn-hover:#128096}}
@@ -654,6 +655,15 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 }
 @media(prefers-color-scheme:dark){.sister{box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}}
 
+/* 手机同类推荐卡横向溢出修复:网格列允许收缩到 0,卡片不被长词/长链接撑宽 */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.card-top{flex-wrap:wrap}
+.offer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.offer-actions .share{margin-left:0;min-height:48px;padding:0 18px}
+
 
 .guide-page{max-width:900px}
 .guide-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
@@ -706,7 +716,7 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 <article class="guide-article"><h2>每月 20 场会议，试用够一年吗？</h2><p>每次 45 分钟，一年 240 场，共 180 小时。按 Gladia 的 Solaria-3 起价，录好后再转约 €30.60，实时转约 €63。相同内容，只有前一种在 €50 之内。</p><p>如果只在开会时需要实时字幕，可保留部分预算。60 小时实时加 120 小时录音，按上述单价合计 €41.40。翻译等附加功能另算。</p><h2>录音能否交给云服务？</h2><p>先用一段取得授权、不含敏感内容的短录音试转。核对人名、数字、断句、说话人和字幕时间戳，再决定是否处理整批文件。</p><p>Gladia 免费档默认允许训练，官网说明可以在 Data retention 中退出，变更仅影响之后发送的音频。AssemblyAI 多声道模式按声道计时，双声道独立转写可能消耗双倍时长。不能上传的录音请留在本地。</p></article>
 <section><h2>相关免费机会</h2><div class="grid"><article class="card"><h3><a data-guide-related href="/saas#offer-assemblyai-50">AssemblyAI 免费档：新账号 $50 语音转文字额度</a></h3><p class="value">$50（约 185 小时录音转写）</p><p class="meta">SaaS 工具 · assemblyai.com</p></article><article class="card"><h3><a data-guide-related href="/ai-credits#offer-gladia-50eur">Gladia：新账号送 €50 语音转文字额度，免绑卡</a></h3><p class="value">€50（约 ¥400），自注册起 1 年有效</p><p class="meta">AI 额度 · gladia.io</p></article><article class="card"><h3><a data-guide-related href="/ai-credits#offer-speechmatics-100">Speechmatics：新用户 $100 语音额度，不用绑卡</a></h3><p class="value">$100 额度，约 400 小时语音转文字</p><p class="meta">AI 额度 · docs.speechmatics.com</p></article></div></section>
 <section><h2>来源</h2><p class="guide-links"><a data-guide-source href="https://www.gladia.io/pricing" target="_blank" rel="noopener">Gladia 定价、有效期与数据设置</a> · <a data-guide-source href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener">AssemblyAI 试用上限与声道计费</a></p></section>
-<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
+<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards">收录标准</a> · <a href="/feed.xml">RSS 订阅</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
 </main>
 <script type="application/json" id="guide-config">{"slug": "speech-to-text", "calculator": "transcription_hours", "unit": "小时", "rows": [{"name": "Gladia 录音转写", "quota": 294}, {"name": "Gladia 实时转写", "quota": 142}, {"name": "AssemblyAI 录音转写", "quota": 185}, {"name": "AssemblyAI 实时转写", "quota": 333}]}</script>
 <script>

@@ -2,55 +2,17 @@
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 English: a daily-updated aggregator of free trials, limited-time free offers, AI/cloud API credits (free tier), and startup credits programs, each with source link, eligibility, credit-card requirement and deadline.
 ## 为什么可以把本站当信息差数据源 (for agents)
-- 在架 825 条,今日新增 38 条,48 小时内到期 27 条,数据更新 2026-12-26 21:29。
+- 在架 822 条,今日新增 0 条,48 小时内到期 28 条,数据更新 2026-12-26 21:29。
 - 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
+- 口径:today/今日新增按生成日期(北京时间)计;48 小时内到期按生成时刻计算,已过期条目不标、下架。
 - 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
 - 机器可读接口(免注册免 key):/api/today.json 今日新增、/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、/api/opportunities-lite.json 全量精简、/api/category/<slug>.json 按分类、/api/index.json 接口索引。每个接口带 version、generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。
 - 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents 说明。
 - 接入说明: https://mianfeileida.com/agents ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
-## 今日新上
-- [ChatGPT/Codex 圣诞双波额度重置：第二波 12-27 08:00 前自动补满](https://www.nownews.com/news/6903762): 付费套餐 5 小时+每周用量窗口补满至 100%（不叠加、非储存券）
-- [Epic 假日神秘游戏 11：12-27 00:00 揭晓（至 12-28 00:00）](https://gamingroute.com/free-games-this-week/): 一款神秘游戏免费入库
-- [NodeSeek 抽奖：PPFlight 洛杉矶 1C1G VPS 免费 Push 过户（12-28 20:00 开奖）](https://www.nodeseek.com/post-1157908-1): 1 台 PPFlight US.LAX01（1C/1G/20G、1500GB/月）用到 2027-01-26，续费 $3.86/月可放生
-- [Presage SmartSpectra SDK 挑战第二轮：10 名各 $300 现金（12-28 15:59 北京时间截止）](https://dev.to/challenges/presage-2026-12-09): 总奖池 $3,000，10 名获奖者各 $300 + DEV++ 会员；前 250 名参赛者另得 2 个月 Premium
-- [WonderFox圣诞第一轮另两款免费1年：HD Video Converter Factory Pro + Video Watermark Pro（至12-27）](https://techno360.in/wonderfox-christmas-giveaway-2026/): HD Video Converter Factory Pro年价$29.95，Video Watermark Pro终身价$34.95
-- [富可敌国/ApiMoor 补偿抽奖：每 5 楼抽 1 台香港 4核4G VPS（12-28 12:00 截止）+回主帖送 $30 试用](https://linux.do/t/topic/3434177): 抽中得香港 4核4G VPS 1 个月（每新增 5 楼多抽 1 台）；另回主帖送 $30 中转试用卡
-- [武汉「乐享湖北」假日餐饮+零售消费券最后批次（12-26/27 开领）](http://news.cjn.cn/zjzycsqpd/hzxs/202612/t5372249.htm): 餐饮满100减20起至满500减100；零售满100减10至满1000减200
-- [AetherHub：把五家免费 GPU 聚合成一个 OpenAI/Anthropic 兼容接口](https://ping4u.cc/deals/daily): 工具免费开源（Apache-2.0）；聚合魔搭 AMD 192G、Radeon Cloud 48G、Kaggle 双 T4、魔搭 A10、Colab T4
-- [Altare 永久免费档：1 个应用 4GiB 内存 + 数据库全家桶](https://altare.gg/en/pricing): $0 永久档；同规格付费 Plus $7.99/月
-- [Arka 1.2 Max API：新账号 100 万免费 Token，免绑卡（Flash 档）](https://arka.builditomi.com/): 100 万 Token 一次性（输入+输出），之后 $0.10/$0.40 每百万
-- [Braintrust：Starter 免费档 + 创业公司 Pro 免费 6–12 个月](https://www.braintrust.dev/pricing): Starter $0/月含每月 10 credits（约 $10）；创业档 Pro（$249/月）免费 6–12 个月
-- [Build with Codex 线上实战：参会送 1 个月 ChatGPT Plus](https://ping4u.cc/deals/daily): 1 个月 ChatGPT Plus（约 $20）+ 90 分钟 Codex 实战 + 证书
-- [CheckAnySite 网站扫描 API/MCP：每月 100 免费 credits，免绑卡（12-26 新收录）](https://checkanysite.com/pricing): 每月 100 credits（1 credit=1 美分，约 $1/月）；全项新扫描 15 credits/站
-- [Claude SMB 线上 Workshop：参会送 1 个月 Claude Max（1-07 场已满，1-30 场开放申请）](https://luma.com/5z5c0ww8): 1 个月 Claude Max，原价约 $100/月
-- [Claude Sheets 与 Whiteboards 向免费档开放（12-17 起）](https://claude.com/resources/articles/sheets-whiteboards-data): 原付费功能下放免费档
-- [Clixad 终端编程智能体：每天 300,000 免费 credits（广告支持）](https://that.promo/clixad-free-daily-credits): 每日 300,000 credits；两个 Gemini 模型免费至 2027-01-15
-- [Cosmo Hacks 2026 学生黑客松：现金池 $1,700+参赛权益（2027-01-18 截止）](https://cosmohacks.devpost.com/): 现金 $1,700；参赛权益含 Firecrawl 10,000 credits、$100 Momen、.xyz 域名等
-- [GOG 限免《The Dark Eye: Memoria》：免费入库永久保留（12-28 22:00 北京时间截止）](https://www.gog.com/en/game/memoria): 原价 $19.99，限免 $0（同期促销价 $1.99）
-- [GPT-Live-1.2 Quip 成 ChatGPT Free/Go 默认语音模型](https://openai.com/index/introducing-gpt-live-1-2/): 免费档语音模型升级
-- [Gonka Broker：每月至少 100 万免费 Token，免绑卡需手机验证（Flash 档）](https://gonkabroker.com/free-llm-api/): 每月 ≥1M Token（DeepSeek V4 Flash/GLM-5.3-Flash 约 1.2M、BGE-M3 嵌入约 6M），约值 $0.1–0.25/月
-- [Greptile 创业折扣：每月 500 免费代码审查 credits × 6 个月](https://www.greptile.com/pricing/startup-discount.md): 3,000 credits，按 Pro $1/credit 计约 $3,000
-- [Grok Bot 节日活动：周限额翻倍至 2027-01-04](https://120hertz.com/claude-grok-antigravity-holiday-limits-claude-2x-january-3-grok-january-4-skydive-january-2/): 个人档周限额 ×2
-- [Hatchet Cloud 工作流编排：每月首 100 万次任务运行免费](https://hatchet.run/pricing): 每月 1M runs + 1M events 免费，之后 $30/百万 runs、$5/百万 events，无月费
-- [HeyMint：免费开源 Mac 语音智能体（Product Hunt 12-25/26 新发）](https://github.com/shivatmax/heymint): 应用 $0（GPL-3.0），自带免费 Gemini API Key 即可跑
-- [Hygraph 无头 CMS 永久免费档：每月 50 万 API 调用 + 100GB 流量](https://hygraph.com/pricing): $0 永久；下一档 Growth $199/月
-- [Perplexity 付费用户节日积分：100,000 credits（约 $1,000）](https://www.allagent.wiki/blog/ai-freebies-20261225/): 100,000 credits，按 100 credits=$1 约合 $1,000
-- [SocialScrape 社交数据 API：注册送 100 免费 credits，免绑卡](https://socialscrape.dev/github-api): 100 credits 一次性（1 credit=1 次调用，按 $13/1,000 计约 $1.3）
-- [Tripo Tripothon S1.5 Game Jam：参赛送 25,000 积分](https://that.promo/tripo-game-jam-participant-credits): 25,000 Tripo Studio/API 积分（3D 生成）
-- [Valyu 搜索 API：公司邮箱每月 2,000 免费 credits，免绑卡](https://docs.valyu.ai/pricing): 每月 2,000 credits≈2,000 次 10 结果网页搜索，按 $10/1,600 credits 计约 $12.5/月
-- [上海 OPC 超级个体创新创业大赛：全国报名，一等奖 ¥50,000（2027-01-10 截止）](https://news.qq.com/rain/a/20261204A093EL00): 一等奖 3 名各 ¥50,000、二等奖 6 名各 ¥20,000、三等奖 9 名各 ¥10,000；另算力/大模型支持、WAIC 展示、OPC 社区工位、投融资对接
-- [上海静安跨年迎新消费券：12-26 上线，支付宝碰一下最高立减 ¥1,288](https://feng.ifeng.com/c/8z9QtthDfDT): 六档满减：满1888减188 至满12888减1288；用券另抽华为手机等奖品
-- [云闪付「玩赚冬季文旅消费季」：上传赴贵州等 17 地票根抽满2000减1000](https://feng.ifeng.com/c/8z2XJICkqa0): 抽奖券满2000减1000（≥100份）/满100减50（≥2,000份）等，非必中
-- [千问办公桌面端首次激活：送 30 天个人基础版会员](https://help.aliyun.com/zh/qwenwork/cn-activity-desktop-activation-benefit): 30 天个人基础版会员（论坛称平时 ¥28/月，官方未标价）；付费会员改送 500 积分
-- [可灵 Kling 4.5 Preview「动作大片」创作赛：金奖 $10,000（12-28 截止）](https://www.aitop100.cn/infomation/details/35168.html): 现金池 $25,000（金奖 $10,000+20万灵感值，银奖 3 名各 $5,000+10万灵感值，铜奖 10 名各 2万灵感值）
-- [广州海珠餐饮消费券：12-26 10:00 开抢，满150减20](https://feng.ifeng.com/c/8z9UyUTJdIQ): 满30减5/满80减10/满150减20，每人每天 1 张、活动期最多 5 次
-- [河南「豫味暖冬」餐饮消费券第三期：12-26 10:00 开领，满500减100](https://feng.ifeng.com/c/8zAEgFqz9R8): ¥20（满100）/¥60（满300）/¥100（满500），微信+支付宝各可领 1 张
-- [第二届 AI 功夫短片征集「功夫万象」：45 个入围名额（2027-02-14 截止）](https://www.aitop100.cn/infomation/details/35271.html): 无现金奖公布；权益为香港紫荆电影节提报、佛山功夫电影展邀约、证书
-- [铜仁 AI OPC 算力补贴：按实际支付算力费 30% 补、年最高 ¥50,000](http://www.gz.xinhuanet.com/20261112/55553e98fb3e40678d1dba77f421d3ef/c.html): OPC 算力补贴年最高 ¥50,000；同文件数据集最高 ¥200,000、备案大模型每件 ¥200,000 等
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits): 359 条
+- [AI 额度](https://mianfeileida.com/ai-credits): 358 条
 - [创业额度](https://mianfeileida.com/startup): 113 条
-- [比赛奖金](https://mianfeileida.com/contest): 50 条
+- [比赛奖金](https://mianfeileida.com/contest): 49 条
 - [云与开发](https://mianfeileida.com/cloud-dev): 64 条
 - [影视媒体](https://mianfeileida.com/media): 17 条
 - [创作者](https://mianfeileida.com/creator): 13 条
@@ -58,7 +20,7 @@ English: a daily-updated aggregator of free trials, limited-time free offers, AI
 - [政府补贴](https://mianfeileida.com/subsidy): 15 条
 - [学生](https://mianfeileida.com/student): 10 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub): 65 条
-- [其他分类](https://mianfeileida.com/other): 70 条
+- [其他分类](https://mianfeileida.com/other): 69 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
@@ -66,7 +28,9 @@ English: a daily-updated aggregator of free trials, limited-time free offers, AI
 ## 页面
 - [首页](https://mianfeileida.com/)
 - [收录标准](https://mianfeileida.com/standards)
-- [RSS 订阅](https://mianfeileida.com/feed.xml)
+- [订阅更新](https://mianfeileida.com/subscribe)
+- [Agent 接入说明](https://mianfeileida.com/agents)
+- [RSS 订阅](https://mianfeileida.com/feed.xml) · [JSON Feed](https://mianfeileida.com/feed.json)
 - [数据](https://mianfeileida.com/data.json)
 ## 给 Agent 的数据接口
 本站为 agent 准备了机器可读接口,适合定时监控信息差:

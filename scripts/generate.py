@@ -125,7 +125,8 @@ PRIVATE_CONTEXT = re.compile(
     r"老k|小墨|漏收|大货|只留站|主档|[①②③④⑤]类|不代报名|不代领|"
     r"不推(?!荐)|备查|今早|打法|只作信息差|已推\s*Telegram|"
     r"只进站|只入库|不代申|入库待|先攒清单|补漏|新候选|只标|用户名拟|"
-    r"已提交申请|未绑卡未付费|验通|状态待核|口径冲突|报名前须补|链接未补",
+    r"已提交申请|未绑卡未付费|验通|状态待核|口径冲突|报名前须补|链接未补|"
+    r"凯默传媒|不替他报名|只留空间|他名下|跟不跟",
     re.I)
 PRIVATE_CREDENTIAL = re.compile(
     r"(?i)(?:(?:[a-z0-9]{1,20}-)?(?:sk|tok|api|key)-[a-z0-9_-]{4,}"
@@ -335,11 +336,11 @@ def card_attrs(it):
             + '" data-exp="' + ("1" if it["expiring"] else "0") + '"')
 
 
-def share_btn(it):
+def share_btn(it, label="分享"):
     share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ""
     return ('<button class="share" type="button" data-share-url="'
             + esc(share_url) + '" data-share-title="' + esc(it["name"])
-            + '">分享</button>')
+            + '">' + esc(label) + '</button>')
 
 
 def detail_html(it):
@@ -506,8 +507,20 @@ def expiring_card(it):
     else:
         big = "剩 %d 天 %d 小时" % (int(remain // 24), int(remain % 24))
     pct = 100 if remain is None else max(3, min(100, int(remain / 48 * 100)))
+    deadline_ts = None
+    if it.get("deadline"):
+        try:
+            _dt = datetime.datetime.fromisoformat(it["deadline"])
+            if _dt.tzinfo is None:
+                _dt = _dt.replace(tzinfo=datetime.timezone(
+                    datetime.timedelta(hours=8)))
+            deadline_ts = int(_dt.timestamp() * 1000)
+        except (ValueError, TypeError):
+            deadline_ts = None
     h = ('<article class="exp-card"' + card_attrs(it)
-         + (' data-remain-h="%.2f"' % remain if remain is not None else '') + '>'
+         + (' data-remain-h="%.2f"' % remain if remain is not None else '')
+         + (' data-deadline-ts="%d"' % deadline_ts
+            if deadline_ts is not None else '') + '>'
          '<p class="exp-remain">' + esc(big) + '</p>'
          + ('<p class="exp-bar" aria-hidden="true"><span style="width:%d%%"></span></p>' % pct)
          + '<h3><a href="/offer/' + esc(it["id"]) + '">'
@@ -750,7 +763,12 @@ def main():
     if updated.tzinfo is None:
         updated = updated.replace(tzinfo=datetime.timezone(
             datetime.timedelta(hours=8)))
-    today = updated.strftime("%Y-%m-%d")
+    # 过期/倒计时/today 以生成时刻(北京时间)为准,不锚数据更新时刻:
+    # 数据昨晚更新、今早生成时,已过期条目下架且不标 48 小时内到期,
+    # 新进入 48 小时窗口的条目补标;today 即生成日期。
+    now = datetime.datetime.now(datetime.timezone(
+        datetime.timedelta(hours=8)))
+    today = now.strftime("%Y-%m-%d")
     items = []
     redacted_fields = 0
     for index, it in enumerate(d["items"]):
@@ -761,7 +779,7 @@ def main():
         cat = CAT_MERGE.get(it.get("category", ""), it.get("category", ""))
         ex_text, ex_cls = expiry_info(
             {**it, "deadline_label": public_text(it.get("deadline_label", ""))},
-            updated)
+            now)
         if ex_cls == "expired":
             continue
         public_fields = {}
@@ -778,8 +796,8 @@ def main():
             try:
                 _dt = datetime.datetime.fromisoformat(it["deadline"])
                 if _dt.tzinfo is None:
-                    _dt = _dt.replace(tzinfo=updated.tzinfo)
-                remain_h = (_dt - updated).total_seconds() / 3600
+                    _dt = _dt.replace(tzinfo=now.tzinfo)
+                remain_h = (_dt - now).total_seconds() / 3600
             except (ValueError, TypeError):
                 remain_h = None
         items.append({
@@ -794,6 +812,7 @@ def main():
             "source_url": source_url,
             "source_domain": source_domain(source_url),
             "added_at": it.get("added_at", ""),
+            "deadline": it.get("deadline") or None,
             "remain_h": remain_h,
         })
     # 48 小时内到期排前面,其次最新上架,其次名字
@@ -805,7 +824,9 @@ def main():
     meta = {
         "version": d.get("version"),
         "updated_label": d.get("updated_at_label") or d.get("updated_at", ""),
+        "generated_at": now.isoformat(timespec="seconds"),
         "today": today,
+        "today_basis": "生成日期(北京时间);48 小时内到期按 generated_at 计算,已过期不标",
         "total": len(items),
         "nocard": sum(1 for i in items if not i["needs_card"]),
         "expiring": sum(1 for i in items if i["expiring"]),
@@ -900,7 +921,7 @@ def main():
         {"@type": "ItemList", "name": "免费机会",
          "itemListElement": [
              {"@type": "ListItem", "position": k + 1,
-              "name": i["name"], "url": i["source_url"]}
+              "name": i["name"], "url": SITE_URL + "/offer/" + i["id"]}
              for k, i in enumerate(top[:10])]},
     ]}
     html_out = TEMPLATE.replace("__SITE_URL__", SITE_URL)
@@ -965,7 +986,7 @@ def main():
             {"@type": "ItemList", "name": label + "免费机会",
              "itemListElement": [
                  {"@type": "ListItem", "position": k + 1,
-                  "name": i["name"], "url": i["source_url"]}
+                  "name": i["name"], "url": SITE_URL + "/offer/" + i["id"]}
                  for k, i in enumerate(lst[:20])]},
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q,
@@ -1087,8 +1108,12 @@ def main():
 
 
     # ---- 每条机会独立页（2026-12-26 长尾收录面：808条此前只有16页）----
-    offer_items = [i for i in items if i["name"] and i["value"] and i["what"]
-                   and i["how"] and i["requirements"] and i["source_url"]]
+    # 卡片与 api detail_url 对每条都链 /offer/<id>,详情页必须全量生成:
+    # what/how/requirements 缺失或被 public_text 剔空时也不能少页,否则内链 404
+    # (2026-12-27 实测 aethercomputee-free/vaaya-free-llm-api 缺 what、
+    #  claude-nonprofits-discount requirements 被剔空,三条线上 404)。
+    offer_items = [i for i in items if i["id"] and i["name"] and i["value"]
+                   and i["source_url"]]
     offer_dir = os.path.join(out_dir, "offer")
     os.makedirs(offer_dir, exist_ok=True)
     live_offer_files = set()
@@ -1098,7 +1123,7 @@ def main():
                    if o["category"] == it["category"] and o["id"] != it["id"]][:6]
         rel_html = "".join(card_html(o, fresh=(o.get("added_at") == today))
                            for o in related)
-        desc = (it["value"] + "。" + it["what"])[:150]
+        desc = (it["value"] + ("。" + it["what"] if it["what"] else ""))[:150]
         title = it["name"] + "｜免费雷达"
         ld = {"@context": "https://schema.org", "@type": "WebPage",
               "name": title, "description": desc,
@@ -1124,11 +1149,16 @@ def main():
                  '<div><dt>来源</dt><dd>' + esc(it["source_domain"]) + '</dd></div>'
                  '<div><dt>核实</dt><dd>' + esc(verification_status(it))
                  + '</dd></div></dl>')
-        body += ('<a class="go big" href="' + esc(it["source_url"])
-                 + '" target="_blank" rel="noopener">去官网领</a></section>')
-        body += '<h2>是什么</h2><p>' + esc(it["what"]) + '</p>'
-        body += '<h2>怎么领</h2><p>' + esc(it["how"]) + '</p>'
-        body += '<h2>门槛</h2><p>' + esc(it["requirements"]) + '</p>'
+        body += ('<div class="offer-actions"><a class="go big" href="'
+                 + esc(it["source_url"])
+                 + '" target="_blank" rel="noopener">去官网领</a>'
+                 + share_btn(it, "分享本页") + '</div></section>')
+        if it["what"]:
+            body += '<h2>是什么</h2><p>' + esc(it["what"]) + '</p>'
+        if it["how"]:
+            body += '<h2>怎么领</h2><p>' + esc(it["how"]) + '</p>'
+        if it["requirements"]:
+            body += '<h2>门槛</h2><p>' + esc(it["requirements"]) + '</p>'
         if it["warning"]:
             body += '<h2>注意</h2><p class="warn">' + esc(it["warning"]) + '</p>'
         if it["verified_label"]:
@@ -1197,6 +1227,7 @@ def main():
     llms += ("## 为什么可以把本站当信息差数据源 (for agents)\n"
              "- 在架 %d 条,今日新增 %d 条,48 小时内到期 %d 条,数据更新 %s。\n"
              "- 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。\n"
+             "- 口径:today/今日新增按生成日期(北京时间)计;48 小时内到期按生成时刻计算,已过期条目不标、下架。\n"
              "- 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与"
                "核实日期;无来源链接不收录,绑卡与自动续费单独标注。\n"
              "- 机器可读接口(免注册免 key):/api/today.json 今日新增、"
@@ -1213,8 +1244,9 @@ def main():
     if fresh:
         llms += "## 今日新上\n"
         for i in fresh:
-            llms += "- [%s](%s): %s\n" % (i["name"], i["source_url"],
-                                           i["value"] or i["what"])
+            llms += "- [%s](%s/offer/%s): %s\n" % (i["name"], SITE_URL,
+                                                   i["id"],
+                                                   i["value"] or i["what"])
     llms += "## 分类\n"
     for c in page_ids:
         llms += ("- [%s](%s/%s): %d 条\n"
@@ -1225,9 +1257,11 @@ def main():
         llms += "- [%s](%s/%s): %s\n" % (
             guide["heading"], SITE_URL, guide_slug, guide["description"])
     llms += ("## 页面\n- [首页](%s/)\n- [收录标准](%s/standards)\n"
-             "- [RSS 订阅](%s/feed.xml)\n"
+             "- [订阅更新](%s/subscribe)\n- [Agent 接入说明](%s/agents)\n"
+             "- [RSS 订阅](%s/feed.xml) · [JSON Feed](%s/feed.json)\n"
              "- [数据](%s/data.json)\n"
-             % (SITE_URL, SITE_URL, SITE_URL, SITE_URL))
+             % (SITE_URL, SITE_URL, SITE_URL, SITE_URL, SITE_URL,
+                SITE_URL, SITE_URL))
     with open(os.path.join(out_dir, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms)
     print("generated: %d offer pages, %d items, %d no-card, %d expiring<48h, %d fresh today, "
@@ -1874,6 +1908,15 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 }
 @media(prefers-color-scheme:dark){.sister{box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}}
 
+/* 手机同类推荐卡横向溢出修复:网格列允许收缩到 0,卡片不被长词/长链接撑宽 */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.card-top{flex-wrap:wrap}
+.offer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.offer-actions .share{margin-left:0;min-height:48px;padding:0 18px}
+
 """
 
 LOGO_SVG = ('<svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">'
@@ -2033,9 +2076,10 @@ document.addEventListener('click',function(event){
     }
     if(navigator.share){navigator.share(shareData).catch(function(){});}
     else if(navigator.clipboard){
+      var shareLabel=share.textContent;
       navigator.clipboard.writeText(shareData.url).then(function(){
         share.textContent='已复制';
-        window.setTimeout(function(){share.textContent='分享';},1800);
+        window.setTimeout(function(){share.textContent=shareLabel;},1800);
       }).catch(function(){share.textContent='复制失败';});
     }
     return;
@@ -2106,7 +2150,9 @@ if(fragmentTarget) window.setTimeout(function(){fragmentTarget.scrollIntoView();
   function tick(){
     var elapsedH = (Date.now() - start) / 3600000;
     cards.forEach(function(c){
-      var remain = parseFloat(c.dataset.remainH) - elapsedH;
+      var remain = c.dataset.deadlineTs
+        ? (parseFloat(c.dataset.deadlineTs) - Date.now()) / 3600000
+        : parseFloat(c.dataset.remainH) - elapsedH;
       var el = c.querySelector('.exp-remain');
       if (el) el.textContent = fmt(remain);
       var bar = c.querySelector('.exp-bar span');
@@ -2129,6 +2175,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="__SITE_DESC__">
 <link rel="canonical" href="__SITE_URL__/">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="__SITE_URL__/feed.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
@@ -2204,6 +2251,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__SITE_URL__/__SLUG__">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="__SITE_URL__/feed.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
@@ -2243,7 +2291,7 @@ __GUIDE_NAV__
 __FAQ__
 </div>
 <footer>
-<p><a href="/">首页</a> · __OTHERS__ · <a href="/feed.xml">RSS</a> · <a href="/standards">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · 以官网为准</p>
+<p><a href="/">首页</a> · __OTHERS__ · <a href="/feed.xml">RSS</a> · <a href="/standards">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a> · 以官网为准</p>
 </footer>
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
@@ -2262,6 +2310,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="免费雷达整理免费试用、免费额度和创业扶持，标注来源与核实口径。">
 <link rel="canonical" href="__SITE_URL__/standards">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="__SITE_URL__/feed.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
@@ -2273,6 +2322,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"收录标准 - 免费雷达","description":"免费雷达整理免费试用、免费额度和创业扶持，标注来源与核实口径。","url":"__SITE_URL__/standards","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"免费雷达","url":"__SITE_URL__/"}}</script>
 <style>""" + CSS + """</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
@@ -2293,7 +2343,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <h2>发现错误</h2>
 <p>链接打不开、规则变了、已经过期，写信给 <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a>，核实后会改。</p>
 <footer>
-<p><a href="/">← 回免费雷达首页</a> · <a href="/feed.xml">RSS 订阅</a></p>
+<p><a href="/">← 回免费雷达首页</a> · <a href="/feed.xml">RSS 订阅</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a></p>
 <p>以官网为准。</p>
 </footer>
 </div>
@@ -2311,6 +2361,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="免费雷达每天早晚更新。把本站加到手机主屏幕或收藏起来，下次一键打开看今日新增和即将到期的免费机会。">
 <link rel="canonical" href="__SITE_URL__/subscribe">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="__SITE_URL__/feed.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
@@ -2323,6 +2374,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"订阅更新 - 免费雷达","description":"每天早晚更新。加到手机主屏幕或收藏起来，一键回来看今日新增。","url":"__SITE_URL__/subscribe","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"免费雷达","url":"__SITE_URL__/"}}</script>
 <style>""" + CSS + """</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
@@ -2341,7 +2393,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <h2>用 RSS 阅读器</h2>
 <p><a href="/feed.xml">mianfeileida.com/feed.xml</a></p>
 <footer>
-<p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits">AI 额度</a> · <a href="/standards">收录标准</a></p>
+<p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits">AI 额度</a> · <a href="/standards">收录标准</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a></p>
 <p>以官网为准。</p>
 </footer>
 </div>
@@ -2359,6 +2411,7 @@ OFFER_TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__SITE_URL__/offer/__ID__">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="__SITE_URL__/feed.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="article">
@@ -2386,7 +2439,34 @@ __BODY__
 </footer>
 </div>
 <script>""" + REQUEST_LOG_JS + """</script>
-<script>document.addEventListener('click',function(event){if(typeof gtag!=='function')return;var sub=event.target.closest('a[href="/subscribe"]');if(sub){gtag('event','subscribe_open',{page_path:location.pathname});return;}var go=event.target.closest('a.go');if(go){gtag('event','offer_outbound_click',{page_path:location.pathname,destination_domain:new URL(go.href).hostname});}});</script>
+<script>document.addEventListener('click',function(event){
+var share=event.target.closest('.share');
+if(share){
+  var shareData={title:share.dataset.shareTitle,url:share.dataset.shareUrl};
+  var shareCard=share.closest('article.card');
+  if(typeof gtag==='function'){
+    gtag('event','offer_share_click',{
+      item_id:shareCard?shareCard.dataset.id||'':'',
+      category:shareCard?shareCard.dataset.cat||'':'',
+      page_path:location.pathname
+    });
+  }
+  if(navigator.share){navigator.share(shareData).catch(function(){});}
+  else if(navigator.clipboard){
+    var shareLabel=share.textContent;
+    navigator.clipboard.writeText(shareData.url).then(function(){
+      share.textContent='已复制';
+      window.setTimeout(function(){share.textContent=shareLabel;},1800);
+    }).catch(function(){share.textContent='复制失败';});
+  }
+  return;
+}
+if(typeof gtag!=='function')return;
+var sub=event.target.closest('a[href="/subscribe"]');
+if(sub){gtag('event','subscribe_open',{page_path:location.pathname});return;}
+var go=event.target.closest('a.go');
+if(go){gtag('event','offer_outbound_click',{page_path:location.pathname,destination_domain:new URL(go.href).hostname});}
+});</script>
 </body>
 </html>
 """
@@ -2408,6 +2488,7 @@ GUIDE_TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="__SITE_URL__/feed.json">
 <script type="application/ld+json">__GUIDE_JSONLD__</script>
 <style>""" + CSS + """
 .guide-page{max-width:900px}
@@ -2461,7 +2542,7 @@ __GUIDE_NAV__
 <article class="guide-article">__GUIDE_SECTIONS__</article>
 <section><h2>相关免费机会</h2><div class="grid">__GUIDE_RELATED__</div></section>
 <section><h2>来源</h2><p class="guide-links">__GUIDE_SOURCES__</p></section>
-<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
+<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards">收录标准</a> · <a href="/feed.xml">RSS 订阅</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
 </main>
 <script type="application/json" id="guide-config">__GUIDE_DATA__</script>
 <script>

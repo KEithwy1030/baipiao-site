@@ -7,6 +7,7 @@
 <meta name="description" content="免费雷达每天早晚更新。把本站加到手机主屏幕或收藏起来，下次一键打开看今日新增和即将到期的免费机会。">
 <link rel="canonical" href="https://mianfeileida.com/subscribe">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="https://mianfeileida.com/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="https://mianfeileida.com/feed.json">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
@@ -19,6 +20,7 @@
 <meta property="og:image" content="https://mianfeileida.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mianfeileida.com/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"订阅更新 - 免费雷达","description":"每天早晚更新。加到手机主屏幕或收藏起来，一键回来看今日新增。","url":"https://mianfeileida.com/subscribe","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"免费雷达","url":"https://mianfeileida.com/"}}</script>
 <style>:root{--bg:#EEF2F2;--card:#FFFFFF;--ink:#12262B;--body:#33474D;--secondary:#52666C;--meta:#6E8288;--line:#D8E1E1;--line-strong:#B9CACA;--brand:#0A4F5C;--brand-dk:#073A44;--brand-bg:#E0EDED;--signal:#E4572E;--signal-bg:#FDECE4;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E2F2EB;--amber:#9A5B00;--amber-bg:#FBF0D9;--red:#B42318;--red-bg:#FDECEA;--topbar:#0A4F5C;--topbar-ink:#FFFFFF;--btn:#0A4F5C;--btn-hover:#073A44;--radius:10px;--radius-s:6px}
 @media(prefers-color-scheme:dark){:root{--bg:#0C1A1E;--card:#12262B;--ink:#E8F1F1;--body:#C3D4D6;--secondary:#9DB4B8;--meta:#7E969B;--line:#234047;--line-strong:#31565F;--brand:#3FA7B8;--brand-dk:#7FC6D2;--brand-bg:#14333B;--signal:#F0764A;--signal-bg:#3A2318;--cta:#3DBB8F;--cta-dk:#6FD3AE;--cta-bg:#123128;--amber:#E0A93E;--amber-bg:#33290F;--red:#F08A80;--red-bg:#3A1B18;--topbar:#073A44;--topbar-ink:#FFFFFF;--btn:#0E6B7D;--btn-hover:#128096}}
 *{box-sizing:border-box}
@@ -657,6 +659,15 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 }
 @media(prefers-color-scheme:dark){.sister{box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}}
 
+/* 手机同类推荐卡横向溢出修复:网格列允许收缩到 0,卡片不被长词/长链接撑宽 */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.card-top{flex-wrap:wrap}
+.offer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.offer-actions .share{margin-left:0;min-height:48px;padding:0 18px}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
 </head>
@@ -675,7 +686,7 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 <h2>用 RSS 阅读器</h2>
 <p><a href="/feed.xml">mianfeileida.com/feed.xml</a></p>
 <footer>
-<p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits">AI 额度</a> · <a href="/standards">收录标准</a></p>
+<p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits">AI 额度</a> · <a href="/standards">收录标准</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a></p>
 <p>以官网为准。</p>
 </footer>
 </div>

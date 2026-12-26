@@ -44,6 +44,22 @@ def main():
                 if it.get("deadline"):
                     deadlines[it["id"]] = it["deadline"]
 
+    # 过期锚定生成时刻(北京时间):不沿用 data.json 生成时可能已过期的标记。
+    now = datetime.datetime.now(TZ)
+
+    def expiring_now(i):
+        dl = deadlines.get(i["id"]) or i.get("deadline")
+        if not dl:
+            return False
+        try:
+            dt = datetime.datetime.fromisoformat(dl)
+        except (ValueError, TypeError):
+            return False
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=TZ)
+        secs = (dt - now).total_seconds()
+        return 0 < secs <= 48 * 3600
+
     def full(i):
         amt, cur = parse_amount(i.get("value") or i.get("name"))
         return {
@@ -58,7 +74,7 @@ def main():
             "deadline": deadlines.get(i["id"]),
             "deadline_label": i.get("deadline_label", ""),
             "expiry_text": i.get("expiry_text", ""),
-            "expiring_48h": bool(i.get("expiring")),
+            "expiring_48h": expiring_now(i),
             "added_at": i.get("added_at", ""),
             "verified_label": i.get("verified_label", ""),
             "stars": i.get("stars", 0),
@@ -73,7 +89,8 @@ def main():
                 "deadline", "expiring_48h", "added_at", "detail_url",
                 "source_url")}
 
-    today = meta.get("today", "")
+    # today 口径与生成日期一致(北京时间),不锚数据更新日期。
+    today = now.strftime("%Y-%m-%d")
     try:
         week_ago = (datetime.date.fromisoformat(today)
                     - datetime.timedelta(days=7)).isoformat()
@@ -85,9 +102,12 @@ def main():
     head = {
         "site": "免费雷达", "site_url": SITE,
         "version": meta.get("version"),
-        "generated_at": datetime.datetime.now(TZ).isoformat(timespec="seconds"),
+        "generated_at": now.isoformat(timespec="seconds"),
         "data_updated_label": meta.get("updated_label", ""),
-        "today": today, "total": len(items), "checksum": checksum,
+        "today": today,
+        "today_basis": "生成日期(北京时间)",
+        "expiring_basis": "按 generated_at 计算:截止在未来 48 小时内且未过期",
+        "total": len(items), "checksum": checksum,
         "docs": SITE + "/agents",
         "poll_advice": "每天 2 次足够(早晚各一);先看 version/checksum 变没变,"
                        "没变不用拉全量。增量用 today/recent,比对 id 去重。",
@@ -105,7 +125,7 @@ def main():
         sizes[rel] = os.path.getsize(path)
 
     fresh = [i for i in items if i.get("added_at") == today]
-    expiring = [i for i in items if i.get("expiring")]
+    expiring = [i for i in items if expiring_now(i)]
     recent = [i for i in items if (i.get("added_at") or "") >= week_ago]
     cats = {}
     for i in items:
@@ -275,6 +295,20 @@ def write_agents_page(head, fresh_n, expiring_n, cat_index):
 <title>给 Agent 用:免费雷达数据接口</title>
 <meta name="description" content="免费雷达为 AI agent 准备的机器可读接口:今日新增、48 小时内到期、全量机会 JSON,附可直接复制给 Codex/Muse 的监控指令。">
 <link rel="canonical" href="%(site)s/agents">
+<link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="%(site)s/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="%(site)s/feed.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#0A4F5C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="给 Agent 用:免费雷达数据接口">
+<meta property="og:description" content="免费雷达为 AI agent 准备的机器可读接口:今日新增、48 小时内到期、全量机会 JSON,附可直接复制给 Codex/Muse 的监控指令。">
+<meta property="og:url" content="%(site)s/agents">
+<meta property="og:image" content="%(site)s/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="给 Agent 用:免费雷达数据接口">
+<meta name="twitter:description" content="免费雷达为 AI agent 准备的机器可读接口:今日新增、48 小时内到期、全量机会 JSON。">
+<meta name="twitter:image" content="%(site)s/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"给 Agent 用:免费雷达数据接口","description":"免费雷达为 AI agent 准备的机器可读接口:今日新增、48 小时内到期、全量机会 JSON,附可直接复制给 Codex/Muse 的监控指令。","url":"%(site)s/agents","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"免费雷达","url":"%(site)s/"}}</script>
 <style>
 :root{--bg:#EEF2F2;--card:#fff;--ink:#12262B;--body:#33474D;--meta:#6E8288;--line:#D8E1E1;--brand:#0A4F5C;--signal:#E4572E;--signal-bg:#FDECE4;--radius:10px}
 @media(prefers-color-scheme:dark){:root{--bg:#0C1A1E;--card:#12262B;--ink:#E8F1F1;--body:#C3D4D6;--meta:#7E969B;--line:#234047;--brand:#3FA7B8;--signal:#F0764A;--signal-bg:#3A2318}}
@@ -346,7 +380,11 @@ ul{padding-left:20px}.cats{columns:2}
 <ul class="cats">%(cats)s</ul>
 
 <p class="meta">领取前请核对官网的要求与截止时间;要绑卡的条目注意自动续费价格。
-接口数据与首页同源,每天早晚更新。</p>
+接口数据与首页同源,每天早晚更新。today 按生成日期(北京时间)计,
+48 小时内到期按生成时刻计算,已过期条目不标。</p>
+<p class="meta"><a href="/">首页</a> · <a href="/subscribe">订阅更新</a> ·
+<a href="/standards">收录标准</a> ·
+<a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a></p>
 </main></body></html>
 """ % {"site": SITE, "version": head["version"],
        "updated": e(head["data_updated_label"]), "total": head["total"],

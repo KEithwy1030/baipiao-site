@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mianfeileida.com/og-image.png">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="https://mianfeileida.com/feed.xml">
+<link rel="alternate" type="application/feed+json" title="免费雷达更新 (JSON Feed)" href="https://mianfeileida.com/feed.json">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cloudflare Workers 和 D1 免费额度计算器｜请求数、读写行数", "description": "估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。", "url": "https://mianfeileida.com/cloudflare-free", "dateModified": "2026-12-14", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "name": "免费雷达", "url": "https://mianfeileida.com/"}}</script>
 <style>:root{--bg:#EEF2F2;--card:#FFFFFF;--ink:#12262B;--body:#33474D;--secondary:#52666C;--meta:#6E8288;--line:#D8E1E1;--line-strong:#B9CACA;--brand:#0A4F5C;--brand-dk:#073A44;--brand-bg:#E0EDED;--signal:#E4572E;--signal-bg:#FDECE4;--cta:#0E7C5B;--cta-dk:#0B5C45;--cta-bg:#E2F2EB;--amber:#9A5B00;--amber-bg:#FBF0D9;--red:#B42318;--red-bg:#FDECEA;--topbar:#0A4F5C;--topbar-ink:#FFFFFF;--btn:#0A4F5C;--btn-hover:#073A44;--radius:10px;--radius-s:6px}
 @media(prefers-color-scheme:dark){:root{--bg:#0C1A1E;--card:#12262B;--ink:#E8F1F1;--body:#C3D4D6;--secondary:#9DB4B8;--meta:#7E969B;--line:#234047;--line-strong:#31565F;--brand:#3FA7B8;--brand-dk:#7FC6D2;--brand-bg:#14333B;--signal:#F0764A;--signal-bg:#3A2318;--cta:#3DBB8F;--cta-dk:#6FD3AE;--cta-bg:#123128;--amber:#E0A93E;--amber-bg:#33290F;--red:#F08A80;--red-bg:#3A1B18;--topbar:#073A44;--topbar-ink:#FFFFFF;--btn:#0E6B7D;--btn-hover:#128096}}
@@ -654,6 +655,15 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 }
 @media(prefers-color-scheme:dark){.sister{box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}}
 
+/* 手机同类推荐卡横向溢出修复:网格列允许收缩到 0,卡片不被长词/长链接撑宽 */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.card-top{flex-wrap:wrap}
+.offer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.offer-actions .share{margin-left:0;min-height:48px;padding:0 18px}
+
 
 .guide-page{max-width:900px}
 .guide-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0}
@@ -706,7 +716,7 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 <article class="guide-article"><h2>一万次请求为什么能读掉六百万行？</h2><p>一张 600 行的表，每次请求都扫一遍。每天 10,000 次请求只占 Workers 日额度的 10%，但 D1 已经要读 6,000,000 行，超出 1,000,000 行。按每次 600 行，最多能完整处理 8,333 次。</p><p>如果通过缩小查询范围把每次扫描降到 6 行，日读数会变成 60,000 行。点“缩小扫描”可以看多一次索引写入对结果的影响。这是算例，具体变化需测量。</p><h2>怎样得到自己的读写行数？</h2><p>打开 D1 控制台的 Metrics → Row Metrics，选一个完整的 UTC 日。用当日行数除以同一时段的动态请求数，定时任务和其他项目要单独留预算。也可查看查询返回的 meta.rows_read 与 meta.rows_written。</p><p>免费计划触及每日读写上限后，继续查 D1 会报错。先核对最频繁的查询和索引，再考虑升级。存储总量另有 5 GB 上限，不能靠每日重置解决。</p></article>
 <section><h2>相关免费机会</h2><div class="grid"><article class="card"><h3><a data-guide-related href="/ai-credits#offer-cloudflare-pages-workers">Cloudflare Pages + Workers：最能打的免费托管</a></h3><p class="value">无限带宽</p><p class="meta">AI 额度 · thetechbasket.com</p></article><article class="card"><h3><a data-guide-related href="/ai-credits#offer-prisma-postgres-free">Prisma Postgres 免费计划：永久免费托管 PostgreSQL</a></h3><p class="value">$0/月（每月 20 万次操作、2GB、50 个库）</p><p class="meta">AI 额度 · prisma.io</p></article><article class="card"><h3><a data-guide-related href="/ai-credits#offer-cloudflare-workers-ai-free">Cloudflare Workers AI：每天 10,000 Neurons 免费推理</a></h3><p class="value">每日免费推理，UTC 0 点重置</p><p class="meta">AI 额度 · developers.cloudflare.com</p></article></div></section>
 <section><h2>来源</h2><p class="guide-links"><a data-guide-source href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener">Workers 资源限制</a> · <a data-guide-source href="https://developers.cloudflare.com/d1/platform/pricing/" target="_blank" rel="noopener">D1 计量与超限行为</a> · <a data-guide-source href="https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/" target="_blank" rel="noopener">静态资源计费</a></p></section>
-<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
+<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards">收录标准</a> · <a href="/feed.xml">RSS 订阅</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
 </main>
 <script type="application/json" id="guide-config">{"slug": "cloudflare-free", "calculator": "daily_request_capacity", "unit": "次", "rows": [{"name": "Workers 动态请求", "quota": 100000}, {"name": "D1 读取行数", "quota": 5000000}, {"name": "D1 写入行数", "quota": 100000}]}</script>
 <script>
