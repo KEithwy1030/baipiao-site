@@ -116,7 +116,12 @@ PRIVATE_CONTEXT = re.compile(
     r"我们|我(?:的|已|在|做|没|不|有|没有)|GeoSeen|NameCheck|Awan|电视管家|"
     r"hugo@|kaimomedia[.]com|他在贵州|已领到手|已验通|已实跑|"
     r"余额已确认|掩码|未取回|待提交|卡在 LinkedIn|"
-    r"站内档|本轮|v56|雷达扫描|雷达扫源|找客", re.I)
+    r"站内档|本轮|v56|雷达扫描|雷达扫源|找客|"
+    # 内部编辑备注:给谁挑的、内部评级、收录过程,访客看不懂也不该看
+    r"老k|小墨|漏收|大货|只留站|主档|[①②③④⑤]类|不代报名|不代领|"
+    r"不推(?!荐)|备查|今早|打法|只作信息差|已推\s*Telegram|"
+    r"只进站|只入库|不代申|入库待|先攒清单|补漏|新候选|只标|用户名拟|"
+    r"已提交申请|未绑卡未付费|验通|状态待核|口径冲突", re.I)
 PRIVATE_CREDENTIAL = re.compile(
     r"(?i)(?:(?:[a-z0-9]{1,20}-)?(?:sk|tok|api|key)-[a-z0-9_-]{4,}"
     r"(?:…|[.]{2,}|[*]{2,})[a-z0-9_-]{2,}|"
@@ -125,17 +130,43 @@ PRIVATE_CREDENTIAL = re.compile(
     r"(?:key|token|secret).{0,24}(?:[*]{2,}|[.]{3}|…|掩码))")
 PRIVATE_EMAIL = re.compile(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}")
 
+def _is_private(text):
+    return bool(PRIVATE_CONTEXT.search(text)
+                or PRIVATE_CREDENTIAL.search(text)
+                or PRIVATE_EMAIL.search(text))
+
+
 def public_text(value):
-    """Drop sentence-sized internal notes and credential-like text from public output."""
+    """Drop internal notes and credential-like text from public output.
+
+    内部备注常与访客信息挤在同一句里(如「金额够大货线,但前提是已有
+    付费账号」),按分句剔除:只删带内部词的分句,干净分句保留。
+    """
     text = str(value or "").strip()
     if not text:
         return ""
-    sentences = re.split(r"(?<=[。！？；;]) *", text)
-    safe = [sentence for sentence in sentences
-            if not (PRIVATE_CONTEXT.search(sentence)
-                    or PRIVATE_CREDENTIAL.search(sentence)
-                    or PRIVATE_EMAIL.search(sentence))]
-    return "".join(safe).strip(" ，,；;。！？")
+    text = text.replace("主脑", "编辑")
+    # 括号里的内部备注整段去掉,不连累括号外的正文(如标题尾的「(漏收补录)」)
+    text = re.sub(r"[（(][^）)]*[）)]",
+                  lambda m: "" if _is_private(m.group(0)) else m.group(0),
+                  text)
+    safe = []
+    for sentence in re.split(r"(?<=[。！？；;]) *", text):
+        if not sentence.strip():
+            continue
+        if not _is_private(sentence):
+            safe.append(sentence)
+            continue
+        ending = sentence[-1] if sentence[-1] in "。！？；;" else ""
+        clauses = [c for c in sentence.rstrip("。！？；;").split("，")
+                   if c.strip() and not _is_private(c)]
+        if clauses:
+            safe.append("，".join(clauses) + ending)
+    out = "".join(safe).strip(" ，,；;。！？")
+    out = re.sub(r"[①②③④⑤]+$", "", out).strip()
+    while out.count("）") > out.count("（"):
+        out = out.replace("）", "", 1)
+    return out
 
 
 def offer_anchor(item):
@@ -447,7 +478,9 @@ def main():
             raise ValueError(
                 "items[%d].source_url must be an absolute HTTP(S) URL" % index)
         cat = CAT_MERGE.get(it.get("category", ""), it.get("category", ""))
-        ex_text, ex_cls = expiry_info(it, updated)
+        ex_text, ex_cls = expiry_info(
+            {**it, "deadline_label": public_text(it.get("deadline_label", ""))},
+            updated)
         if ex_cls == "expired":
             continue
         public_fields = {}
@@ -464,7 +497,7 @@ def main():
             "category": cat,
             "cat": CAT_LABELS.get(cat, cat),
             "stars": int(it.get("stars") or 0),
-            "deadline_label": it.get("deadline_label", ""),
+            "deadline_label": public_text(it.get("deadline_label", "")),
             "expiry_text": ex_text, "expiry_cls": ex_cls,
             "expiring": ex_cls in ("soon", "today"),
             "needs_card": bool(it.get("needs_card")),
