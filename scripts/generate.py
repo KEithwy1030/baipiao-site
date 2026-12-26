@@ -314,9 +314,7 @@ def card_html(it, anchor=False):
         h += '<details><summary>展开详情</summary>' + det + '</details>'
     h += ('<a class="go" href="' + esc(it["source_url"])
           + '" target="_blank" rel="noopener">去官网看看 →</a>')
-    slug = it["category"] if it["category"] in CAT_PAGES else "other"
-    share_url = (SITE_URL + "/" + slug.replace("_", "-") + ".html#"
-                 + quote(offer_anchor(it), safe="-_.~"))
+    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ".html"
     h += ('<button class="share" type="button" data-share-url="'
           + esc(share_url) + '" data-share-title="' + esc(it["name"])
           + '">分享</button></article>')
@@ -956,7 +954,7 @@ function buildCard(it){
   card.dataset.nocard=it.needs_card?'1':'0';
   card.dataset.exp=it.expiring?'1':'0';
   var h3=el('h3'), a=el('a',null,it.name);
-  a.href=it.source_url; a.target='_blank'; a.rel='noopener';
+  a.href='/offer/'+encodeURIComponent(it.id||'')+'.html';
   h3.appendChild(a); card.appendChild(h3);
   if(it.value) card.appendChild(el('p','value',it.value));
   card.appendChild(el('p','meta',it.cat+' · 来源 '+it.source_domain+' · '+verStatus(it.verified_label)));
@@ -975,9 +973,8 @@ function buildCard(it){
   var go=el('a','go','去官网看看 →');
   go.href=it.source_url; go.target='_blank'; go.rel='noopener';
   card.appendChild(go);
-  var slug=CAT_PAGES.indexOf(it.category)>=0?it.category.replace('_','-'):'other';
   var share=el('button','share','分享'); share.type='button';
-  share.dataset.shareUrl=location.origin+'/'+slug+'.html#offer-'+encodeURIComponent(it.id||'');
+  share.dataset.shareUrl=location.origin+'/offer/'+encodeURIComponent(it.id||'')+'.html';
   share.dataset.shareTitle=it.name;
   card.appendChild(share);
   return card;
