@@ -257,8 +257,8 @@ def card_html(it, anchor=False):
          + ' data-id="' + esc(it["id"]) + '" data-cat="' + esc(it["category"])
          + '" data-nocard="' + ("1" if it["needs_card"] else "0")
          + '" data-exp="' + ("1" if it["expiring"] else "0") + '">')
-    h += ('<h3><a href="' + esc(it["source_url"])
-          + '" target="_blank" rel="noopener">' + esc(it["name"]) + '</a></h3>')
+    h += ('<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+          + esc(it["name"]) + '</a></h3>')
     if it["value"]:
         h += '<p class="value">' + esc(it["value"]) + '</p>'
     h += ('<p class="meta">' + esc(it["cat"]) + ' · 来源 '
@@ -544,11 +544,14 @@ def main():
     html_out = html_out.replace("__CHIPS__", chips)
     html_out = html_out.replace("__GUIDES__", guide_cards(GUIDES))
     html_out = html_out.replace("__GUIDE_NAV__", guide_nav())
-    # 首页只直出最新 120 条控制体积；完整机会在分类页与 data.json。
+    # 首页只直出 120 条控制体积；完整机会在分类页与 data.json。
+    # 今日新增/即将过期已在上方单独成区，下方列表排除这两组避免同卡重复出现。
+    shown_ids = {i["id"] for i in fresh} | {i["id"] for i in expiring_sec}
+    list_items = [i for i in items if i["id"] not in shown_ids]
     html_out = html_out.replace("__LIST__",
-                                "".join(card_html(i) for i in items[:120]))
+                                "".join(card_html(i) for i in list_items[:120]))
     html_out = html_out.replace(
-        "__COUNT__", "共 %d 条 · 首页显示最新 120 条，全部见上方分类页" % len(items))
+        "__COUNT__", "共 %d 条 · 下方显示 120 条，全部见上方分类页" % len(items))
     html_out = html_out.replace("__TOTAL__", str(len(items)))
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(html_out)
@@ -682,6 +685,63 @@ def main():
         with open(os.path.join(out_dir, guide_slug + ".html"), "w", encoding="utf-8") as f:
             f.write(page)
 
+
+    # ---- 每条机会独立页（2026-12-26 长尾收录面：808条此前只有16页）----
+    offer_items = [i for i in items if i["name"] and i["value"] and i["what"]
+                   and i["how"] and i["requirements"] and i["source_url"]]
+    offer_dir = os.path.join(out_dir, "offer")
+    os.makedirs(offer_dir, exist_ok=True)
+    live_offer_files = set()
+    for it in offer_items:
+        cat_slug = (it["category"] if it["category"] in CAT_PAGES else "other").replace("_", "-")
+        related = [o for o in offer_items
+                   if o["category"] == it["category"] and o["id"] != it["id"]][:6]
+        rel_html = "".join(
+            '<li><a href="/offer/%s.html">%s</a>：%s</li>'
+            % (esc(o["id"]), esc(o["name"]), esc(o["value"])) for o in related)
+        desc = (it["value"] + "。" + it["what"])[:150]
+        title = it["name"] + "｜免费雷达"
+        ld = {"@context": "https://schema.org", "@type": "WebPage",
+              "name": title, "description": desc,
+              "url": SITE_URL + "/offer/" + it["id"] + ".html",
+              "inLanguage": "zh-CN",
+              "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}}
+        body = ""
+        body += '<p class="value">' + esc(it["value"]) + '</p>'
+        body += '<h2>是什么</h2><p>' + esc(it["what"]) + '</p>'
+        if it["why"]:
+            body += '<p>' + esc(it["why"]) + '</p>'
+        body += '<h2>怎么领</h2><p>' + esc(it["how"]) + '</p>'
+        body += '<h2>门槛</h2><p>' + esc(it["requirements"]) + '</p>'
+        body += ('<p>绑卡要求：' + ("要绑卡" if it["needs_card"] else "免绑卡")
+                 + ' · 截止：' + esc(it["expiry_text"] or "长期") + '</p>')
+        if it["warning"]:
+            body += '<h2>注意</h2><p class="warn">' + esc(it["warning"]) + '</p>'
+        if it["verified_label"]:
+            body += '<p class="ver">' + esc(it["verified_label"]) + '</p>'
+        body += ('<p><a class="go" href="' + esc(it["source_url"])
+                 + '" target="_blank" rel="noopener">去来源页面领取 →</a>'
+                 + '（来源：' + esc(it["source_domain"]) + '）</p>')
+        if rel_html:
+            body += '<h2>同类推荐</h2><ul>' + rel_html + '</ul>'
+        page = OFFER_TEMPLATE.replace("__SITE_URL__", SITE_URL)
+        page = page.replace("__TITLE__", esc(title))
+        page = page.replace("__DESC__", esc(desc))
+        page = page.replace("__ID__", esc(it["id"]))
+        page = page.replace("__NAME__", esc(it["name"]))
+        page = page.replace("__CAT__", esc(it["cat"]))
+        page = page.replace("__CAT_SLUG__", cat_slug)
+        page = page.replace("__UPDATED__", esc(meta["updated_label"]))
+        page = page.replace("__JSONLD__", json_for_script(ld))
+        page = page.replace("__BODY__", body)
+        fname = it["id"] + ".html"
+        live_offer_files.add(fname)
+        with open(os.path.join(offer_dir, fname), "w", encoding="utf-8") as f:
+            f.write(page)
+    for old in os.listdir(offer_dir):
+        if old.endswith(".html") and old not in live_offer_files:
+            os.remove(os.path.join(offer_dir, old))
+
     # ---- robots.txt / sitemap.xml / llms.txt ----
     robots = ("User-agent: *\nAllow: /\n"
               "User-agent: GPTBot\nAllow: /\n"
@@ -702,6 +762,9 @@ def main():
     for guide_slug, guide in GUIDES.items():
         urls.append((SITE_URL + "/" + guide_slug + ".html",
                      guide["reviewed"], "weekly", "0.7"))
+    for it in offer_items:
+        urls.append((SITE_URL + "/offer/" + it["id"] + ".html",
+                     it["added_at"] or today, "weekly", "0.6"))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for loc, lm, cf, pr in urls:
@@ -733,9 +796,9 @@ def main():
              % (SITE_URL, SITE_URL, SITE_URL, SITE_URL))
     with open(os.path.join(out_dir, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(llms)
-    print("generated: %d items, %d no-card, %d expiring<48h, %d fresh today, "
+    print("generated: %d offer pages, %d items, %d no-card, %d expiring<48h, %d fresh today, "
           "%d cat pages, %d guides, %d internal fields omitted -> %s"
-          % (meta["total"], meta["nocard"], meta["expiring"],
+          % (len(offer_items), meta["total"], meta["nocard"], meta["expiring"],
              len(fresh), len(page_ids), len(GUIDES), redacted_fields, out_dir))
 
 
@@ -872,6 +935,7 @@ function ensureAll(){
   fetch('/data.json').then(function(r){return r.json();}).then(function(d){
     var seen={};
     cards.forEach(function(c){seen[c.dataset.id]=1;});
+    secCards.forEach(function(c){seen[c.dataset.id]=1;});
     (d.items||[]).forEach(function(it){
       if(seen[it.id]) return;
       var card=buildCard(it); card.style.display='none';
@@ -882,7 +946,7 @@ function ensureAll(){
 }
 // article.card 不能简写 .card:「要绑卡」徽章的 class 是 "badge card",会被误选。
 var cards=Array.prototype.slice.call(document.querySelectorAll('#list article.card'));
-var secCards=[];
+var secCards=[], secVis=0;
 ['freshSec','expSec'].forEach(function(id){var g=document.getElementById(id); if(g){secCards=secCards.concat(Array.prototype.slice.call(g.querySelectorAll('article.card')));}});
 var ncBtn=document.getElementById('nocard'), exBtn=document.getElementById('exp');
 var nc=false, ex=false;
@@ -902,7 +966,8 @@ function matches(el,q){
 function apply(){
   var q=(document.getElementById('q').value||'').trim();
   vis=cards.filter(function(el){return matches(el,q);});
-  secCards.forEach(function(el){el.style.display=matches(el,q)?'':'none';});
+  secVis=0;
+  secCards.forEach(function(el){var m=matches(el,q); if(m) secVis++; el.style.display=m?'':'none';});
   ['freshSec','expSec'].forEach(function(id){
     var g=document.getElementById(id); if(!g) return;
     var any=false;
@@ -922,13 +987,13 @@ function paint(){
     var scope=cards.length;
     var q=(document.getElementById('q').value||'').trim();
     if(allLoading) cnt.textContent='全站 '+total+' 条，正在加载全部条目…';
-    else if(q||nc||ex) cnt.textContent='全站 '+total+' 条，匹配 '+vis.length+' 条'
-      +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
-    else cnt.textContent=(total>scope?'共 '+total+' 条 · 首页显示最新 '+scope+' 条，全部见上方分类页':'共 '+vis.length+' 条')
+    else if(q||nc||ex) cnt.textContent='全站 '+total+' 条，匹配 '+(vis.length+secVis)+' 条'
+      +(vis.length>shown?'（下方当前显示 '+Math.min(shown,vis.length)+' 条）':'');
+    else cnt.textContent=(total>scope?'共 '+total+' 条 · 下方显示 '+scope+' 条，全部见上方分类页':'共 '+vis.length+' 条')
       +(vis.length>shown?'（当前显示 '+Math.min(shown,vis.length)+' 条）':'');
   }
   var nr=document.getElementById('noresult');
-  if(nr) nr.style.display = (vis.length===0&&!allLoading) ? '' : 'none';
+  if(nr) nr.style.display = (vis.length+secVis===0&&!allLoading) ? '' : 'none';
   var more=document.getElementById('more');
   if(more) more.style.display = vis.length>shown ? '' : 'none';
 }
@@ -1036,7 +1101,7 @@ __GUIDE_NAV__
 </div>
 __NEWTODAY__
 __EXPIRINGSEC__
-<h2>全部机会</h2>
+<h2>更多机会</h2>
 <div class="count" id="count" data-total="__TOTAL__">__COUNT__</div>
 <div class="grid" id="list">__LIST__</div>
 <p class="empty" id="noresult" style="display:none">没找到，换个词试试。</p>
@@ -1161,6 +1226,47 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <footer>
 <p><a href="/">← 回免费雷达首页</a> · <a href="/feed.xml">RSS 订阅</a></p>
 <p>本站不挂广告，不放邀请码和推广链接。数据仅供参考，额度与规则以来源页面为准。</p>
+</footer>
+</div>
+<script>""" + REQUEST_LOG_JS + """</script>
+</body>
+</html>
+"""
+
+OFFER_TEMPLATE = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__SITE_URL__/offer/__ID__.html">
+<link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#F7F6F2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__SITE_URL__/offer/__ID__.html">
+<meta property="og:image" content="__SITE_URL__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE_URL__/og-image.png">
+<script type="application/ld+json">__JSONLD__</script>
+<style>""" + CSS + """</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QRF6R7Z25"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6QRF6R7Z25');</script>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+<a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
+</div></div>
+<div class="wrap">
+<p class="meta"><a href="/">首页</a> · <a href="/__CAT_SLUG__.html">__CAT__</a></p>
+<h1>__NAME__</h1>
+<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/feed.xml">订阅更新</a></p>
+__BODY__
+<footer>
+<p><a href="/__CAT_SLUG__.html">← 更多__CAT__</a> · <a href="/">回免费雷达首页</a> · <a href="/feed.xml">RSS 订阅</a></p>
+<p>条目标注来源与核实口径，领取前请核对官网规则；额度与规则以来源页面为准。</p>
 </footer>
 </div>
 <script>""" + REQUEST_LOG_JS + """</script>
