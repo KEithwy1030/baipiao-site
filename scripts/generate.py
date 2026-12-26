@@ -1088,7 +1088,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <h1>__SEO_HEADING__</h1>
 <p class="sub">__ANSWER__</p>
 <p class="cat-intro">__INTRO__</p>
-<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新</p>
+<p class="fresh">数据截至 __UPDATED__ · 每天早晚更新 · <a href="/feed.xml">订阅更新</a></p>
 <div class="chips" id="chips">__CHIPS__</div>
 __GUIDE_NAV__
 <div class="toggles">
