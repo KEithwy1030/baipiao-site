@@ -1803,7 +1803,7 @@ body{background:linear-gradient(180deg,#07161B,#0A1B20 220px)}
 }
 @media(max-width:640px){.lead{padding:22px 18px 20px;min-height:210px;border-radius:12px}.lead-title{font-size:24px}.lead-value{font-size:23px}.signal-bar .num{font-size:20px}}
 
-/* ===== v7 颜色收敛(老k 2026-12-27):只剩深青+信号橙+白/冷灰 =====
+/* ===== v7 颜色收敛(2026-12-27):只剩深青+信号橙+白/冷灰 =====
    红色并入橙色语义(深橙=最急),琥珀并入橙系(描边区分绑卡),
    免绑卡绿并入主色青系;语义靠深浅/字重/位置,不靠新色相。层次质感不动。 */
 :root{--cta:#0B6E5D;--cta-dk:#084F43;--cta-bg:#DCEEE8;--amber:#B85C14;--amber-bg:#FBE7DC;--red:#B93F14;--red-bg:#FBE7DC}
