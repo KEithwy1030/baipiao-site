@@ -6,8 +6,8 @@ English: a daily-updated aggregator of free trials, limited-time free offers, AI
 - 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
 - 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
 - 机器可读接口(免注册免 key):/api/today.json 今日新增、/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、/api/opportunities-lite.json 全量精简、/api/category/<slug>.json 按分类、/api/index.json 接口索引。每个接口带 version、generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。
-- 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents.html 说明。
-- 接入说明: https://mianfeileida.com/agents.html ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
+- 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents 说明。
+- 接入说明: https://mianfeileida.com/agents ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
 ## 今日新上
 - [ChatGPT/Codex 圣诞双波额度重置：第二波 12-27 08:00 前自动补满](https://www.nownews.com/news/6903762): 付费套餐 5 小时+每周用量窗口补满至 100%（不叠加、非储存券）
 - [Epic 假日神秘游戏 11：12-27 00:00 揭晓（至 12-28 00:00）](https://gamingroute.com/free-games-this-week/): 一款神秘游戏免费入库
@@ -48,24 +48,24 @@ English: a daily-updated aggregator of free trials, limited-time free offers, AI
 - [第二届 AI 功夫短片征集「功夫万象」：45 个入围名额（2027-02-14 截止）](https://www.aitop100.cn/infomation/details/35271.html): 无现金奖公布；权益为香港紫荆电影节提报、佛山功夫电影展邀约、证书
 - [铜仁 AI OPC 算力补贴：按实际支付算力费 30% 补、年最高 ¥50,000](http://www.gz.xinhuanet.com/20261112/55553e98fb3e40678d1dba77f421d3ef/c.html): OPC 算力补贴年最高 ¥50,000；同文件数据集最高 ¥200,000、备案大模型每件 ¥200,000 等
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits.html): 359 条
-- [创业额度](https://mianfeileida.com/startup.html): 113 条
-- [比赛奖金](https://mianfeileida.com/contest.html): 50 条
-- [云与开发](https://mianfeileida.com/cloud-dev.html): 64 条
-- [影视媒体](https://mianfeileida.com/media.html): 17 条
-- [创作者](https://mianfeileida.com/creator.html): 13 条
-- [SaaS 工具](https://mianfeileida.com/saas.html): 49 条
-- [政府补贴](https://mianfeileida.com/subsidy.html): 15 条
-- [学生](https://mianfeileida.com/student.html): 10 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub.html): 65 条
-- [其他分类](https://mianfeileida.com/other.html): 70 条
+- [AI 额度](https://mianfeileida.com/ai-credits): 359 条
+- [创业额度](https://mianfeileida.com/startup): 113 条
+- [比赛奖金](https://mianfeileida.com/contest): 50 条
+- [云与开发](https://mianfeileida.com/cloud-dev): 64 条
+- [影视媒体](https://mianfeileida.com/media): 17 条
+- [创作者](https://mianfeileida.com/creator): 13 条
+- [SaaS 工具](https://mianfeileida.com/saas): 49 条
+- [政府补贴](https://mianfeileida.com/subsidy): 15 条
+- [学生](https://mianfeileida.com/student): 10 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub): 65 条
+- [其他分类](https://mianfeileida.com/other): 70 条
 ## 实用指南
-- [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api.html): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
-- [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free.html): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
-- [录音转文字，试用额度够转几期？](https://mianfeileida.com/speech-to-text.html): 按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。
+- [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
+- [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
+- [录音转文字，试用额度够转几期？](https://mianfeileida.com/speech-to-text): 按单期时长、每月期数和月份估算播客、课程与会议需要的转写小时数。对照 Gladia、AssemblyAI 的录音与实时转写上限及数据留存条件。
 ## 页面
 - [首页](https://mianfeileida.com/)
-- [收录标准](https://mianfeileida.com/standards.html)
+- [收录标准](https://mianfeileida.com/standards)
 - [RSS 订阅](https://mianfeileida.com/feed.xml)
 - [数据](https://mianfeileida.com/data.json)
 ## 给 Agent 的数据接口
@@ -73,5 +73,5 @@ English: a daily-updated aggregator of free trials, limited-time free offers, AI
 - [接口索引](https://mianfeileida.com/api/index.json):全部接口、字段含义、分类清单
 - [今日新增](https://mianfeileida.com/api/today.json) · [48 小时内到期](https://mianfeileida.com/api/expiring.json) · [近 7 天](https://mianfeileida.com/api/recent.json)
 - [全量精简](https://mianfeileida.com/api/opportunities-lite.json) · [全量](https://mianfeileida.com/api/opportunities.json) · 分类 /api/category/<slug>.json
-- [Agent 接入说明](https://mianfeileida.com/agents.html) · [监控 skill 文件](https://mianfeileida.com/skill.md) · [JSON Feed](https://mianfeileida.com/feed.json)
+- [Agent 接入说明](https://mianfeileida.com/agents) · [监控 skill 文件](https://mianfeileida.com/skill.md) · [JSON Feed](https://mianfeileida.com/feed.json)
 轮询建议:每天 2 次;先比对 version/checksum,没变不用拉全量;增量用 today/recent 并按 id 去重。字段:id、title、value_text、value_amount、currency、category、how、requirements、needs_card、deadline、added_at、verified_label、source_url、detail_url。

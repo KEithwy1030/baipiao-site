@@ -1,7 +1,7 @@
 # 免费雷达监控 skill
 
 让你的 agent 定期监控 https://mianfeileida.com 的免费试用、限时免费与免费额度,
-有符合主人偏好的新机会就提醒。接口说明:https://mianfeileida.com/agents.html
+有符合主人偏好的新机会就提醒。接口说明:https://mianfeileida.com/agents
 
 ## 触发与频率
 - 每天 2 次(早晚各一)足够;本站每天早晚更新,更高频没有新数据。

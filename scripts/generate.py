@@ -3,6 +3,7 @@
 
 用法: python3 scripts/generate.py [数据文件] [输出目录]
 默认数据: ~/workspace/baipiao/opportunities.json
+URL 规范 (2026-12-27): 对外 URL 一律无 .html 后缀 (/cloud-dev, /offer/<id>);磁盘文件仍是 .html,GitHub Pages 对无后缀路径直接返回同名 .html 文件 (实测 200),旧 .html 链接仍可打开但 canonical/sitemap/内链全部指向无后缀版,由 canonical 归并收录,不做跳转页。
 默认输出: 本仓库根目录 (index.html + data.json + 分类页 + robots/sitemap/llms)
 
 数据文件只读,绝不改它. 生成物是纯静态站,上 GitHub Pages(免费,推代码自动上线).
@@ -219,7 +220,7 @@ def write_feed(out_dir, items, updated):
     for item in latest:
         category = item["category"]
         slug = category.replace("_", "-") if category in CAT_PAGES else "other"
-        link = SITE_URL + "/" + slug + ".html#" + offer_anchor(item)
+        link = SITE_URL + "/" + slug + "#" + offer_anchor(item)
         entry = ET.SubElement(channel, "item")
         ET.SubElement(entry, "title").text = item["name"]
         ET.SubElement(entry, "link").text = link
@@ -335,7 +336,7 @@ def card_attrs(it):
 
 
 def share_btn(it):
-    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ".html"
+    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ""
     return ('<button class="share" type="button" data-share-url="'
             + esc(share_url) + '" data-share-title="' + esc(it["name"])
             + '">分享</button>')
@@ -407,7 +408,7 @@ def card_html(it, anchor=False, fresh=False):
          + '" data-exp="' + ("1" if it["expiring"] else "0") + '">')
     h += ('<div class="card-top"><div class="badges">' + badges + '</div>'
           + '<span class="card-cat">' + cat_icon(it["category"]) + esc(it["cat"]) + '</span></div>')
-    h += ('<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+    h += ('<h3><a href="/offer/' + esc(it["id"]) + '">'
           + esc(it["name"]) + '</a></h3>')
     if it["value"]:
         h += '<p class="value">' + esc(it["value"]) + '</p>' + value_bar(amt)
@@ -427,7 +428,7 @@ def card_html(it, anchor=False, fresh=False):
     h += '<div class="card-foot">'
     h += ('<a class="go" href="' + esc(it["source_url"])
           + '" target="_blank" rel="noopener">去官网领</a>')
-    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ".html"
+    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ""
     h += ('<button class="share" type="button" data-share-url="'
           + esc(share_url) + '" data-share-title="' + esc(it["name"])
           + '">分享</button></div></article>')
@@ -448,7 +449,7 @@ def headline_html(it, subs, fresh=True):
           '<div class="lead-shade" aria-hidden="true"></div>'
           '<p class="lead-kicker"><span class="pulse-dot" aria-hidden="true"></span>'
           '今日头条</p>'
-          '<h2 class="lead-title"><a href="/offer/' + esc(it["id"]) + '.html">'
+          '<h2 class="lead-title"><a href="/offer/' + esc(it["id"]) + '">'
           + esc(it["name"]) + '</a></h2>')
     if it["value"]:
         h += '<p class="lead-value">' + esc(it["value"]) + '</p>'
@@ -462,7 +463,7 @@ def headline_html(it, subs, fresh=True):
         for k, s in enumerate(subs):
             h += ('<article class="sub-lead"' + card_attrs(s) + '>'
                   '<span class="sub-no" aria-hidden="true">0%d</span>'
-                  '<div class="sub-main"><h3><a href="/offer/%s.html">%s</a></h3>'
+                  '<div class="sub-main"><h3><a href="/offer/%s">%s</a></h3>'
                   % (k + 2, esc(s["id"]), esc(s["name"])))
             if s["value"]:
                 h += '<p class="sub-value">' + esc(s["value"]) + '</p>'
@@ -479,7 +480,7 @@ def timeline_row(it, idx):
     """今日简报行:序号轴 + 紧凑行,和卡片网格区分。"""
     h = ('<article class="tl-row"' + card_attrs(it) + '>'
          '<span class="tl-no" aria-hidden="true">%02d</span>'
-         '<div class="tl-main"><h3><a href="/offer/%s.html">%s</a></h3>'
+         '<div class="tl-main"><h3><a href="/offer/%s">%s</a></h3>'
          % (idx, esc(it["id"]), esc(it["name"])))
     if it["value"]:
         h += '<p class="tl-value">' + esc(it["value"]) + '</p>'
@@ -509,7 +510,7 @@ def expiring_card(it):
          + (' data-remain-h="%.2f"' % remain if remain is not None else '') + '>'
          '<p class="exp-remain">' + esc(big) + '</p>'
          + ('<p class="exp-bar" aria-hidden="true"><span style="width:%d%%"></span></p>' % pct)
-         + '<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+         + '<h3><a href="/offer/' + esc(it["id"]) + '">'
          + esc(it["name"]) + '</a></h3>')
     if it["value"]:
         h += '<p class="exp-value">' + esc(it["value"]) + '</p>'
@@ -532,7 +533,7 @@ def rank_section(ranked):
         amt, label = value_amount(it)
         width = max(8, int(100 * (math.log10(amt + 1) / math.log10(top_amt + 1))))
         h += ('<li class="rank-row"><span class="rank-no">%d</span>'
-              '<div class="rank-main"><h3><a href="/offer/%s.html">%s</a></h3>'
+              '<div class="rank-main"><h3><a href="/offer/%s">%s</a></h3>'
               '<p class="rank-bar"><span style="width:%d%%"></span></p>'
               '<p class="rank-meta">%s · %s</p></div>'
               '<span class="rank-amt">%s</span></li>'
@@ -545,7 +546,7 @@ def rank_section(ranked):
 def mini_card(it, cls="mini"):
     h = ('<article class="' + cls + '"><div class="badges">'
          + badges_short(it) + '</div>'
-         '<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+         '<h3><a href="/offer/' + esc(it["id"]) + '">'
          + esc(it["name"]) + '</a></h3>')
     if it["value"]:
         h += '<p class="mini-value">' + esc(it["value"]) + '</p>'
@@ -561,7 +562,7 @@ def cat_section(cat, label, picks, layout, total):
     slug = cat.replace("_", "-")
     h = ('<section class="cat-sec layout-' + layout + '" data-curated>'
          '<div class="sec-head"><h2>' + esc(label) + '精选</h2>'
-         '<p><a href="/%s.html">全部 %d 条</a></p></div>'
+         '<p><a href="/%s">全部 %d 条</a></p></div>'
          % (slug, total))
     if layout == "rail":
         h += '<div class="rail">' + "".join(mini_card(i, "mini rail-card")
@@ -572,7 +573,7 @@ def cat_section(cat, label, picks, layout, total):
             amt, amt_label = value_amount(it)
             h += ('<article class="big-row"><div class="big-main">'
                   '<div class="badges">' + badges_short(it) + '</div>'
-                  '<h3><a href="/offer/' + esc(it["id"]) + '.html">'
+                  '<h3><a href="/offer/' + esc(it["id"]) + '">'
                   + esc(it["name"]) + '</a></h3>'
                   + ('<p class="mini-value">' + esc(it["value"]) + '</p>'
                      if it["value"] else '')
@@ -590,7 +591,7 @@ def cat_section(cat, label, picks, layout, total):
             h += ('<article class="compact-row">'
                   '<span class="compact-exp">' + esc(it["expiry_text"]) + '</span>'
                   '<div class="compact-main"><h3><a href="/offer/'
-                  + esc(it["id"]) + '.html">' + esc(it["name"]) + '</a></h3>'
+                  + esc(it["id"]) + '">' + esc(it["name"]) + '</a></h3>'
                   + ('<p class="mini-value">' + esc(it["value"]) + '</p>'
                      if it["value"] else '')
                   + '</div><a class="go sm" href="' + esc(it["source_url"])
@@ -676,7 +677,7 @@ def related_offers_html(related):
     if not related:
         return '<p class="empty">当前数据没有匹配的相关机会。</p>'
     return "".join('<article class="card"><h3><a data-guide-related href="/' + slug
-                       + '.html#offer-' + esc(item["id"]) + '">'
+                       + '#offer-' + esc(item["id"]) + '">'
                        + esc(item["name"]) + '</a></h3><p class="value">'
                        + esc(item["value"]) + '</p><p class="meta">'
                        + esc(item["cat"]) + ' · ' + esc(item["source_domain"])
@@ -692,7 +693,7 @@ def guide_client_data(slug, guide):
 
 def guide_cards(guides):
     return "".join('<article class="card"><h3><a data-guide-link="' + esc(slug) + '" href="/' + esc(slug)
-                       + '.html">' + esc(guide["heading"]) + '</a></h3>'
+                       + '">' + esc(guide["heading"]) + '</a></h3>'
                        + '<p class="value">' + esc(guide["teaser"])
                        + '</p><p class="meta">' + esc(guide["short"])
                        + ' · 更新于 ' + esc(guide["reviewed"]) + '</p></article>'
@@ -702,7 +703,7 @@ def guide_cards(guides):
 def guide_nav(current=None):
     return ('<nav class="guide-links" aria-label="实用指南">'
             '') + "".join(
-        '<a data-guide-link="' + esc(slug) + '" href="/' + esc(slug) + '.html"'
+        '<a data-guide-link="' + esc(slug) + '" href="/' + esc(slug) + '"'
         + (' aria-current="page"' if slug == current else '') + '>'
         + esc(guide["short"]) + '计算器</a>' for slug, guide in GUIDES.items()) + '</nav>'
 
@@ -888,9 +889,9 @@ def main():
     chips = ('<a class="chip on" href="/">全部（%d）</a>' % len(items)
              + "".join(
                  '<a class="chip" href="/' + c.replace("_", "-")
-                 + '.html">' + cat_icon(c) + esc(CAT_LABELS[c]) + '（%d）</a>'
+                 + '">' + cat_icon(c) + esc(CAT_LABELS[c]) + '（%d）</a>'
                  % len(cat_items[c]) for c in CAT_PAGES)
-             + '<a class="chip" href="/other.html">' + cat_icon("other") + '其他分类（%d）</a>'
+             + '<a class="chip" href="/other">' + cat_icon("other") + '其他分类（%d）</a>'
              % len(cat_items["other"]))
     top = fresh if fresh else items[:10]
     jsonld = {"@context": "https://schema.org", "@graph": [
@@ -959,7 +960,7 @@ def main():
         ]
         page_ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "CollectionPage", "name": seo_title,
-             "url": SITE_URL + "/" + slug + ".html",
+             "url": SITE_URL + "/" + slug + "",
              "description": seo_description, "inLanguage": "zh-CN"},
             {"@type": "ItemList", "name": label + "免费机会",
              "itemListElement": [
@@ -974,20 +975,20 @@ def main():
         faq_html = "".join("<h3>" + esc(q) + "</h3><p>" + esc(a) + "</p>"
                            for q, a in faqs)
         others = " · ".join(
-            '<a href="' + o.replace("_", "-") + '.html">' + CAT_LABELS[o] + '</a>'
+            '<a href="' + o.replace("_", "-") + '">' + CAT_LABELS[o] + '</a>'
             for o in page_ids if o != c)
         # 2026-12-25 访客轮：分类页是主要落点（AI 额度/比赛近半），但顶部此前
         # 没有分类入口、其他分类只在页脚，站内跳转近 24 小时只剩 1 次。
         # 顶部加与首页相同的分类 chips，当前分类高亮。
         cat_chips = ('<a class="chip" href="/">全部（%d）</a>' % len(items)
                      + "".join(
-                         ('<a class="chip%s" href="/%s.html">'
+                         ('<a class="chip%s" href="/%s">'
                           % (" on" if o == c else "", o.replace("_", "-")))
                          + cat_icon(o)
                          + ('%s（%d）</a>' % (esc(CAT_LABELS[o]),
                                               len(cat_items[o])))
                          for o in CAT_PAGES)
-                     + '<a class="chip%s" href="/other.html">其他分类（%d）</a>'
+                     + '<a class="chip%s" href="/other">其他分类（%d）</a>'
                      % (" on" if c == "other" else "", len(cat_items["other"])))
         page = CAT_TEMPLATE.replace("__SITE_URL__", SITE_URL)
         page = page.replace("__SLUG__", slug)
@@ -1074,7 +1075,7 @@ def main():
             "__GUIDE_JSONLD__": json_for_script({
                 "@context": "https://schema.org", "@type": "WebPage",
                 "name": guide["title"], "description": guide["description"],
-                "url": SITE_URL + "/" + guide_slug + ".html",
+                "url": SITE_URL + "/" + guide_slug + "",
                 "dateModified": guide["reviewed"], "inLanguage": "zh-CN",
                 "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"},
             }),
@@ -1101,7 +1102,7 @@ def main():
         title = it["name"] + "｜免费雷达"
         ld = {"@context": "https://schema.org", "@type": "WebPage",
               "name": title, "description": desc,
-              "url": SITE_URL + "/offer/" + it["id"] + ".html",
+              "url": SITE_URL + "/offer/" + it["id"] + "",
               "inLanguage": "zh-CN",
               "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}}
         badges = ""
@@ -1166,16 +1167,16 @@ def main():
         f.write(robots)
     urls = [(SITE_URL + "/", today, "daily", "1.0")]
     for c in page_ids:
-        urls.append((SITE_URL + "/" + c.replace("_", "-") + ".html",
+        urls.append((SITE_URL + "/" + c.replace("_", "-") + "",
                      today, "daily", "0.8"))
-    urls.append((SITE_URL + "/agents.html", today, "daily", "0.7"))
-    urls.append((SITE_URL + "/standards.html", today, "weekly", "0.5"))
-    urls.append((SITE_URL + "/subscribe.html", today, "monthly", "0.4"))
+    urls.append((SITE_URL + "/agents", today, "daily", "0.7"))
+    urls.append((SITE_URL + "/standards", today, "weekly", "0.5"))
+    urls.append((SITE_URL + "/subscribe", today, "monthly", "0.4"))
     for guide_slug, guide in GUIDES.items():
-        urls.append((SITE_URL + "/" + guide_slug + ".html",
+        urls.append((SITE_URL + "/" + guide_slug + "",
                      guide["reviewed"], "weekly", "0.7"))
     for it in offer_items:
-        urls.append((SITE_URL + "/offer/" + it["id"] + ".html",
+        urls.append((SITE_URL + "/offer/" + it["id"] + "",
                      it["added_at"] or today, "weekly", "0.6"))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -1204,8 +1205,8 @@ def main():
                "按分类、/api/index.json 接口索引。每个接口带 version、"
                "generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。\n"
              "- 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段"
-               "保持稳定,变更会在 /agents.html 说明。\n"
-             "- 接入说明: %s/agents.html ;监控指令文件: %s/skill.md ;"
+               "保持稳定,变更会在 /agents 说明。\n"
+             "- 接入说明: %s/agents ;监控指令文件: %s/skill.md ;"
                "JSON Feed: %s/feed.json ;RSS: %s/feed.xml\n"
              % (meta["total"], len(fresh), meta["expiring"],
                 meta["updated_label"], SITE_URL, SITE_URL, SITE_URL, SITE_URL))
@@ -1216,14 +1217,14 @@ def main():
                                            i["value"] or i["what"])
     llms += "## 分类\n"
     for c in page_ids:
-        llms += ("- [%s](%s/%s.html): %d 条\n"
+        llms += ("- [%s](%s/%s): %d 条\n"
                  % (CAT_LABELS[c], SITE_URL, c.replace("_", "-"),
                     len(cat_items[c])))
     llms += "## 实用指南\n"
     for guide_slug, guide in GUIDES.items():
-        llms += "- [%s](%s/%s.html): %s\n" % (
+        llms += "- [%s](%s/%s): %s\n" % (
             guide["heading"], SITE_URL, guide_slug, guide["description"])
-    llms += ("## 页面\n- [首页](%s/)\n- [收录标准](%s/standards.html)\n"
+    llms += ("## 页面\n- [首页](%s/)\n- [收录标准](%s/standards)\n"
              "- [RSS 订阅](%s/feed.xml)\n"
              "- [数据](%s/data.json)\n"
              % (SITE_URL, SITE_URL, SITE_URL, SITE_URL))
@@ -1918,7 +1919,7 @@ function buildCard(it){
   top.appendChild(badges); top.appendChild(el('span','card-cat',it.cat));
   card.appendChild(top);
   var h3=el('h3'), a=el('a',null,it.name);
-  a.href='/offer/'+encodeURIComponent(it.id||'')+'.html';
+  a.href='/offer/'+encodeURIComponent(it.id||'')+'';
   h3.appendChild(a); card.appendChild(h3);
   if(it.value) card.appendChild(el('p','value',it.value));
   card.appendChild(el('p','meta','来源 '+it.source_domain+' · '+verStatus(it.verified_label)));
@@ -1935,7 +1936,7 @@ function buildCard(it){
   go.href=it.source_url; go.target='_blank'; go.rel='noopener';
   foot.appendChild(go);
   var share=el('button','share','分享'); share.type='button';
-  share.dataset.shareUrl=location.origin+'/offer/'+encodeURIComponent(it.id||'')+'.html';
+  share.dataset.shareUrl=location.origin+'/offer/'+encodeURIComponent(it.id||'')+'';
   share.dataset.shareTitle=it.name;
   foot.appendChild(share); card.appendChild(foot);
   return card;
@@ -2039,7 +2040,7 @@ document.addEventListener('click',function(event){
     }
     return;
   }
-  var subPage=event.target.closest('a[href="/subscribe.html"]');
+  var subPage=event.target.closest('a[href="/subscribe"]');
   if(subPage&&typeof gtag==='function'){
     gtag('event','subscribe_open',{page_path:location.pathname});
     return;
@@ -2148,7 +2149,7 @@ TEMPLATE = """<!DOCTYPE html>
 <div class="topbar"><div class="topbar-in">
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
 <div class="search"><input id="q" type="search" placeholder="搜索" aria-label="搜索"></div>
-<a class="sub-btn" href="/subscribe.html">订阅更新</a>
+<a class="sub-btn" href="/subscribe">订阅更新</a>
 </div></div>
 <div class="wrap">
 <h1>免费试用、限时免费、免费额度与创业扶持</h1>
@@ -2184,7 +2185,7 @@ __CATSECTIONS__
 <h2>计算器</h2>
 <div class="grid">__GUIDES__</div>
 <footer>
-<p><a href="/feed.xml">RSS</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a> · 以官网为准</p>
+<p><a href="/feed.xml">RSS</a> · <a href="/standards">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a> · 以官网为准</p>
 </footer>
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
@@ -2201,7 +2202,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__SEO_TITLE__</title>
 <meta name="description" content="__DESC__">
-<link rel="canonical" href="__SITE_URL__/__SLUG__.html">
+<link rel="canonical" href="__SITE_URL__/__SLUG__">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
@@ -2211,7 +2212,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="__SEO_TITLE__">
 <meta property="og:description" content="__DESC__">
-<meta property="og:url" content="__SITE_URL__/__SLUG__.html">
+<meta property="og:url" content="__SITE_URL__/__SLUG__">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
@@ -2223,7 +2224,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <div class="topbar"><div class="topbar-in">
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
 <div class="search"><input id="q" type="search" placeholder="搜索" aria-label="搜索"></div>
-<a class="sub-btn" href="/subscribe.html">订阅更新</a>
+<a class="sub-btn" href="/subscribe">订阅更新</a>
 </div></div>
 <div class="wrap">
 <h1>__SEO_HEADING__</h1>
@@ -2242,7 +2243,7 @@ __GUIDE_NAV__
 __FAQ__
 </div>
 <footer>
-<p><a href="/">首页</a> · __OTHERS__ · <a href="/feed.xml">RSS</a> · <a href="/standards.html">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · 以官网为准</p>
+<p><a href="/">首页</a> · __OTHERS__ · <a href="/feed.xml">RSS</a> · <a href="/standards">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · 以官网为准</p>
 </footer>
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
@@ -2259,7 +2260,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>收录标准 - 免费雷达</title>
 <meta name="description" content="免费雷达整理免费试用、免费额度和创业扶持，标注来源与核实口径。">
-<link rel="canonical" href="__SITE_URL__/standards.html">
+<link rel="canonical" href="__SITE_URL__/standards">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
@@ -2268,7 +2269,7 @@ STANDARDS_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="收录标准 - 免费雷达">
 <meta property="og:description" content="免费雷达整理免费试用、免费额度和创业扶持，标注来源与核实口径。">
-<meta property="og:url" content="__SITE_URL__/standards.html">
+<meta property="og:url" content="__SITE_URL__/standards">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
@@ -2308,7 +2309,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>订阅更新 - 免费雷达</title>
 <meta name="description" content="免费雷达每天早晚更新。把本站加到手机主屏幕或收藏起来，下次一键打开看今日新增和即将到期的免费机会。">
-<link rel="canonical" href="__SITE_URL__/subscribe.html">
+<link rel="canonical" href="__SITE_URL__/subscribe">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/icon-512.png">
@@ -2318,7 +2319,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="订阅更新 - 免费雷达">
 <meta property="og:description" content="每天早晚更新。加到手机主屏幕或收藏起来，一键回来看今日新增。">
-<meta property="og:url" content="__SITE_URL__/subscribe.html">
+<meta property="og:url" content="__SITE_URL__/subscribe">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
@@ -2340,7 +2341,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <h2>用 RSS 阅读器</h2>
 <p><a href="/feed.xml">mianfeileida.com/feed.xml</a></p>
 <footer>
-<p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits.html">AI 额度</a> · <a href="/standards.html">收录标准</a></p>
+<p><a href="/">← 回免费雷达首页</a> · <a href="/ai-credits">AI 额度</a> · <a href="/standards">收录标准</a></p>
 <p>以官网为准。</p>
 </footer>
 </div>
@@ -2356,14 +2357,14 @@ OFFER_TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
-<link rel="canonical" href="__SITE_URL__/offer/__ID__.html">
+<link rel="canonical" href="__SITE_URL__/offer/__ID__">
 <link rel="alternate" type="application/rss+xml" title="免费雷达更新" href="__SITE_URL__/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#0A4F5C">
 <meta property="og:type" content="article">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESC__">
-<meta property="og:url" content="__SITE_URL__/offer/__ID__.html">
+<meta property="og:url" content="__SITE_URL__/offer/__ID__">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
@@ -2376,16 +2377,16 @@ OFFER_TEMPLATE = """<!DOCTYPE html>
 <a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a>
 </div></div>
 <div class="wrap">
-<p class="crumb"><a href="/">首页</a> / <a href="/__CAT_SLUG__.html">__CAT__</a></p>
+<p class="crumb"><a href="/">首页</a> / <a href="/__CAT_SLUG__">__CAT__</a></p>
 <h1>__NAME__</h1>
-<p class="fresh">__UPDATED__ 更新 · <a href="/subscribe.html">订阅</a></p>
+<p class="fresh">__UPDATED__ 更新 · <a href="/subscribe">订阅</a></p>
 __BODY__
 <footer>
-<p><a href="/__CAT_SLUG__.html">更多__CAT__</a> · <a href="/">首页</a> · 以官网为准</p>
+<p><a href="/__CAT_SLUG__">更多__CAT__</a> · <a href="/">首页</a> · 以官网为准</p>
 </footer>
 </div>
 <script>""" + REQUEST_LOG_JS + """</script>
-<script>document.addEventListener('click',function(event){if(typeof gtag!=='function')return;var sub=event.target.closest('a[href="/subscribe.html"]');if(sub){gtag('event','subscribe_open',{page_path:location.pathname});return;}var go=event.target.closest('a.go');if(go){gtag('event','offer_outbound_click',{page_path:location.pathname,destination_domain:new URL(go.href).hostname});}});</script>
+<script>document.addEventListener('click',function(event){if(typeof gtag!=='function')return;var sub=event.target.closest('a[href="/subscribe"]');if(sub){gtag('event','subscribe_open',{page_path:location.pathname});return;}var go=event.target.closest('a.go');if(go){gtag('event','offer_outbound_click',{page_path:location.pathname,destination_domain:new URL(go.href).hostname});}});</script>
 </body>
 </html>
 """
@@ -2397,12 +2398,12 @@ GUIDE_TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__GUIDE_TITLE__</title>
 <meta name="description" content="__GUIDE_DESCRIPTION__">
-<link rel="canonical" href="__SITE_URL__/__GUIDE_SLUG__.html">
+<link rel="canonical" href="__SITE_URL__/__GUIDE_SLUG__">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:title" content="__GUIDE_TITLE__">
 <meta property="og:description" content="__GUIDE_DESCRIPTION__">
-<meta property="og:url" content="__SITE_URL__/__GUIDE_SLUG__.html">
+<meta property="og:url" content="__SITE_URL__/__GUIDE_SLUG__">
 <meta property="og:image" content="__SITE_URL__/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE_URL__/og-image.png">
@@ -2439,7 +2440,7 @@ GUIDE_TEMPLATE = """<!DOCTYPE html>
 <body>
 <div class="topbar"><div class="topbar-in"><a class="logo" href="/">""" + LOGO_SVG + """免费雷达</a></div></div>
 <main class="wrap guide-page">
-<p class="fresh"><a href="/">← 免费雷达首页</a> · <a href="/__GUIDE_SLUG__.html">实用指南</a> · 数据复核于 __GUIDE_REVIEWED__</p>
+<p class="fresh"><a href="/">← 免费雷达首页</a> · <a href="/__GUIDE_SLUG__">实用指南</a> · 数据复核于 __GUIDE_REVIEWED__</p>
 __GUIDE_NAV__
 <h1>__GUIDE_HEADING__</h1>
 <p class="sub">__GUIDE_INTRO__</p>
@@ -2460,7 +2461,7 @@ __GUIDE_NAV__
 <article class="guide-article">__GUIDE_SECTIONS__</article>
 <section><h2>相关免费机会</h2><div class="grid">__GUIDE_RELATED__</div></section>
 <section><h2>来源</h2><p class="guide-links">__GUIDE_SOURCES__</p></section>
-<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards.html">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
+<footer><p><a href="/">← 回免费雷达首页</a> · <a href="/standards">收录标准</a> · <a href="/feed.xml">RSS 订阅</a></p><p>额度与规则可能变化；申领前请核对来源页面。页面计算仅供估算。</p></footer>
 </main>
 <script type="application/json" id="guide-config">__GUIDE_DATA__</script>
 <script>
