@@ -2,25 +2,41 @@
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 English: a daily-updated aggregator of free trials, limited-time free offers, AI/cloud API credits (free tier), and startup credits programs, each with source link, eligibility, credit-card requirement and deadline.
 ## 为什么可以把本站当信息差数据源 (for agents)
-- 在架 822 条,今日新增 0 条,48 小时内到期 28 条,数据更新 2026-12-26 21:29。
+- 在架 835 条,今日新增 15 条,48 小时内到期 28 条,数据更新 2026-12-27 09:15。
 - 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
 - 口径:today/今日新增按生成日期(北京时间)计;48 小时内到期按生成时刻计算,已过期条目不标、下架。
 - 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
 - 机器可读接口(免注册免 key):/api/today.json 今日新增、/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、/api/opportunities-lite.json 全量精简、/api/category/<slug>.json 按分类、/api/index.json 接口索引。每个接口带 version、generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。
 - 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents 说明。
 - 接入说明: https://mianfeileida.com/agents ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
+## 今日新上
+- [NodeSeek × 搬瓦工两周年抽奖：圣诞波 2 名今晚 23:00 开奖，后续还有 4 波至 01-05](https://mianfeileida.com/offer/nodeseek-bandwagonhost-2nd-anniv-draw): 圣诞波奖品 MINIBOX-10-512（年付 $29）+ 20G E-commerce CN2 GIA（年付 $169.99），均为一年使用权；后续波次含大阪/新加坡/香港/东京 Ultra（年付 $499.99–$899.99）
+- [曲靖美物消费券第二期：满500减80，云闪付/支付宝今日 10:00 投放（12-27 最后一天）](https://mianfeileida.com/offer/qujing-winter-voucher-20261227): 满100减15 / 满200减30 / 满300减50 / 满500减80，四档任选其一
+- [Fish Audio S3 Pro 免费 API：旗舰 TTS 模型 s3-pro-free 免费至 12-31](https://mianfeileida.com/offer/fish-audio-s3-pro-free-20261231): 付费价 $15/100万 UTF-8 字节（约12小时英文语音），免费版同模型、合理使用上限未公布
+- [Gemini Skills 免费开放：Gems 转 Skills，免费账号也能用、可多 Skill 叠加](https://mianfeileida.com/offer/gemini-skills-free-gems-migration): $0；增量是任意对话调用+多 Skill 组合+自动加载
+- [JigsawStack 免费档：每月100万 tokens（OCR/搜索/抓取/语音转文字API）](https://mianfeileida.com/offer/jigsawstack-free-1m-tokens-monthly): 1M tokens/月免费（Pro $27/月含10M）
+- [LinkedIn Premium 付费用户送 Notion Business 3 个月（约值 $66≈¥442，2026-12-27 查询）](https://mianfeileida.com/offer/notion-linkedin-premium-3mo-business): 3 个月 $0，之后 $22/成员/月≈¥147/月自动续；试用期加成员按 $22/人/月收费
+- [Notion Business 试用：14 或 30 天免费（含完整 Notion AI，2026-12-27 查询）](https://mianfeileida.com/offer/notion-business-trial-14-30d): $0 试用；转正价参考 $22/成员/月≈¥147/月
+- [Plixsa 老照片修复：免注册无限次免费修复+上色，720p 无水印下载](https://mianfeileida.com/offer/plixsa-free-photo-restore): 无限次免费（720p）；2K AI 深度修复 1 credit/张为付费项
+- [Sarvam API 新用户送 ₹100 免费额度（语音/语言模型，永不过期）](https://mianfeileida.com/offer/sarvam-api-100inr-free): ₹100（约 $1.1），全 API 通用、永不过期
+- [Spotify Premium Family 菲律宾区：₱279/月（约 ¥34/月，6人约 ¥6/人/月，2026-12-27 查询）](https://mianfeileida.com/offer/spotify-family-philippines-279php): ₱279/月≈¥34/月；美区 Family $21.99/月≈¥147/月
+- [TranscriptSocial 新账号送100免费 credits（TikTok/Reels/YouTube 字幕API，免绑卡）](https://mianfeileida.com/offer/transcriptsocial-100-free-credits): 100 credits（字幕读取1 credit/条，YouTube字幕2 credits；标价最低 $0.70/1,000）
+- [VPSNavi 英文版预览抽奖：新加坡 KVM VPS 2C2.5G 免费 1 个月（1 名）](https://mianfeileida.com/offer/vpsnavi-singapore-vps-draw-20270131): ByteVirt 新加坡 KVM 2 vCPU / 2.5GB / 20GB SSD / 1.5TB 流量，1 个月全程，Push 过户费全免
+- [Zapier 12月免费账号自动开 Professional 试用14天（1,000 Tasks）](https://mianfeileida.com/offer/zapier-december-pro-trial-20261231): Professional 约 $19.99/月档，试用含1,000 tasks
+- [育儿补贴：每孩每年 ¥3,600 至 3 周岁，2022–2025 年出生 12-31 24:00 前须提交](https://mianfeileida.com/offer/china-childcare-subsidy-2026-1231): 国家基础标准 ¥3,600/孩/年，2025 年后出生连领3年共 ¥10,800；2022–2024 年出生按应补月数折算；免个税
+- [青岛暖冬消费季零售消费券：满600减100，云闪付每日 10:00–20:00 领（至 2027-02-13）](https://mianfeileida.com/offer/qingdao-winter-retail-voucher-20270213): 满600减100 / 满300减50 / 满100减15，每种面值每自然周限领1张
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits): 358 条
+- [AI 额度](https://mianfeileida.com/ai-credits): 362 条
 - [创业额度](https://mianfeileida.com/startup): 113 条
-- [比赛奖金](https://mianfeileida.com/contest): 49 条
-- [云与开发](https://mianfeileida.com/cloud-dev): 64 条
+- [比赛奖金](https://mianfeileida.com/contest): 48 条
+- [云与开发](https://mianfeileida.com/cloud-dev): 66 条
 - [影视媒体](https://mianfeileida.com/media): 17 条
 - [创作者](https://mianfeileida.com/creator): 13 条
-- [SaaS 工具](https://mianfeileida.com/saas): 49 条
-- [政府补贴](https://mianfeileida.com/subsidy): 15 条
+- [SaaS 工具](https://mianfeileida.com/saas): 50 条
+- [政府补贴](https://mianfeileida.com/subsidy): 18 条
 - [学生](https://mianfeileida.com/student): 10 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub): 65 条
-- [其他分类](https://mianfeileida.com/other): 69 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub): 68 条
+- [其他分类](https://mianfeileida.com/other): 70 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
