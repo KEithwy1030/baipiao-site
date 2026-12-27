@@ -850,7 +850,14 @@ def main():
     # ---- 首页版式(2026-12-27 第二轮:打破标题→标签→等宽卡的单调)----
     # 头条:今日新增里编辑星级最高、金额最大者;无新增时退到近三天/全站精选。
     def lead_key(i):
-        return (i["stars"], value_amount(i)[0])
+        # 精选排序不能只看星级+金额:便宜订阅的金额是月付价不是省下的钱,
+        # 要绑卡的付费项会靠金额数字抢走头条(2026-12-27 Spotify 付费订阅
+        # 压过 Fish Audio 免绑卡免费 API)。要绑卡、便宜订阅各降一档星级,
+        # 同档再比紧迫度(48 小时内到期优先)与金额。
+        eff_stars = i["stars"] - (1 if i["needs_card"] else 0) \
+            - (1 if i["category"] == "cheap_sub" else 0)
+        return (eff_stars, 1 if i["expiring"] else 0,
+                value_amount(i)[0])
     lead_pool = sorted(fresh, key=lead_key, reverse=True)
     if len(lead_pool) < 4:
         extra = sorted((i for i in items if i not in lead_pool),
