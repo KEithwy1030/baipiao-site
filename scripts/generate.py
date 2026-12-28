@@ -852,10 +852,13 @@ def main():
     def lead_key(i):
         # 精选排序不能只看星级+金额:便宜订阅的金额是月付价不是省下的钱,
         # 要绑卡的付费项会靠金额数字抢走头条(2026-12-27 Spotify 付费订阅
-        # 压过 Fish Audio 免绑卡免费 API)。要绑卡、便宜订阅各降一档星级,
+        # 压过 Fish Audio 免绑卡免费 API)。比赛奖金的金额是奖池不是能领的钱,
+        # 还要做作品/拼播放,访客数据也最不留人(2026-12-21至27 比赛页
+        # 互动率 13%,AI 额度页约 50%),靠奖池数字占头条会把新访客挡在门外。
+        # 要绑卡、便宜订阅、比赛奖金各降一档星级,
         # 同档再比紧迫度(48 小时内到期优先)与金额。
         eff_stars = i["stars"] - (1 if i["needs_card"] else 0) \
-            - (1 if i["category"] == "cheap_sub" else 0)
+            - (1 if i["category"] in ("cheap_sub", "contest") else 0)
         return (eff_stars, 1 if i["expiring"] else 0,
                 value_amount(i)[0])
     lead_pool = sorted(fresh, key=lead_key, reverse=True)

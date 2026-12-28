@@ -2,7 +2,7 @@
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 English: a daily-updated aggregator of free trials, limited-time free offers, AI/cloud API credits (free tier), and startup credits programs, each with source link, eligibility, credit-card requirement and deadline.
 ## 为什么可以把本站当信息差数据源 (for agents)
-- 在架 837 条,今日新增 11 条,48 小时内到期 11 条,数据更新 2026-12-28 09:20。
+- 在架 850 条,今日新增 29 条,48 小时内到期 8 条,数据更新 2026-12-28 21:58。
 - 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
 - 口径:today/今日新增按生成日期(北京时间)计;48 小时内到期按生成时刻计算,已过期条目不标、下架。
 - 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
@@ -10,29 +10,47 @@ English: a daily-updated aggregator of free trials, limited-time free offers, AI
 - 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents 说明。
 - 接入说明: https://mianfeileida.com/agents ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
 ## 今日新上
+- [AI+OPC创意挑战赛（粤港澳大湾区）：报名领2亿+Token资源包](https://mianfeileida.com/offer/ai-opc-creative-challenge-20261228): 参赛资源包（云服务器+2亿+Token模型调用+约25卡时昇腾910C算力，先到先得）；一二三等奖+入围奖金额待公布
 - [Epic 假日神秘游戏12《Monument Valley 3》免费入库（至12-29 00:00）](https://mianfeileida.com/offer/epic-mystery-game12-monument-valley3): 完整游戏免费保留（第三方报 $14.99）+ Garden of Life 扩展
+- [Epic限免《The Seven Enchantments》：免费入库永久保留（至12-30 04:02）](https://mianfeileida.com/offer/epic-seven-enchantments-free-20261229): 原价$9.99的完整游戏免费入库
+- [Alpha Code 中转站第二期：注册留言送 5 额度，连续使用再送 10](https://mianfeileida.com/offer/alphacode-phase2-20261228): 注册送 2 + 回帖 UID 送 3 + 进 QQ 群送 5 + 连续使用 2 天送 5、3 天再送 5（合计最高 20 额度）
 - [Antigravity Apps：AI Pro/Ultra 个人账号免费托管10个应用](https://mianfeileida.com/offer/antigravity-apps-free-hosting): 最多10个免费在线应用（Cloud Run + .cloud.run 域名 + Firestore + Google登录）
 - [Devsky 免费 VPS：巴黎 4vCPU/8GB/30GB 首台免费](https://mianfeileida.com/offer/devsky-free-vps-paris): 每账号1台 small 机免费（4vCPU/8GB/30GB SSD），第二台 $0.01/小时起
+- [Dobogó AI Series Awards 2027：$30,000现金池](https://mianfeileida.com/offer/dobogo-ai-series-awards-20261230): $30,000现金（大奖$15,000、二奖$6,000、三奖$3,000、特别奖3×$2,000）+30强站内首播分成
+- [Epic限免《Together After Dark》：免费入库永久保留（至2027-01-02 11:03）](https://mianfeileida.com/offer/epic-together-after-dark-free-20270102): 原价$2.99的完整游戏免费入库
+- [Epochal 开源维护者计划：最高 $1,000 API 额度（12 个月有效）](https://mianfeileida.com/offer/epochal-oss-1000-20261228): 最高 $1,000 推广额度/人（在每月 $10 免费额度之上），发放后 12 个月有效
+- [Epochal 搜索/抓取/沙箱 API：每账号每月 $10 免费额度，免绑卡](https://mianfeileida.com/offer/epochal-10-monthly-free-20261228): $10/月免费额度（Live Search $5/千次约合 2,000 次搜索；Live Fetch $1/千次）+ 无账号托管 MCP 200 次/天
+- [Hoplite 开源计划：5 个 Team 席位 + 每月 $200 编码 Agent 额度](https://mianfeileida.com/offer/hoplite-oss-200-monthly-20261228): 5 Team 席位 + $200/月 credits（按标价约 $500/月）+ 自购额度 10% 匹配
+- [Liquid AI 新账号 $2 试用额度：免绑卡，364 天有效（小模型 API）](https://mianfeileida.com/offer/liquid-ai-2-trial-20261228): 一次性 $2 试用额度，364 天有效
 - [NodeSeek × 搬瓦工两周年抽奖第五波：Ultra Osaka/SG 一年权（12-30 23:00开奖）](https://mianfeileida.com/offer/nodeseek-bandwagonhost-wave5-20261228): Ultra Osaka/SG 一年使用权1名（同级年付 $499.99，2核/2GB/40GB/500GB）
 - [Northflank Sandbox 免费版：每月最高 $20 资源](https://mianfeileida.com/offer/northflank-sandbox-free): 每月最高 $20 资源，2服务2任务1数据库常驻不休眠
 - [OiiOii × Kling 4.5 百万动画挑战：¥100万现金池按抖音播放分（2027-01-15截止）](https://mianfeileida.com/offer/oiioii-kling45-million-20270115): ¥1,000,000 现金池，按抖音72小时播放量分配
 - [OpenAI Codex 圣诞第三次用量重置（自动到账）](https://mianfeileida.com/offer/openai-codex-christmas-reset3-20261227): Codex 用量自动恢复至100%（金额未公布，不叠加存档）
+- [ReelFlix AI竖屏剧大赛：$100,000主奖池+5×$1,000](https://mianfeileida.com/offer/reelflix-ai-series-competition-20261231): $105,000现金（冠军$50,000、亚军$30,000、季军$20,000、入围奖5×$1,000）+前三名24个月发行约（分成70%-80%）
+- [Runta 注册送 $50 试用额度：免绑卡跑 AI Agent 云端运行时](https://mianfeileida.com/offer/runta-50-trial-20261228): $50 一次性试用余额（只抵运行时用量，官方称够一个 Agent 跑一个月）
 - [TRAE 中国版付费新用户首月价：Lite ¥39 / Pro ¥69](https://mianfeileida.com/offer/trae-cn-first-month-20261228): Lite首月¥39（省¥6）、Pro首月¥69（省¥20），次月恢复¥45/¥89
+- [The Sandbox「Steal a…」游戏Jam：$10,000现金奖池](https://mianfeileida.com/offer/sandbox-steal-a-game-jam-20270104): $10,000现金（1-5名$3,000/$2,000/$1,500/$1,000/$750+特别奖5×$250+荣誉奖5×$100）+$10,000伙伴奖励/推广
+- [Xoras AI 聚合中转站：注册回帖 UID 送 $5 体验额度](https://mianfeileida.com/offer/xoras-register-5-20261228): $5 体验额度（每位注册用户限领一次）
+- [ZeroCat 年度报告活动：晒报告留 ID 前 100 名送 ¥5，后续每 10 楼抽 ¥10](https://mianfeileida.com/offer/zerocat-annual-report-20261228): 前 100 名 ¥5 站内额度；之后每 10 楼抽 1 名 ¥10
 - [南京市词元券第一批兑付登记开窗（至2027-01-10，主体须在南京）](https://mianfeileida.com/offer/nanjing-token-voucher-20261228): 模型调用补贴≤实际支付50%、单主体最高¥500万；智算租赁 OPC≤50%最高¥25万、其他≤30%最高¥500万
 - [可灵 Kling 4.5 Preview 动画挑战赛：$47,000 现金池](https://mianfeileida.com/offer/kling45-animation-challenge-20261230): $47,000 现金（金奖$15,000、银奖$5,000×3、铜奖$500×10、人气奖$300×40）+110万 Kling credits
+- [大疆天空之城 12 周年影像大赛：超 ¥180 万奖池，投稿瓜分 ¥10 万 DJI 币](https://mianfeileida.com/offer/dji-skypixel-12th-20261228): 总奖池超 ¥180 万（多为器材奖）；投稿参与奖瓜分 ¥10 万 DJI 币，社媒精选约 50 名各 500 DJI 币
+- [红果 AI 剧万象计划创新大赛：单剧最高 ¥50 万现金 + 最高 ¥50 万宣发](https://mianfeileida.com/offer/hongguo-wanxiang-ai-drama-20261225): TOP1 ¥50 万、TOP2-3 各 ¥20 万、TOP4-6 各 ¥10 万，另约 40 部入围各 ¥2 万，获奖另配最高 ¥50 万宣发资源
 - [腾讯云 WorkBuddy AI 实战大赛（申报至2027-02-22，无现金奖公布）](https://mianfeileida.com/offer/tencent-workbuddy-contest-20270222): 产品激励+案例库/路演，无现金奖金公布
+- [贵阳贵安 2027 迎新消费季：12 月至明年 2 月 300 余场促消费，叠加消费券与有奖发票](https://mianfeileida.com/offer/guiyang-yingxin-consumption-20261225): 金额未公布（统筹用好以旧换新、商超/餐饮/住宿/票根消费券、有奖发票及“爽爽贵阳暖冬乐享”“惠享黔货贵金乐购”消费券）
+- [鱼鱼 API 模型市场：新注册领 ¥1、回帖再领 ¥2（各 300 份，24 小时有效）](https://mianfeileida.com/offer/yuyu-api-3yuan-20261228): 最高 ¥3 临时额度（新注册 ¥1 + 回帖 ¥2，各限 300 份）
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits): 363 条
+- [AI 额度](https://mianfeileida.com/ai-credits): 367 条
 - [创业额度](https://mianfeileida.com/startup): 114 条
-- [比赛奖金](https://mianfeileida.com/contest): 48 条
+- [比赛奖金](https://mianfeileida.com/contest): 52 条
 - [云与开发](https://mianfeileida.com/cloud-dev): 70 条
 - [影视媒体](https://mianfeileida.com/media): 17 条
 - [创作者](https://mianfeileida.com/creator): 12 条
-- [SaaS 工具](https://mianfeileida.com/saas): 47 条
-- [政府补贴](https://mianfeileida.com/subsidy): 18 条
+- [SaaS 工具](https://mianfeileida.com/saas): 46 条
+- [政府补贴](https://mianfeileida.com/subsidy): 19 条
 - [学生](https://mianfeileida.com/student): 10 条
 - [便宜订阅](https://mianfeileida.com/cheap-sub): 68 条
-- [其他分类](https://mianfeileida.com/other): 70 条
+- [其他分类](https://mianfeileida.com/other): 75 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
