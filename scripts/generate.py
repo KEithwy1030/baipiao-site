@@ -1305,6 +1305,8 @@ h1{margin:18px 0 0;font-size:22px;line-height:1.35;font-weight:800;letter-spacin
 .signal-bar .hot .num{color:var(--signal)}
 .signal-bar .upd{margin-left:auto;font-size:12px;color:var(--meta);white-space:nowrap}
 .signal-bar a{font-weight:600;text-decoration:none}
+.return-line{margin:10px 0 0;font-size:14px;color:var(--secondary)}
+.return-line a{font-weight:600;text-decoration:none}
 .guide-links{display:flex;flex-wrap:nowrap;gap:16px;margin:10px 0 0;font-size:13px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.guide-links::-webkit-scrollbar{display:none}
 .guide-links a{color:var(--secondary);text-decoration:none}
 .guide-links a:hover{color:var(--brand);text-decoration:underline}
@@ -2215,6 +2217,7 @@ TEMPLATE = """<!DOCTYPE html>
 <span class="stat hot"><span class="num" data-count="__EXPIRING__">__EXPIRING__</span>48 小时内到期</span>
 <span class="stat"><span class="num" data-count="__TOTAL__">__TOTAL__</span>条在架</span>
 <span class="upd">__UPDATED__ 更新</span>
+<a href="/subscribe">加到主屏幕，明天一键回来看新货 →</a>
 </div>
 __GUIDE_NAV__
 <div class="filterbar"><div class="chips" id="chips">__CHIPS__<span class="chip-sep" aria-hidden="true"></span><button class="chip toggle" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button><button class="chip toggle" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button></div></div>
@@ -2287,6 +2290,7 @@ CAT_TEMPLATE = """<!DOCTYPE html>
 <div class="wrap">
 <h1>__SEO_HEADING__</h1>
 <p class="sub">__ANSWER__</p>
+<p class="return-line">每天早晚更新新货，<a href="/subscribe">加到手机主屏幕，明天一键回来看 →</a></p>
 <div class="filterbar"><div class="chips" id="chips">__CHIPS__<span class="chip-sep" aria-hidden="true"></span><button class="chip toggle" id="nocard" type="button" aria-pressed="false">仅看免绑卡</button><button class="chip toggle" id="exp" type="button" aria-pressed="false">仅看 48 小时内到期</button></div></div>
 <details class="intro-fold"><summary>这一页怎么挑</summary><p class="cat-intro">__INTRO__</p></details>
 <div class="count" id="count" data-total="__TOTAL__">__COUNT__</div>

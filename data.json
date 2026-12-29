@@ -1,13 +1,13 @@
 {
  "meta": {
-  "version": 104,
-  "updated_label": "2026-12-29 09:36",
-  "generated_at": "2026-12-29T09:42:03+08:00",
+  "version": 105,
+  "updated_label": "2026-12-29 21:20",
+  "generated_at": "2026-12-29T21:27:35+08:00",
   "today": "2026-12-29",
   "today_basis": "生成日期(北京时间);48 小时内到期按 generated_at 计算,已过期不标",
-  "total": 879,
-  "nocard": 769,
-  "expiring": 9
+  "total": 893,
+  "nocard": 782,
+  "expiring": 14
  },
  "cats": [
   [
@@ -83,6 +83,10 @@
    "创业额度"
   ],
   [
+   "startup_credit",
+   "startup_credit"
+  ],
+  [
    "startup_credits",
    "创业额度"
   ],
@@ -97,9 +101,49 @@
   [
    "travel",
    "出行旅游"
+  ],
+  [
+   "云主机抽奖",
+   "云主机抽奖"
+  ],
+  [
+   "免费游戏",
+   "免费游戏"
+  ],
+  [
+   "公益站/中转站",
+   "公益站/中转站"
+  ],
+  [
+   "比赛奖金",
+   "比赛奖金"
   ]
  ],
  "items": [
+  {
+   "id": "epic-calico-mobile-free-20261229",
+   "name": "Epic移动版限免《Calico》：免费入库永久保留",
+   "value": "$4.99（移动版）→ $0，领取后永久保留",
+   "what": "Epic Games Store手机版本周限免猫咖模拟Calico，12-31 16:00 UTC截止（北京时间2027-01-01 00:00）",
+   "why": "免费入库零成本；但只是手机版、价值低",
+   "how": "Epic移动商店App登录后在免费游戏区领取，确认进移动库",
+   "requirements": "Android 11+多数地区可装；iOS仅EU及日本/巴西iPhone可装Epic商店；PC版不含",
+   "warning": "别误买PC版；地区不支持时浏览器领取未必成功，以库中出现为准",
+   "verified_label": "已点开来源核实（AppGamer 12-27更新同口径）",
+   "category": "免费游戏",
+   "cat": "免费游戏",
+   "stars": 2,
+   "deadline_label": "2026-12-31 16:00 UTC 截止",
+   "expiry_text": "剩不到 2 天",
+   "expiry_cls": "soon",
+   "expiring": true,
+   "needs_card": false,
+   "source_url": "https://play.clearroomguide.com/news/calico-free-epic-mobile-december-31-2026",
+   "source_domain": "play.clearroomguide.com",
+   "added_at": "2026-12-29",
+   "deadline": "2026-12-31",
+   "remain_h": 26.540000430277775
+  },
   {
    "id": "epic-alien-isolation-free-20261229",
    "name": "Epic限免《Alien: Isolation》：免费入库永久保留（至12-30 00:00）",
@@ -122,7 +166,55 @@
    "source_domain": "gamingroute.com",
    "added_at": "2026-12-29",
    "deadline": "2026-12-30T00:00:00+08:00",
-   "remain_h": 14.29889406861111
+   "remain_h": 2.540000430277778
+  },
+  {
+   "id": "metamorph-tapnow-winter-500gbp-20261229",
+   "name": "MetaMorph × TapNow Winter：£500现金+20,000 TapNow积分",
+   "value": "£500 现金+20,000 TapNow积分（Winner）；Runner-up 10,000积分；前100名成功提交另送5,000积分",
+   "what": "30秒–10分钟原创AI短片，至少50%由TapNow生成，冬季轮12-30截止",
+   "why": "门槛低、短片即可；奖金小，只适合已有成片顺手投",
+   "how": "TapNow做片后经TapNow Arena提交",
+   "requirements": "免费提交；至少50% TapNow生成；生成积分自备（前100名送5,000积分赛后发）",
+   "warning": "只剩约1天；积分不覆盖全部制作成本",
+   "verified_label": "已点开主办方官网核实",
+   "category": "比赛奖金",
+   "cat": "比赛奖金",
+   "stars": 2,
+   "deadline_label": "2026-12-30 23:59 GMT 截止",
+   "expiry_text": "剩不到 24 小时",
+   "expiry_cls": "today",
+   "expiring": true,
+   "needs_card": false,
+   "source_url": "https://www.metamorph-award.com/tapnow-activation",
+   "source_domain": "metamorph-award.com",
+   "added_at": "2026-12-29",
+   "deadline": "2026-12-30",
+   "remain_h": 2.540000430277778
+  },
+  {
+   "id": "vpsnavi-nodeseek-sg-draw-20261231",
+   "name": "VPSNavi NodeSeek抽奖：新加坡2C2.5G独立IP VPS 1台包Push（12-31 18:18开奖）",
+   "value": "1台新加坡2核/2.5GB独立IP VPS（使用时长原帖未明示），包Push",
+   "what": "VPSNavi上线NodeSeek回帖抽奖，仅1名",
+   "why": "48小时内开奖，回帖即可参与，零成本",
+   "how": "回复NodeSeek原帖参与，无需注册网站/加群；中奖后48小时内站内私信领奖",
+   "requirements": "NodeSeek账号回帖；抽奖非必得",
+   "warning": "仅1名；时长原帖未写，勿套用LES同批1个月口径；与已在架VPSNavi英文版抽奖（至2027-01-31）为不同帖",
+   "verified_label": "2026-12-29点开NodeSeek原帖核实",
+   "category": "云主机抽奖",
+   "cat": "云主机抽奖",
+   "stars": 2,
+   "deadline_label": "2026-12-31 18:18开奖（北京时间）",
+   "expiry_text": "剩不到 2 天",
+   "expiry_cls": "soon",
+   "expiring": true,
+   "needs_card": false,
+   "source_url": "https://www.nodeseek.com/post-1164031-1",
+   "source_domain": "nodeseek.com",
+   "added_at": "2026-12-29",
+   "deadline": "2026-12-31T18:18:00+08:00",
+   "remain_h": 44.84000043027778
   },
   {
    "id": "dobogo-ai-series-awards-20261230",
@@ -146,7 +238,7 @@
    "source_domain": "studio.dobogo.app",
    "added_at": "2026-12-28",
    "deadline": "2026-12-30T23:59:00+08:00",
-   "remain_h": 38.28222740194444
+   "remain_h": 26.52333376361111
   },
   {
    "id": "epic-seven-enchantments-free-20261229",
@@ -170,7 +262,7 @@
    "source_domain": "GameRant.com",
    "added_at": "2026-12-28",
    "deadline": "2026-12-30T04:02:00+08:00",
-   "remain_h": 18.332227401944447
+   "remain_h": 6.573333763611111
   },
   {
    "id": "nodeseek-bandwagonhost-wave5-20261228",
@@ -194,7 +286,7 @@
    "source_domain": "nodeseek.com",
    "added_at": "2026-12-28",
    "deadline": "2026-12-30T23:00:00+08:00",
-   "remain_h": 37.298894068611105
+   "remain_h": 25.540000430277775
   },
   {
    "id": "kling45-animation-challenge-20261230",
@@ -218,7 +310,7 @@
    "source_domain": "kling.ai",
    "added_at": "2026-12-28",
    "deadline": "2026-12-30T23:59:00+08:00",
-   "remain_h": 38.28222740194444
+   "remain_h": 26.52333376361111
   },
   {
    "id": "qilinshan-ai-video-contest-20261227",
@@ -242,7 +334,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-27",
    "deadline": "2026-12-31T00:00:00+08:00",
-   "remain_h": 38.298894068611105
+   "remain_h": 26.540000430277775
   },
   {
    "id": "waytoagi-video-battle-20261227",
@@ -266,7 +358,7 @@
    "source_domain": "waytoagi.com",
    "added_at": "2026-12-25",
    "deadline": "2026-12-29T23:59:00+08:00",
-   "remain_h": 14.282227401944443
+   "remain_h": 2.5233337636111113
   },
   {
    "id": "douyin-minisite-first-douplus-20261230",
@@ -290,31 +382,79 @@
    "source_domain": "blog.hyperindex.org",
    "added_at": "2026-12-25",
    "deadline": "2026-12-30T23:59:00+08:00",
-   "remain_h": 38.28222740194444
+   "remain_h": 26.52333376361111
   },
   {
-   "id": "elevenlabs-first-month-discount",
-   "name": "ElevenLabs 首月折扣：Starter $1、Creator $11（延至 12-29）",
-   "value": "Starter 首月 $1（约 ¥7），之后 $6/月（约 ¥40）；Creator 首月 $11（约 ¥74），之后 $22/月（约 ¥147）",
-   "what": "Starter 30,000 credits/月、商用许可、即时声音克隆；Creator 121,000 credits/月、专业声音克隆。年付另有免 2 个月：Starter $60/年、Creator $220/年",
-   "why": "便宜订阅正规法，首月价 48 小时内截止",
-   "how": "官网定价页直接显示折扣价、无需优惠码，选月付 Starter/Creator 结账；不要用聚合页的推广/邀请链接",
-   "requirements": "新月付订阅用户；首月优惠每账号限用一次；税费另计；要绑卡付费",
-   "warning": "要绑卡付费、首月后自动按 $6/$22 续费，不用须在第二个月前取消；预付卡不能直接用；价格为美元、区域/税费可能不同，结账页为准。价格为 2026-12-14 查询折算，不含税费换汇费",
-   "verified_label": "三家聚合站 12-15 复读官方定价页同口径：横幅已改 Ends December 29（晚间复核）",
+   "id": "hengyang-wenlv-voucher-20261225",
+   "name": "衡阳百万文旅消费券：首批 12-25 18:00 已投放，第二批 12-31 10:00（云闪付领）",
+   "value": "衡阳市统筹 100 万元市级文旅发展专项资金分批投放，单券面额原文未公布",
+   "what": "2026 年湖南省文旅冬季消费季 12-25 在衡阳启动，衡阳发放百万文旅消费券，覆盖景区游览、文旅住宿、特色餐饮、非遗文创，政府补贴+商家让利+平台赋能",
+   "why": "今天刚投放首批、第二批 12-31 还有一轮，去衡阳/南岳方向可用；面额与商户名单待正式发布，价值待确认",
+   "how": "通过云闪付 APP 领取，首批 12-25 18:00、第二批 12-31 10:00 投放；具体适用商户及使用规则以正式发布信息为准",
+   "requirements": "云闪付 APP；适用商户与规则以正式发布为准（原文未公布面额与定位要求）",
+   "warning": "单券面额、商户名单、使用规则原文均未公布，以云闪付活动页正式发布为准；地域限定衡阳消费场景",
+   "verified_label": "已点开来源核实（凤凰网转红网，12-24 发布）",
+   "category": "travel",
+   "cat": "出行旅游",
+   "stars": 3,
+   "deadline_label": "第二批 12-31 10:00 投放（用券截止原文未公布）",
+   "expiry_text": "剩不到 2 天",
+   "expiry_cls": "soon",
+   "expiring": true,
+   "needs_card": false,
+   "source_url": "https://news.ifeng.com/c/8z8bHNoNMOr",
+   "source_domain": "news.ifeng.com",
+   "added_at": "2026-12-25",
+   "deadline": "2026-12-31T10:00:00+08:00",
+   "remain_h": 36.54000043027778
+  },
+  {
+   "id": "openart-holiday-sale-2026",
+   "name": "OpenArt Holiday Sale：年付最高 37% off，Pro 年付 $36/月",
+   "value": "Starter 年付 $13/月（约 ¥87）；Plus 年付 $26/月（约 ¥174，含商用权）；Pro 年付 $36/月（约 ¥241，一次付约 $432≈¥2,894，月付 $56≈¥375，省 $235/年）；Wonder 年付 $151/月（约 ¥1,012）。Pro/Wonder 另送 Holiday Gift 免费生成次数；新账号 40 点试用、7 天有效",
+   "what": "AI 图像/视频生成订阅节日促销",
+   "why": "",
+   "how": "官网定价页选年付",
+   "requirements": "付费订阅；折扣只限首个计费期（年付首年）",
+   "warning": "首年后自动按标准价续费（Pro $56/月），取消须在续费日前至少 5 天；额度不结转；退款极严（已生成不退）；免费 40 点不可商用",
+   "verified_label": "已核实（官方定价页亲开，查询日 2026-12-18；促销开始日未读到）",
    "category": "cheap_sub",
    "cat": "便宜订阅",
-   "stars": 3,
-   "deadline_label": "12 月 29 日（Starter $1 首月优惠延期后截止）",
-   "expiry_text": "今天截止",
-   "expiry_cls": "today",
+   "stars": 2,
+   "deadline_label": "Holiday Sale 至 2026-12-31 23:59 PT（查询日 2026-12-18）",
+   "expiry_text": "剩不到 2 天",
+   "expiry_cls": "soon",
    "expiring": true,
    "needs_card": true,
-   "source_url": "https://adtoolverdict.pages.dev/elevenlabs-promo-code/?v=dec12a",
-   "source_domain": "adtoolverdict.pages.dev",
-   "added_at": "2026-12-14",
-   "deadline": "2026-12-29T23:59:00+08:00",
-   "remain_h": 14.282227401944443
+   "source_url": "https://openart.ai/pricing",
+   "source_domain": "openart.ai",
+   "added_at": "2026-12-18",
+   "deadline": "2026-12-31T15:59:00+08:00",
+   "remain_h": 42.52333376361111
+  },
+  {
+   "id": "replit-pro-2mo-free",
+   "name": "Replit Pro 免费 2 个月（公司邮箱注册，约 $200）",
+   "value": "2 个月 Pro，约 $200",
+   "what": "新用户用合格公司域名邮箱注册并验证，得 2 个月 Replit Pro（15 builders、10 并行 Agent 任务、Workspace credits 池化结转），Pro 标价 $100/月",
+   "why": "能接场景的免费工具（建站/Agent 开发），凭公司邮箱资产可领",
+   "how": "官网活动页 Claim",
+   "requirements": "合格公司域名邮箱（Replit 自行判定，个人邮箱不合格）；已有付费订阅账号不合格；每人限 1 次；不绑卡",
+   "warning": "Unable to activate offer；官方条款写 eligible company domain as determined by Replit，域名是否合格由 Replit 判定；官网未写 2 个月后如何处理；不绑卡，无自动续费风险",
+   "verified_label": "已核实（2026-12-16 直开官网活动页，条款原文确认）；账号为 Free",
+   "category": "saas",
+   "cat": "SaaS 工具",
+   "stars": 4,
+   "deadline_label": "2026-12-31 23:59 PST 截止（北京时间 2027-01-01 15:59）",
+   "expiry_text": "剩不到 2 天",
+   "expiry_cls": "soon",
+   "expiring": true,
+   "needs_card": false,
+   "source_url": "https://replit.com/holiday-promo-2026",
+   "source_domain": "replit.com",
+   "added_at": "2026-12-16",
+   "deadline": "2026-12-31T15:59:00+08:00",
+   "remain_h": 42.52333376361111
   },
   {
    "id": "1api-gongyi-20261229",
@@ -341,6 +481,30 @@
    "remain_h": null
   },
   {
+   "id": "60db-free-3000-monthly-20261229",
+   "name": "60db 语音 API 免费档：每月 3,000 credits，免绑卡（仅个人用途）",
+   "value": "每月3,000 credits，约3,000个TTS字符",
+   "what": "TTS/STT/Chat/OCR语音平台API",
+   "why": "可试语音功能，但禁商用，价值低",
+   "how": "60db.ai/pricing选Free注册",
+   "requirements": "仅个人/测试用途，免费档生成音频不可变现商用；TTS并发1/STT并发2",
+   "warning": "商用须升Starter $6/月起；免费档不可充值",
+   "verified_label": "2026-12-29打开60db.ai官方pricing页，核到Free $0 forever、免绑卡、每月3,000 credits、Personal use only/Commercial use No",
+   "category": "free_tool",
+   "cat": "免费工具",
+   "stars": 2,
+   "deadline_label": "长期免费档",
+   "expiry_text": "长期免费档",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://60db.ai/pricing",
+   "source_domain": "60db.ai",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
+  },
+  {
    "id": "aws-builder-sandbox-20261229",
    "name": "AWS Builder Center 沙盒：每周1次、每次8小时免费 AWS 环境",
    "value": "免费预置AWS账号，每周1次、每次8小时，约15分钟开通，周日重置",
@@ -360,6 +524,30 @@
    "needs_card": false,
    "source_url": "https://builder.aws.com/content/3GCjkXGc1Qrs5jGsWI5fkTLNWzU/introducing-sandbox-environments-on-aws-builder-center",
    "source_domain": "builder.aws.com",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
+  },
+  {
+   "id": "prime-construction-simulator3-gog-20261229",
+   "name": "Amazon Prime《Construction Simulator 3》：12-29解锁，GOG码免费入库（须Prime会员）",
+   "value": "$14.99 → $0（Prime会员领取，兑换后永久保留）",
+   "what": "Amazon Luna 12月六款Prime PC游戏最后一款，12-29开放领取，给GOG兑换码而非Epic",
+   "why": "已有Prime才值；无Prime不值得为它开会员",
+   "how": "Amazon Luna领取页领码，立即到gog.com/redeem兑换并确认进GOG库",
+   "requirements": "须付费Amazon Prime会员；须免费GOG账号；Amazon未公布截止日",
+   "warning": "Prime为付费订阅会自动续费，无会员勿为单款游戏开通；未兑换的码可能过期，领完当天兑换",
+   "verified_label": "已点开来源核实（gamingroute同口径：12-29起、GOG码、无截止日）",
+   "category": "免费游戏",
+   "cat": "免费游戏",
+   "stars": 2,
+   "deadline_label": "12-29起可领，截止日未公布",
+   "expiry_text": "12-29起可领，截止日未公布",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": true,
+   "source_url": "https://play.clearroomguide.com/news/construction-simulator-3-prime-gog-december-29-2026",
+   "source_domain": "play.clearroomguide.com",
    "added_at": "2026-12-29",
    "deadline": null,
    "remain_h": null
@@ -458,7 +646,7 @@
    "source_domain": "discover.coursera.org",
    "added_at": "2026-12-29",
    "deadline": "2027-02-03T07:59:00+08:00",
-   "remain_h": 862.2822274019445
+   "remain_h": 850.523333763611
   },
   {
    "id": "dgb-gongyi-20261229",
@@ -533,6 +721,30 @@
    "remain_h": null
   },
   {
+   "id": "dwellfi-holiday-100k-20261229",
+   "name": "DwellFi 节日额度：100,000 credits（标称 $10,000 平台价值），12-31 前预约会议",
+   "value": "100,000 credits按$0.10/credit标称$10,000，发放后6个月有效",
+   "what": "基金运营AI平台节日促销，预约会议领额度",
+   "why": "金额标称大但场景极窄（基金运营），与现有业务不匹配",
+   "how": "dwellfi.ai/holiday在12-31 23:59 PT前预约会议（会议可在此后），审核后发放",
+   "requirements": "仅合格新业务prospect、每组织一份、须审核；不含实施/咨询服务",
+   "warning": "须真人开会且资格由对方裁量；平台价值为自定价，非现金",
+   "verified_label": "2026-12-29打开dwellfi.ai/holiday官方页，核到100,000 credits/$10,000标称、12-31前预约、6个月有效、无购买承诺、无自动订阅",
+   "category": "startup_credit",
+   "cat": "startup_credit",
+   "stars": 2,
+   "deadline_label": "2026-12-31 23:59 PT前预约",
+   "expiry_text": "截止 1月1日 · 剩2天",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "http://dwellfi.ai/holiday",
+   "source_domain": "dwellfi.ai",
+   "added_at": "2026-12-29",
+   "deadline": "2026-12-31T23:59:00-08:00",
+   "remain_h": 66.52333376361112
+  },
+  {
    "id": "eazydata-api-20261229",
    "name": "EazyData API公益站：注册送50额度（132个模型）",
    "value": "注册送50（美元显示），132个模型",
@@ -552,6 +764,30 @@
    "needs_card": false,
    "source_url": "https://github.com/ytzzjx/ytzzjx.github.io",
    "source_domain": "github.com",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
+  },
+  {
+   "id": "freeai-free-coding-agent-20261229",
+   "name": "FreeAI 免费编程 Agent + API：免绑卡、无每分钟/每日请求上限",
+   "value": "免费OpenAI兼容API+云沙箱编程Agent，官方称无请求上限",
+   "what": "连接GitHub仓库在云沙箱改代码跑测试开PR；API模型auto/coding:free",
+   "why": "能直接接进编程场景的免费工具，广告支撑",
+   "how": "用Cheaper Inference账号登录freeai.com，Settings/API建token或一键授权agent",
+   "requirements": "需Cheaper Inference账号登录；广告在聊天框上方",
+   "warning": "免费模型容量不足时自动切换模型；广告支撑，敏感代码慎入；token 在 /settings/api（值未另存，用时重建），站内聊天实测通",
+   "verified_label": "2026-12-29打开freeai.com官方首页，核到免费OpenAI兼容API、免绑卡、无per-minute/daily上限、登录不限请求",
+   "category": "free_tool",
+   "cat": "免费工具",
+   "stars": 4,
+   "deadline_label": "无公布截止",
+   "expiry_text": "无公布截止",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://www.freeai.com/",
+   "source_domain": "freeai.com",
    "added_at": "2026-12-29",
    "deadline": null,
    "remain_h": null
@@ -701,6 +937,30 @@
    "remain_h": null
   },
   {
+   "id": "higgsfield-arena-zero-50000-20261229",
+   "name": "Higgsfield Arena Zero Contest：$50,000现金只奖一部5–15分钟AI剧集（12-30开提交，2027-01-06截止）",
+   "value": "$50,000 现金 Grand Prix×1；3名Finalist各300,000积分、12名Honorable Mention各50,000积分",
+   "what": "12-30 22:00 UTC开放提交，2027-01-06 22:00 UTC截止",
+   "why": "现金全给一部、免费账号可进；但只剩约8天且须全程在Higgsfield Contest Project内生成",
+   "how": "官网建Contest Project生成全部画面，成片公开上传YouTube+Instagram并写指定声明，12-30后在比赛页提交两链接",
+   "requirements": "18岁+、Higgsfield账号（免费可）；16:9/21:9、MP4/MOV；生成消耗自备积分；提交后项目提示词全公开且不可撤回",
+   "warning": "竖屏不收；真人/品牌/国旗禁用；X帖曾写1-05与规则1-06冲突，以规则为准、建议1-05前交",
+   "verified_label": "已点开Higgsfield官方博客核实",
+   "category": "比赛奖金",
+   "cat": "比赛奖金",
+   "stars": 4,
+   "deadline_label": "2027-01-06 22:00 UTC 截止（12-30开放提交）",
+   "expiry_text": "截止 1月6日 · 剩7天",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://higgsfield.ai/blog/arena-zero-contest-win-for-an-original",
+   "source_domain": "higgsfield.ai",
+   "added_at": "2026-12-29",
+   "deadline": "2027-01-06",
+   "remain_h": 170.5400004302778
+  },
+  {
    "id": "indent-startups-10000-20261229",
    "name": "Indent 创业计划：批准送 $10,000 Indent Credits（编码 Agent）",
    "value": "$10,000 Indent Credits，批准当天到账",
@@ -746,7 +1006,7 @@
    "source_domain": "free-llm.com",
    "added_at": "2026-12-29",
    "deadline": "2027-01-08T23:59:00+00:00",
-   "remain_h": 262.28222740194445
+   "remain_h": 250.52333376361113
   },
   {
    "id": "jasper-gongyi-20261229",
@@ -794,7 +1054,31 @@
    "source_domain": "docs.lovable.dev",
    "added_at": "2026-12-29",
    "deadline": "2026-12-31T23:59:00+01:00",
-   "remain_h": 69.28222740194444
+   "remain_h": 57.52333376361111
+  },
+  {
+   "id": "make-startup-program-20261229",
+   "name": "Make 创业计划：Teams 免费最高 6 个月、近 50 万 credits（值 $1,200+），之后 3 个月半价",
+   "value": "最高6个月Teams+近500K credits，官方估值$1,200+；自筹档据申请表口径3个月/240K",
+   "what": "Make自动化平台创业计划，免费Teams含每月80K operations",
+   "why": "能接进现有自动化/运营工作流，公司邮箱+官网即可申请",
+   "how": "官网startup-program页填申请表，填公司邮箱、网站、投资人字段（无伙伴选自筹）",
+   "requirements": "融资≤$5M、公司邮箱+官网、新Make客户、不提供自动化代运营服务；近3个月付费客户不合资格",
+   "warning": "官方页未写绑卡要求，申请表分档（伙伴6个月/自筹3个月）以审核结果为准；免费期后转付费需留意 资格墙：官方要求填投资人/加速器名称，不编造，未申请",
+   "verified_label": "2026-12-29打开Make官方startup-program页，核到免费Teams最高6个月、近500K credits值$1,200+、之后3个月50% off及资格条件",
+   "category": "startup_credit",
+   "cat": "startup_credit",
+   "stars": 4,
+   "deadline_label": "无公布截止",
+   "expiry_text": "无公布截止",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://www.make.com/startup-program",
+   "source_domain": "make.com",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
   },
   {
    "id": "mapanim-2026-challenge-20261229",
@@ -818,7 +1102,7 @@
    "source_domain": "mapanim.com",
    "added_at": "2026-12-29",
    "deadline": "2027-01-15T23:59:00+08:00",
-   "remain_h": 422.28222740194445
+   "remain_h": 410.5233337636111
   },
   {
    "id": "ona-open-source-200-20261229",
@@ -845,6 +1129,30 @@
    "remain_h": null
   },
   {
+   "id": "oriane-free-10000-monthly-20261229",
+   "name": "Oriane 视频搜索 API 免费档：每月 10,000 credits，免绑卡",
+   "value": "每月10,000 credits，约166-5,000条视频/账号行",
+   "what": "视频/社媒账号搜索API+MCP，含CSV导出",
+   "why": "可接内容调研/竞品监测",
+   "how": "oriane.xyz/pricing选Free注册，API/MCP接入",
+   "requirements": "Free档最多50人；credits每月刷新不结转、不可加购",
+   "warning": "按行计费（2-60 credits/行），默认投影消耗快",
+   "verified_label": "2026-12-29打开oriane.xyz官方pricing页，核到Free $0 forever、免绑卡、每月10,000 credits含API/MCP",
+   "category": "free_tool",
+   "cat": "免费工具",
+   "stars": 3,
+   "deadline_label": "长期免费档",
+   "expiry_text": "长期免费档",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://www.oriane.xyz/pricing",
+   "source_domain": "oriane.xyz",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
+  },
+  {
    "id": "plamo3-translate-free-20261229",
    "name": "PLaMo 3 Translate API 免费期：53种语言翻译至2027-01-31",
    "value": "53种语言翻译API免费，约8万字符/分钟、200万字符/天，OpenAI兼容，数据不用于训练",
@@ -866,7 +1174,31 @@
    "source_domain": "aihot.news",
    "added_at": "2026-12-29",
    "deadline": "2027-01-31T23:59:00+08:00",
-   "remain_h": 806.2822274019445
+   "remain_h": 794.523333763611
+  },
+  {
+   "id": "sail-api-linuxdo-6-20261229",
+   "name": "SAIL API：LINUX DO登录送$3、回帖留用户名再送$3（合计$6站内额度）",
+   "value": "$6站内额度；元旦充值送5%为付费活动（12-30 00:00至2027-01-02 00:00）",
+   "what": "GPT/Codex、Claude、Gemini、DeepSeek等模型API中转，GPT/Codex分组0.05×起（站长口径）",
+   "why": "今天新帖续发昨日福利，零充$6可试",
+   "how": "首次用LINUX DO登录SAIL API领$3，在原帖留下SAIL API用户名核对后补$3；已领回帖赠额不重复",
+   "requirements": "LINUX DO账号；只留用户名，勿公开邮箱/API Key",
+   "warning": "中转站非官方，稳定性与倍率以站内为准；标题写3元正文写$3，以到账为准",
+   "verified_label": "2026-12-29点开LINUX DO原帖核实（05:19发帖）",
+   "category": "公益站/中转站",
+   "cat": "公益站/中转站",
+   "stars": 2,
+   "deadline_label": "赠额未公布截止日；充值送5%至2027-01-02 00:00",
+   "expiry_text": "赠额未公布截止日；充值送5%至2027-01-02 00:00",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://linux.do/t/topic/3448556",
+   "source_domain": "linux.do",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
   },
   {
    "id": "soleapi-20261229",
@@ -906,7 +1238,7 @@
    "cat": "便宜订阅",
    "stars": 3,
    "deadline_label": "2026-12-22至2027-01-11 10:00 GMT，须结束前付款",
-   "expiry_text": "截止 1月11日 · 剩13天",
+   "expiry_text": "截止 1月11日 · 剩12天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": true,
@@ -914,7 +1246,7 @@
    "source_domain": "synthesia.io",
    "added_at": "2026-12-29",
    "deadline": "2027-01-11T18:00:00+08:00",
-   "remain_h": 320.2988940686111
+   "remain_h": 308.54000043027776
   },
   {
    "id": "tokenforge-gongyi-20261229",
@@ -936,6 +1268,54 @@
    "needs_card": false,
    "source_url": "https://github.com/ytzzjx/ytzzjx.github.io",
    "source_domain": "github.com",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
+  },
+  {
+   "id": "weaviate-free-forever-20261229",
+   "name": "Weaviate 向量数据库 Free Forever：10 万对象/1GB内存，免绑卡",
+   "value": "$0/月托管向量库，含Embeddings 2,000次/天+Query Agent 1,000次/月",
+   "what": "托管AI向量数据库免费档",
+   "why": "RAG/语义搜索可用",
+   "how": "weaviate.io/pricing选Free Start free建库",
+   "requirements": "每用户1库、1 collection、最多3 tenants；无备份/HA，AWS 2区",
+   "warning": "best-effort可用性，不适合生产关键数据",
+   "verified_label": "2026-12-29打开weaviate.io官方pricing页，核到Free Forever $0、免绑卡、100,000 objects/1GB/10GB及嵌入与Query Agent额度",
+   "category": "free_tool",
+   "cat": "免费工具",
+   "stars": 3,
+   "deadline_label": "长期免费档",
+   "expiry_text": "长期免费档",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://weaviate.io/pricing",
+   "source_domain": "weaviate.io",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
+  },
+  {
+   "id": "help-ai-10-credit-20261229",
+   "name": "help.ai 新工作区送 $10（10,000 credits）：免绑卡、永不过期",
+   "value": "$10一次性，官方估约526次默认模型对话",
+   "what": "AI客服Agent平台，验证邮箱即到账",
+   "why": "可给站点试客服Agent",
+   "how": "注册后输入邮箱验证码，10,000 credits自动入工作区",
+   "requirements": "每人/每公司一次；无套餐限1个Agent/1个portal/1个邮箱域名",
+   "warning": "额度用完无套餐则AI暂停；自动充值需开套餐绑卡，默认关",
+   "verified_label": "2026-12-29打开help.ai官方changelog（Updated Dec 29, 2026），核到$10/10,000 credits、免绑卡、永不过期",
+   "category": "free_tool",
+   "cat": "免费工具",
+   "stars": 3,
+   "deadline_label": "无公布截止",
+   "expiry_text": "无公布截止",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://changelog.help.ai/changelog/free-credit-and-set-up",
+   "source_domain": "changelog.help.ai",
    "added_at": "2026-12-29",
    "deadline": null,
    "remain_h": null
@@ -989,6 +1369,30 @@
    "remain_h": null
   },
   {
+   "id": "kling-nadoupro-shorts-20261229",
+   "name": "可灵原创动画短番大赛（纳逗Pro赛场）：总奖池¥120万，纳逗组一等奖¥6万（2027-01-15截止）",
+   "value": "¥1,200,000 总奖池（可灵官方¥100万+纳逗Pro赛场¥20万）；纳逗组一等奖¥60,000×1、二等奖¥30,000×3、三等奖¥10,000×5，税前",
+   "what": "12-29新公布的Kling 4.5 Preview×纳逗Pro原创动画短番赛：2–10分钟、1080P以上、完整叙事原创动画，征集至2027-01-15",
+   "why": "与已收录OiiOii百万赛是不同赛场（纳逗Pro），可同一IP另做一集参赛；一等奖进可灵NEXTGEN百万扶持金评选",
+   "how": "活动页报名填问卷，作品上传纳逗Pro社区并公开画布、关联Kling 4.5 Preview生成节点；至少3个指定社媒平台发布并带话题#来可灵开番了、#纳逗Pro",
+   "requirements": "必须用Kling 4.5 Preview生成+纳逗Pro创作，附生成链路证据；首次公开发布原创；个人/团队≤5人；生成需自备积分",
+   "warning": "主办方获全球免费永久使用/改编权；奖金税前代扣个税；洗稿式投稿取消资格追回奖金 证据提醒：目前只有单家第三方转载源，报名/投入前先核官方公告",
+   "verified_label": "2026-12-29打开通晓集团转载页核到奖池/规格/时间；未找到纳逗Pro/可灵官方活动页直链，待官方源确认",
+   "category": "比赛奖金",
+   "cat": "比赛奖金",
+   "stars": 4,
+   "deadline_label": "2027-01-15 截止征集",
+   "expiry_text": "截止 1月15日 · 剩16天",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://www.tongxiaojituan.com/article/568.html",
+   "source_domain": "tongxiaojituan.com",
+   "added_at": "2026-12-29",
+   "deadline": "2027-01-15",
+   "remain_h": 386.54000043027776
+  },
+  {
    "id": "nia-hk-macau-talent-visa-20261229",
    "name": "往来港澳人才签注全国实施：6类人才可申5/3/1年多次签注",
    "value": "5年/3年/1年多次往来港澳人才签注，每次停留不超30天，香港澳门可单独或同时申请",
@@ -1037,6 +1441,30 @@
    "remain_h": null
   },
   {
+   "id": "infistar-linuxdo-10yuan-20261229",
+   "name": "无限星河AI Infistar：LINUX DO专属注册送¥5、回帖留ID再送¥5（零充合计¥10）",
+   "value": "零充¥10站内余额；首充后签到月领¥12等为付费解锁，不计入免费",
+   "what": "多模型API聚合平台，200+文本/图像/视频模型，人民币计价",
+   "why": "今天LINUX DO新帖，零充可领¥10，适合试用旗舰模型线路",
+   "how": "经LINUX DO专属入口注册自动到账¥5（基础¥1+L站加送¥4），在原帖回复站内数字ID再补¥5；签到¥12/月须任意金额首充才解锁",
+   "requirements": "LINUX DO用户；单人单号限领一次",
+   "warning": "中转站非官方，渠道与倍率以站内为准；专属入口含推广参数，介意者勿用；首充赠额属付费活动",
+   "verified_label": "2026-12-29点开LINUX DO原帖核实（06:22发帖）",
+   "category": "公益站/中转站",
+   "cat": "公益站/中转站",
+   "stars": 2,
+   "deadline_label": "原帖未公布截止日",
+   "expiry_text": "原帖未公布截止日",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": false,
+   "source_url": "https://linux.do/t/topic/3448913/1",
+   "source_domain": "linux.do",
+   "added_at": "2026-12-29",
+   "deadline": null,
+   "remain_h": null
+  },
+  {
    "id": "hangzhou-yanyi-voucher-20261229",
    "name": "杭州演艺消费券：购票5折单笔最高减¥500，票根再领联动券（首期至2027-02-21）",
    "value": "总额¥300万分四期；演艺满减5折单笔最高减¥500；住宿联动7折起最高减¥300；景区门票5折",
@@ -1058,7 +1486,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-29",
    "deadline": "2027-02-21T23:59:00+08:00",
-   "remain_h": 1310.2822274019445
+   "remain_h": 1298.5233337636112
   },
   {
    "id": "yutou-api-20261229",
@@ -1106,7 +1534,7 @@
    "source_domain": "modelscope.cn",
    "added_at": "2026-12-29",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "alphacode-phase2-20261228",
@@ -1194,7 +1622,7 @@
    "cat": "游戏",
    "stars": 2,
    "deadline_label": "2027-01-02 03:03 UTC截止（北京时间01-02 11:03）",
-   "expiry_text": "截止 1月2日 · 剩4天",
+   "expiry_text": "截止 1月2日 · 剩3天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -1202,7 +1630,7 @@
    "source_domain": "GameRant.com",
    "added_at": "2026-12-28",
    "deadline": "2027-01-02T11:03:00+08:00",
-   "remain_h": 97.34889406861112
+   "remain_h": 85.59000043027777
   },
   {
    "id": "epochal-oss-1000-20261228",
@@ -1346,7 +1774,7 @@
    "source_domain": "genfeeds.com",
    "added_at": "2026-12-28",
    "deadline": "2027-01-15T23:59:00+08:00",
-   "remain_h": 422.28222740194445
+   "remain_h": 410.5233337636111
   },
   {
    "id": "openai-codex-christmas-reset3-20261227",
@@ -1394,7 +1822,7 @@
    "source_domain": "reelflix.app",
    "added_at": "2026-12-28",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "runta-50-trial-20261228",
@@ -1466,7 +1894,7 @@
    "source_domain": "itch.io",
    "added_at": "2026-12-28",
    "deadline": "2027-01-04T23:59:00+08:00",
-   "remain_h": 158.28222740194443
+   "remain_h": 146.52333376361113
   },
   {
    "id": "xoras-register-5-20261228",
@@ -1538,7 +1966,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-28",
    "deadline": "2027-01-10T23:59:00+08:00",
-   "remain_h": 302.28222740194445
+   "remain_h": 290.5233337636111
   },
   {
    "id": "dji-skypixel-12th-20261228",
@@ -1562,7 +1990,7 @@
    "source_domain": "cn.chinadaily.com.cn",
    "added_at": "2026-12-28",
    "deadline": "2027-04-16T23:59:00+08:00",
-   "remain_h": 2606.2822274019445
+   "remain_h": 2594.523333763611
   },
   {
    "id": "hongguo-wanxiang-ai-drama-20261225",
@@ -1586,7 +2014,7 @@
    "source_domain": "tongxiaojituan.com",
    "added_at": "2026-12-28",
    "deadline": "2027-02-28T23:59:00+08:00",
-   "remain_h": 1478.2822274019445
+   "remain_h": 1466.5233337636112
   },
   {
    "id": "tencent-workbuddy-contest-20270222",
@@ -1610,7 +2038,7 @@
    "source_domain": "tech.cnr.cn",
    "added_at": "2026-12-28",
    "deadline": "2027-02-22T23:59:00+08:00",
-   "remain_h": 1334.2822274019445
+   "remain_h": 1322.5233337636112
   },
   {
    "id": "guiyang-yingxin-consumption-20261225",
@@ -1634,7 +2062,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-28",
    "deadline": "2027-02-28T23:59:00+08:00",
-   "remain_h": 1478.2822274019445
+   "remain_h": 1466.5233337636112
   },
   {
    "id": "yuyu-api-3yuan-20261228",
@@ -1682,7 +2110,7 @@
    "source_domain": "botkeep.cloud",
    "added_at": "2026-12-27",
    "deadline": "2027-01-01T23:59:00+01:00",
-   "remain_h": 93.28222740194445
+   "remain_h": 81.5233337636111
   },
   {
    "id": "citerocket-1000-free-credits-20261227",
@@ -1730,7 +2158,7 @@
    "source_domain": "fish.audio",
    "added_at": "2026-12-27",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "free-ai-startup-grant-20261227",
@@ -1994,7 +2422,7 @@
    "source_domain": "itch.io",
    "added_at": "2026-12-27",
    "deadline": "2026-12-31T15:00:00+00:00",
-   "remain_h": 61.298894068611105
+   "remain_h": 49.54000043027778
   },
   {
    "id": "spotify-family-philippines-279php",
@@ -2066,7 +2494,7 @@
    "source_domain": "lowendspirit.com",
    "added_at": "2026-12-27",
    "deadline": "2027-01-31T23:59:00+00:00",
-   "remain_h": 814.2822274019445
+   "remain_h": 802.523333763611
   },
   {
    "id": "zapier-december-pro-trial-20261231",
@@ -2090,7 +2518,7 @@
    "source_domain": "help.zapier.com",
    "added_at": "2026-12-27",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "shanghai-jingan-voucher-20261227",
@@ -2114,7 +2542,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-27",
    "deadline": "2027-01-04T23:59:00+08:00",
-   "remain_h": 158.28222740194443
+   "remain_h": 146.52333376361113
   },
   {
    "id": "beijing-dongcheng-xicheng-voucher-20261227",
@@ -2138,7 +2566,7 @@
    "source_domain": "bjnews.com.cn",
    "added_at": "2026-12-27",
    "deadline": "2027-02-21T23:59:00+08:00",
-   "remain_h": 1310.2822274019445
+   "remain_h": 1298.5233337636112
   },
   {
    "id": "xiaohongshu-dots-api-free-20261227",
@@ -2186,7 +2614,7 @@
    "source_domain": "zhuozi.gov.cn",
    "added_at": "2026-12-27",
    "deadline": "2026-12-31T23:59:59+08:00",
-   "remain_h": 62.29861629083333
+   "remain_h": 50.539722652500004
   },
   {
    "id": "qingdao-winter-retail-voucher-20270213",
@@ -2210,7 +2638,7 @@
    "source_domain": "163.com",
    "added_at": "2026-12-27",
    "deadline": "2027-02-13T23:59:59+08:00",
-   "remain_h": 1118.2986162908335
+   "remain_h": 1106.5397226525
   },
   {
    "id": "aetherhub-free-gpu-gateway",
@@ -2378,7 +2806,7 @@
    "source_domain": "luma.com",
    "added_at": "2026-12-26",
    "deadline": "2027-01-30T15:30:00-05:00",
-   "remain_h": 786.7988940686112
+   "remain_h": 775.0400004302777
   },
   {
    "id": "claude-sheets-whiteboards-free",
@@ -2426,7 +2854,7 @@
    "source_domain": "that.promo",
    "added_at": "2026-12-26",
    "deadline": "2027-01-15T23:59:00+08:00",
-   "remain_h": 422.28222740194445
+   "remain_h": 410.5233337636111
   },
   {
    "id": "cosmohacks-2026-devpost",
@@ -2442,7 +2870,7 @@
    "cat": "比赛奖金",
    "stars": 2,
    "deadline_label": "2027-01-18 截止",
-   "expiry_text": "截止 1月18日 · 剩20天",
+   "expiry_text": "截止 1月18日 · 剩19天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -2450,7 +2878,7 @@
    "source_domain": "cosmohacks.devpost.com",
    "added_at": "2026-12-26",
    "deadline": "2027-01-18T16:00:00+08:00",
-   "remain_h": 486.2988940686111
+   "remain_h": 474.54000043027776
   },
   {
    "id": "gpt-live-12-quip-free",
@@ -2546,7 +2974,7 @@
    "source_domain": "120hertz.com",
    "added_at": "2026-12-26",
    "deadline": "2027-01-04T23:59:00+08:00",
-   "remain_h": 158.28222740194443
+   "remain_h": 146.52333376361113
   },
   {
    "id": "hatchet-cloud-free-runs",
@@ -2634,7 +3062,7 @@
    "cat": "AI 额度",
    "stars": 4,
    "deadline_label": "2027-01-02 PT 截止（北京时间 01-03 15:59）",
-   "expiry_text": "截止 1月3日 · 剩5天",
+   "expiry_text": "截止 1月3日 · 剩4天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": true,
@@ -2642,7 +3070,7 @@
    "source_domain": "allagent.wiki",
    "added_at": "2026-12-26",
    "deadline": "2027-01-03T15:59:00+08:00",
-   "remain_h": 126.28222740194445
+   "remain_h": 114.5233337636111
   },
   {
    "id": "socialscrape-100-free-credits",
@@ -2738,7 +3166,7 @@
    "source_domain": "news.qq.com",
    "added_at": "2026-12-26",
    "deadline": "2027-01-10T23:59:00+08:00",
-   "remain_h": 302.28222740194445
+   "remain_h": 290.5233337636111
   },
   {
    "id": "shanghai-jingan-voucher-20261226",
@@ -2762,7 +3190,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-26",
    "deadline": "2027-01-04T23:59:00+08:00",
-   "remain_h": 158.28222740194443
+   "remain_h": 146.52333376361113
   },
   {
    "id": "yunshanfu-winter-travel-lottery-20270331",
@@ -2786,7 +3214,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-26",
    "deadline": "2027-03-31T23:59:00+08:00",
-   "remain_h": 2222.2822274019445
+   "remain_h": 2210.523333763611
   },
   {
    "id": "qianwen-office-desktop-30d",
@@ -2834,7 +3262,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-26",
    "deadline": "2027-01-10T23:59:00+08:00",
-   "remain_h": 302.28222740194445
+   "remain_h": 290.5233337636111
   },
   {
    "id": "henan-dining-voucher-20261226",
@@ -2858,7 +3286,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-26",
    "deadline": "2027-01-03T23:59:00+08:00",
-   "remain_h": 134.28222740194445
+   "remain_h": 122.5233337636111
   },
   {
    "id": "ai-kungfu-shortfilm-20270214",
@@ -2882,7 +3310,7 @@
    "source_domain": "aitop100.cn",
    "added_at": "2026-12-26",
    "deadline": "2027-02-14T23:59:00+08:00",
-   "remain_h": 1142.2822274019445
+   "remain_h": 1130.5233337636112
   },
   {
    "id": "tongren-ai-opc-compute-subsidy-2026",
@@ -2922,7 +3350,7 @@
    "cat": "比赛奖金",
    "stars": 3,
    "deadline_label": "2027-01-14 00:45 ET 截止（北京时间 13:45）",
-   "expiry_text": "截止 1月14日 · 剩16天",
+   "expiry_text": "截止 1月14日 · 剩15天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -2930,7 +3358,7 @@
    "source_domain": "12-days-of-ai.devpost.com",
    "added_at": "2026-12-25",
    "deadline": "2027-01-14T13:45:00+08:00",
-   "remain_h": 388.0488940686111
+   "remain_h": 376.29000043027776
   },
   {
    "id": "antigravity-holiday-reset-20261225",
@@ -2970,7 +3398,7 @@
    "cat": "AI 额度",
    "stars": 3,
    "deadline_label": "2027-01-08 23:59 PT 截止",
-   "expiry_text": "截止 1月9日 · 剩11天",
+   "expiry_text": "截止 1月9日 · 剩10天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": true,
@@ -2978,7 +3406,7 @@
    "source_domain": "support.claude.com",
    "added_at": "2026-12-25",
    "deadline": "2027-01-09T15:59:00+08:00",
-   "remain_h": 270.28222740194445
+   "remain_h": 258.5233337636111
   },
   {
    "id": "claude-sonnet-56-free-default",
@@ -3026,7 +3454,7 @@
    "source_domain": "devin.ai",
    "added_at": "2026-12-25",
    "deadline": "2027-01-03T23:59:00+08:00",
-   "remain_h": 134.28222740194445
+   "remain_h": 122.5233337636111
   },
   {
    "id": "elevenlabs-students-creator-3mo",
@@ -3122,7 +3550,7 @@
    "source_domain": "jidan.si",
    "added_at": "2026-12-25",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "nebius-ai-builder-hackathon-2026",
@@ -3146,7 +3574,7 @@
    "source_domain": "nebiusaibuilderhackathon.devpost.com",
    "added_at": "2026-12-25",
    "deadline": "2027-03-11T15:00:00-05:00",
-   "remain_h": 1746.2988940686112
+   "remain_h": 1734.5400004302778
   },
   {
    "id": "perfloop-100-free-budget",
@@ -3210,7 +3638,7 @@
    "cat": "云与开发",
    "stars": 2,
    "deadline_label": "2027-01-02 23:59 PT 前兑换",
-   "expiry_text": "截止 1月3日 · 剩5天",
+   "expiry_text": "截止 1月3日 · 剩4天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": true,
@@ -3218,7 +3646,7 @@
    "source_domain": "render.com",
    "added_at": "2026-12-25",
    "deadline": "2027-01-02T23:59:00-08:00",
-   "remain_h": 126.28222740194445
+   "remain_h": 114.5233337636111
   },
   {
    "id": "savemonery-noa-register-2usd",
@@ -3290,7 +3718,7 @@
    "source_domain": "keepfreegames.com",
    "added_at": "2026-12-25",
    "deadline": "2027-01-05T02:00:00+08:00",
-   "remain_h": 160.2988940686111
+   "remain_h": 148.5400004302778
   },
   {
    "id": "sufy-free-2usd-api",
@@ -3410,7 +3838,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-25",
    "deadline": "2027-01-21T23:59:59+08:00",
-   "remain_h": 566.2986162908334
+   "remain_h": 554.5397226525
   },
   {
    "id": "jilin-yunshanfu-voucher-20261225",
@@ -3434,7 +3862,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-25",
    "deadline": "2026-12-31T22:00:00+08:00",
-   "remain_h": 60.298894068611105
+   "remain_h": 48.54000043027778
   },
   {
    "id": "guangzhou-huangpu-housekeeping-voucher-20261225",
@@ -3459,30 +3887,6 @@
    "added_at": "2026-12-25",
    "deadline": null,
    "remain_h": null
-  },
-  {
-   "id": "hengyang-wenlv-voucher-20261225",
-   "name": "衡阳百万文旅消费券：首批 12-25 18:00 已投放，第二批 12-31 10:00（云闪付领）",
-   "value": "衡阳市统筹 100 万元市级文旅发展专项资金分批投放，单券面额原文未公布",
-   "what": "2026 年湖南省文旅冬季消费季 12-25 在衡阳启动，衡阳发放百万文旅消费券，覆盖景区游览、文旅住宿、特色餐饮、非遗文创，政府补贴+商家让利+平台赋能",
-   "why": "今天刚投放首批、第二批 12-31 还有一轮，去衡阳/南岳方向可用；面额与商户名单待正式发布，价值待确认",
-   "how": "通过云闪付 APP 领取，首批 12-25 18:00、第二批 12-31 10:00 投放；具体适用商户及使用规则以正式发布信息为准",
-   "requirements": "云闪付 APP；适用商户与规则以正式发布为准（原文未公布面额与定位要求）",
-   "warning": "单券面额、商户名单、使用规则原文均未公布，以云闪付活动页正式发布为准；地域限定衡阳消费场景",
-   "verified_label": "已点开来源核实（凤凰网转红网，12-24 发布）",
-   "category": "travel",
-   "cat": "出行旅游",
-   "stars": 3,
-   "deadline_label": "第二批 12-31 10:00 投放（用券截止原文未公布）",
-   "expiry_text": "截止 12月31日 · 剩2天",
-   "expiry_cls": "",
-   "expiring": false,
-   "needs_card": false,
-   "source_url": "https://news.ifeng.com/c/8z8bHNoNMOr",
-   "source_domain": "news.ifeng.com",
-   "added_at": "2026-12-25",
-   "deadline": "2026-12-31T10:00:00+08:00",
-   "remain_h": 48.298894068611105
   },
   {
    "id": "dazhou-coupons-20261225",
@@ -3530,7 +3934,7 @@
    "source_domain": "alibabacloud.com",
    "added_at": "2026-12-25",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "stellaisle-juxing-newuser-5usd",
@@ -3554,7 +3958,7 @@
    "source_domain": "token.stellaisle.com",
    "added_at": "2026-12-25",
    "deadline": "2027-01-03T00:00:00+08:00",
-   "remain_h": 110.29889406861112
+   "remain_h": 98.54000043027777
   },
   {
    "id": "a6api-20m-token",
@@ -3594,7 +3998,7 @@
    "cat": "比赛奖金",
    "stars": 3,
    "deadline_label": "最终提交 2027-03-05（GMT-5）；30000 积分须 2027-02-20 前申请",
-   "expiry_text": "截止 3月6日 · 剩67天",
+   "expiry_text": "截止 3月6日 · 剩66天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -3602,7 +4006,7 @@
    "source_domain": "oneclub.org",
    "added_at": "2026-12-24",
    "deadline": "2027-03-06T12:59:00+08:00",
-   "remain_h": 1611.2822274019445
+   "remain_h": 1599.5233337636112
   },
   {
    "id": "ardor-cloud-free-astra",
@@ -3986,7 +4390,7 @@
    "source_domain": "news.qq.com",
    "added_at": "2026-12-24",
    "deadline": "2027-01-31T23:59:00+08:00",
-   "remain_h": 806.2822274019445
+   "remain_h": 794.523333763611
   },
   {
    "id": "zerolimitai-7day-key",
@@ -4130,7 +4534,7 @@
    "source_domain": "allagent.wiki",
    "added_at": "2026-12-24",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "muyuan-gongyi",
@@ -4290,7 +4694,7 @@
    "cat": "比赛奖金",
    "stars": 2,
    "deadline_label": "2027-01-01 15:59 北京时间截止",
-   "expiry_text": "截止 1月1日 · 剩3天",
+   "expiry_text": "截止 1月1日 · 剩2天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -4298,7 +4702,7 @@
    "source_domain": "info.akool.com",
    "added_at": "2026-12-23",
    "deadline": "2027-01-01T15:59:00+08:00",
-   "remain_h": 78.28222740194445
+   "remain_h": 66.52333376361112
   },
   {
    "id": "chatanywhere-free-key",
@@ -4338,7 +4742,7 @@
    "cat": "便宜订阅",
    "stars": 2,
    "deadline_label": "2026-12-31 23:59 PT 截止",
-   "expiry_text": "截止 1月1日 · 剩3天",
+   "expiry_text": "截止 1月1日 · 剩2天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": true,
@@ -4346,7 +4750,7 @@
    "source_domain": "creatify.AI",
    "added_at": "2026-12-23",
    "deadline": "2026-12-31T23:59:00-08:00",
-   "remain_h": 78.28222740194445
+   "remain_h": 66.52333376361112
   },
   {
    "id": "epic-extra-free-games-202612",
@@ -4370,7 +4774,7 @@
    "source_domain": "freegg.gg",
    "added_at": "2026-12-23",
    "deadline": "2027-01-08T19:28:00-06:00",
-   "remain_h": 263.76556073527775
+   "remain_h": 252.00666709694445
   },
   {
    "id": "gainflow-free-tier",
@@ -4634,7 +5038,7 @@
    "source_domain": "baipiao.org",
    "added_at": "2026-12-23",
    "deadline": "2027-01-02T01:00:00+08:00",
-   "remain_h": 87.29889406861112
+   "remain_h": 75.54000043027777
   },
   {
    "id": "trae-cn-free-credits",
@@ -4722,7 +5126,7 @@
    "cat": "比赛奖金",
    "stars": 2,
    "deadline_label": "2027-01-15 15:59 报名截止",
-   "expiry_text": "截止 1月15日 · 剩17天",
+   "expiry_text": "截止 1月15日 · 剩16天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -4730,7 +5134,7 @@
    "source_domain": "modelscope.cn",
    "added_at": "2026-12-23",
    "deadline": "2027-01-15T15:59:00+08:00",
-   "remain_h": 414.28222740194445
+   "remain_h": 402.5233337636111
   },
   {
    "id": "cheapcodex-gongyizhan",
@@ -4922,7 +5326,7 @@
    "source_domain": "rsj.guiyang.gov.cn",
    "added_at": "2026-12-23",
    "deadline": "2027-01-20T23:59:00+08:00",
-   "remain_h": 542.2822274019444
+   "remain_h": 530.523333763611
   },
   {
    "id": "fliggy-zhima800",
@@ -4962,7 +5366,7 @@
    "cat": "比赛奖金",
    "stars": 1,
    "deadline_label": "2027-02-20 15:59 报名截止",
-   "expiry_text": "截止 2月20日 · 剩53天",
+   "expiry_text": "截止 2月20日 · 剩52天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -4970,7 +5374,7 @@
    "source_domain": "modelscope.cn",
    "added_at": "2026-12-23",
    "deadline": "2027-02-20T15:59:00+08:00",
-   "remain_h": 1278.2822274019445
+   "remain_h": 1266.5233337636112
   },
   {
    "id": "aethercomputee-free",
@@ -5114,7 +5518,7 @@
    "source_domain": "support.claude.com",
    "added_at": "2026-12-22",
    "deadline": "2027-01-04T08:00:00+08:00",
-   "remain_h": 142.2988940686111
+   "remain_h": 130.5400004302778
   },
   {
    "id": "contextual-ai-25",
@@ -5354,7 +5758,7 @@
    "source_domain": "sohu.com",
    "added_at": "2026-12-22",
    "deadline": "2027-01-07T23:59:00+08:00",
-   "remain_h": 230.28222740194443
+   "remain_h": 218.52333376361113
   },
   {
    "id": "nexconn-chat-growth-credit",
@@ -5378,7 +5782,7 @@
    "source_domain": "nexconn.ai",
    "added_at": "2026-12-22",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "openhands-micro1-100",
@@ -5426,7 +5830,7 @@
    "source_domain": "github.com",
    "added_at": "2026-12-22",
    "deadline": "2027-03-31T23:59:00+00:00",
-   "remain_h": 2230.2822274019445
+   "remain_h": 2218.523333763611
   },
   {
    "id": "tinyfish-students-35",
@@ -5594,7 +5998,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-22",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "miit-mingshi-youke-80",
@@ -5666,7 +6070,7 @@
    "source_domain": "finance.sina.cn",
    "added_at": "2026-12-22",
    "deadline": "2027-01-05T23:59:00+08:00",
-   "remain_h": 182.28222740194443
+   "remain_h": 170.52333376361113
   },
   {
    "id": "tianchi-cadplus-2027",
@@ -5690,7 +6094,7 @@
    "source_domain": "iaie.tongji.edu.cn",
    "added_at": "2026-12-22",
    "deadline": "2027-02-15T23:59:00+08:00",
-   "remain_h": 1166.2822274019445
+   "remain_h": 1154.5233337636112
   },
   {
    "id": "huanglongdao-qianwen-year",
@@ -5786,7 +6190,7 @@
    "source_domain": "finance.sina.com.cn",
    "added_at": "2026-12-21",
    "deadline": "2027-01-14T23:59:00+08:00",
-   "remain_h": 398.28222740194445
+   "remain_h": 386.5233337636111
   },
   {
    "id": "bithut-free-hosting",
@@ -6026,7 +6430,7 @@
    "source_domain": "offers.hubspot.com",
    "added_at": "2026-12-21",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "megaseek-100m-daily",
@@ -6506,7 +6910,7 @@
    "source_domain": "clod.io",
    "added_at": "2026-12-20",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "claude-nonprofits-discount",
@@ -6546,7 +6950,7 @@
    "cat": "便宜订阅",
    "stars": 4,
    "deadline_label": "2026-12-31 23:59 PT 前兑换（北京时间 2027-01-01 15:59）",
-   "expiry_text": "截止 1月1日 · 剩3天",
+   "expiry_text": "截止 1月1日 · 剩2天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": true,
@@ -6554,7 +6958,7 @@
    "source_domain": "coursera.org",
    "added_at": "2026-12-20",
    "deadline": "2027-01-01T15:59:00+08:00",
-   "remain_h": 78.28222740194445
+   "remain_h": 66.52333376361112
   },
   {
    "id": "dashanai-gongyizhan",
@@ -6746,7 +7150,7 @@
    "source_domain": "maxlayer.cloud",
    "added_at": "2026-12-20",
    "deadline": "2027-01-01T23:59:00+08:00",
-   "remain_h": 86.28222740194445
+   "remain_h": 74.5233337636111
   },
   {
    "id": "meshy-promo-student",
@@ -6770,7 +7174,7 @@
    "source_domain": "meshy.ai",
    "added_at": "2026-12-20",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "munito-free-tier",
@@ -6962,7 +7366,7 @@
    "source_domain": "163.com",
    "added_at": "2026-12-20",
    "deadline": "2027-01-31T23:59:00+08:00",
-   "remain_h": 806.2822274019445
+   "remain_h": 794.523333763611
   },
   {
    "id": "fukediguo-gongyizhan",
@@ -7202,7 +7606,7 @@
    "source_domain": "jidan.si",
    "added_at": "2026-12-19",
    "deadline": "2027-01-03T02:00:00+08:00",
-   "remain_h": 112.29889406861112
+   "remain_h": 100.54000043027777
   },
   {
    "id": "cline-free-models",
@@ -7394,7 +7798,7 @@
    "source_domain": "matrix.mzsjai.com",
    "added_at": "2026-12-19",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "openai-researcher-access",
@@ -7682,7 +8086,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "2026-12-19",
    "deadline": "2027-02-28T23:59:00+08:00",
-   "remain_h": 1478.2822274019445
+   "remain_h": 1466.5233337636112
   },
   {
    "id": "longcat-26-flash-preview-daily",
@@ -7754,7 +8158,7 @@
    "source_domain": "modelscope.cn",
    "added_at": "2026-12-19",
    "deadline": "2027-01-12T23:59:00+08:00",
-   "remain_h": 350.28222740194445
+   "remain_h": 338.5233337636111
   },
   {
    "id": "aws-amplify-your-ideas-2027",
@@ -7770,7 +8174,7 @@
    "cat": "比赛奖金",
    "stars": 4,
    "deadline_label": "2027-01-15 23:59 PT（北京时间 2027-01-16 15:59）截止",
-   "expiry_text": "截止 1月16日 · 剩18天",
+   "expiry_text": "截止 1月16日 · 剩17天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": true,
@@ -7778,7 +8182,7 @@
    "source_domain": "builder.aws.com",
    "added_at": "2026-12-18",
    "deadline": "2027-01-16T15:59:00+08:00",
-   "remain_h": 438.28222740194445
+   "remain_h": 426.5233337636111
   },
   {
    "id": "chatgpt-business-plugin-oracle-50",
@@ -7850,7 +8254,7 @@
    "source_domain": "saastrials.com",
    "added_at": "2026-12-18",
    "deadline": "2028-07-30T23:59:00+08:00",
-   "remain_h": 13910.282227401944
+   "remain_h": 13898.523333763611
   },
   {
    "id": "codex-relay-10",
@@ -7898,7 +8302,7 @@
    "source_domain": "gate.com",
    "added_at": "2026-12-18",
    "deadline": "2027-01-03T23:00:00+08:00",
-   "remain_h": 133.2988940686111
+   "remain_h": 121.54000043027777
   },
   {
    "id": "honeyhive-developer-free",
@@ -7995,30 +8399,6 @@
    "added_at": "2026-12-18",
    "deadline": null,
    "remain_h": null
-  },
-  {
-   "id": "openart-holiday-sale-2026",
-   "name": "OpenArt Holiday Sale：年付最高 37% off，Pro 年付 $36/月",
-   "value": "Starter 年付 $13/月（约 ¥87）；Plus 年付 $26/月（约 ¥174，含商用权）；Pro 年付 $36/月（约 ¥241，一次付约 $432≈¥2,894，月付 $56≈¥375，省 $235/年）；Wonder 年付 $151/月（约 ¥1,012）。Pro/Wonder 另送 Holiday Gift 免费生成次数；新账号 40 点试用、7 天有效",
-   "what": "AI 图像/视频生成订阅节日促销",
-   "why": "",
-   "how": "官网定价页选年付",
-   "requirements": "付费订阅；折扣只限首个计费期（年付首年）",
-   "warning": "首年后自动按标准价续费（Pro $56/月），取消须在续费日前至少 5 天；额度不结转；退款极严（已生成不退）；免费 40 点不可商用",
-   "verified_label": "已核实（官方定价页亲开，查询日 2026-12-18；促销开始日未读到）",
-   "category": "cheap_sub",
-   "cat": "便宜订阅",
-   "stars": 2,
-   "deadline_label": "Holiday Sale 至 2026-12-31 23:59 PT（查询日 2026-12-18）",
-   "expiry_text": "截止 12月31日 · 剩2天",
-   "expiry_cls": "",
-   "expiring": false,
-   "needs_card": true,
-   "source_url": "https://openart.ai/pricing",
-   "source_domain": "openart.ai",
-   "added_at": "2026-12-18",
-   "deadline": "2026-12-31T15:59:00+08:00",
-   "remain_h": 54.28222740194444
   },
   {
    "id": "otter-head-start-2027",
@@ -8234,7 +8614,7 @@
    "source_domain": "tech.ifeng.com",
    "added_at": "2026-12-18",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "ndrc-private-scenario-2026",
@@ -8306,7 +8686,7 @@
    "source_domain": "cyberport.hk",
    "added_at": "2026-12-18",
    "deadline": "2027-01-03T23:59:00+08:00",
-   "remain_h": 134.28222740194445
+   "remain_h": 122.5233337636111
   },
   {
    "id": "wenxian-yam-font",
@@ -8522,7 +8902,7 @@
    "source_domain": "aipromonow.com",
    "added_at": "2026-12-17",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "fastaitoken-gongyizhan",
@@ -8618,7 +8998,7 @@
    "source_domain": "saastrials.com",
    "added_at": "2026-12-17",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "google-vids-25-free-videos-20270131",
@@ -8642,7 +9022,7 @@
    "source_domain": "blog.google",
    "added_at": "2026-12-17",
    "deadline": "2027-01-31T23:59:00+08:00",
-   "remain_h": 806.2822274019445
+   "remain_h": 794.523333763611
   },
   {
    "id": "huanapi-gongyizhan",
@@ -8810,7 +9190,7 @@
    "source_domain": "piclumen.com",
    "added_at": "2026-12-17",
    "deadline": "2027-01-04T07:59:00+08:00",
-   "remain_h": 142.28222740194445
+   "remain_h": 130.5233337636111
   },
   {
    "id": "runcomputer-ds-free",
@@ -9122,7 +9502,7 @@
    "source_domain": "finance.sina.cn",
    "added_at": "2026-12-17",
    "deadline": "2030-12-31T23:59:00+08:00",
-   "remain_h": 35126.28222740194
+   "remain_h": 35114.52333376361
   },
   {
    "id": "shaanxi-wenlv-coupon",
@@ -9146,7 +9526,7 @@
    "source_domain": "163.com",
    "added_at": "2026-12-17",
    "deadline": "2027-02-25T23:59:00+08:00",
-   "remain_h": 1406.2822274019445
+   "remain_h": 1394.5233337636112
   },
   {
    "id": "modelbest-newuser-100pts",
@@ -9410,7 +9790,7 @@
    "source_domain": "langchain.com",
    "added_at": "2026-12-16",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "lindy-50-credits",
@@ -9458,7 +9838,7 @@
    "source_domain": "machineage.devpost.com",
    "added_at": "2026-12-16",
    "deadline": "2027-03-31T17:00:00-04:00",
-   "remain_h": 2227.2988940686114
+   "remain_h": 2215.540000430278
   },
   {
    "id": "massivetokens-15",
@@ -9626,7 +10006,7 @@
    "source_domain": "perplexity.ai",
    "added_at": "2026-12-16",
    "deadline": "2027-03-31T23:59:00+08:00",
-   "remain_h": 2222.2822274019445
+   "remain_h": 2210.523333763611
   },
   {
    "id": "perplexity-rtx-spark-2mo",
@@ -9650,7 +10030,7 @@
    "source_domain": "perplexity.ai",
    "added_at": "2026-12-16",
    "deadline": "2027-03-31T23:59:00+08:00",
-   "remain_h": 2222.2822274019445
+   "remain_h": 2210.523333763611
   },
   {
    "id": "perplexity-annual-credits-bonus",
@@ -9749,30 +10129,6 @@
    "remain_h": null
   },
   {
-   "id": "replit-pro-2mo-free",
-   "name": "Replit Pro 免费 2 个月（公司邮箱注册，约 $200）",
-   "value": "2 个月 Pro，约 $200",
-   "what": "新用户用合格公司域名邮箱注册并验证，得 2 个月 Replit Pro（15 builders、10 并行 Agent 任务、Workspace credits 池化结转），Pro 标价 $100/月",
-   "why": "能接场景的免费工具（建站/Agent 开发），凭公司邮箱资产可领",
-   "how": "官网活动页 Claim",
-   "requirements": "合格公司域名邮箱（Replit 自行判定，个人邮箱不合格）；已有付费订阅账号不合格；每人限 1 次；不绑卡",
-   "warning": "Unable to activate offer；官方条款写 eligible company domain as determined by Replit，域名是否合格由 Replit 判定；官网未写 2 个月后如何处理；不绑卡，无自动续费风险",
-   "verified_label": "已核实（2026-12-16 直开官网活动页，条款原文确认）；账号为 Free",
-   "category": "saas",
-   "cat": "SaaS 工具",
-   "stars": 4,
-   "deadline_label": "2026-12-31 23:59 PST 截止（北京时间 2027-01-01 15:59）",
-   "expiry_text": "截止 12月31日 · 剩2天",
-   "expiry_cls": "",
-   "expiring": false,
-   "needs_card": false,
-   "source_url": "https://replit.com/holiday-promo-2026",
-   "source_domain": "replit.com",
-   "added_at": "2026-12-16",
-   "deadline": "2026-12-31T15:59:00+08:00",
-   "remain_h": 54.28222740194444
-  },
-  {
    "id": "runloop-50-trial",
    "name": "Runloop Pro 试用 + $50 usage credit（免绑卡）",
    "value": "$50 credit",
@@ -9818,7 +10174,7 @@
    "source_domain": "sakana.ai",
    "added_at": "2026-12-16",
    "deadline": "2027-01-31T22:59:00+08:00",
-   "remain_h": 805.2822274019445
+   "remain_h": 793.523333763611
   },
   {
    "id": "youtube-premium-student-ai-pro",
@@ -9914,7 +10270,7 @@
    "source_domain": "jidan.si",
    "added_at": "2026-12-16",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "dddai-3yuan",
@@ -10074,7 +10430,7 @@
    "cat": "比赛奖金",
    "stars": 3,
    "deadline_label": "2027 年 1 月 4 日 16:00 报名截止",
-   "expiry_text": "截止 1月4日 · 剩6天",
+   "expiry_text": "截止 1月4日 · 剩5天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -10082,7 +10438,7 @@
    "source_domain": "modelscope.cn",
    "added_at": "2026-12-15",
    "deadline": "2027-01-04T16:00:00+08:00",
-   "remain_h": 150.2988940686111
+   "remain_h": 138.5400004302778
   },
   {
    "id": "clipstudio-login-bonus",
@@ -10098,7 +10454,7 @@
    "cat": "小羊毛",
    "stars": 1,
    "deadline_label": "活动至 2027-01-25 13:59 (UTC+8)",
-   "expiry_text": "截止 1月25日 · 剩27天",
+   "expiry_text": "截止 1月25日 · 剩26天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -10106,7 +10462,7 @@
    "source_domain": "clipstudio.net",
    "added_at": "2026-12-15",
    "deadline": "2027-01-25T13:59:00+08:00",
-   "remain_h": 652.2822274019445
+   "remain_h": 640.523333763611
   },
   {
    "id": "croli-workbuddy-sg",
@@ -10178,7 +10534,7 @@
    "source_domain": "gg.deals",
    "added_at": "2026-12-15",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "copilot-fusion-30off",
@@ -10202,7 +10558,7 @@
    "source_domain": "agentscamp.com",
    "added_at": "2026-12-15",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "hoonify-10",
@@ -10250,7 +10606,7 @@
    "source_domain": "iproyal.com",
    "added_at": "2026-12-15",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "invideo-annual-50off",
@@ -10476,7 +10832,7 @@
    "why": "小额",
    "how": "邮箱/Google/GitHub 注册，审核后入账",
    "requirements": "一账号一次；一次性邮箱不符合资格；客服人工审核；免绑卡（官网明写 No card needed）",
-   "warning": "中转站会记录会话内容、可能提供给第三方，敏感信息和私有代码不要发；站点随时可能关停，额度不保证长期。付费中转拉新，标题金额含学生额度",
+   "warning": "中转站会记录会话内容、可能提供给第三方，敏感信息和私有代码不要发；站点随时可能关停，额度不保证长期。付费中转拉新，标题金额含学生额度。2026-12-29新帖口径：新人留ID送3.5元（与官网$0.5口径并存，以到账为准）",
    "verified_label": "已核实（2026-12-17 官网 offers 页直读；12-22 LINUX DO 原帖直读更新）",
    "category": "ai_credits",
    "cat": "AI 额度",
@@ -10514,7 +10870,7 @@
    "source_domain": "agentscamp.com",
    "added_at": "2026-12-15",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "scalingo-startup-1800",
@@ -10562,7 +10918,7 @@
    "source_domain": "syntax-hacks-2026.devpost.com",
    "added_at": "2026-12-15",
    "deadline": "2027-01-18T06:00:00+08:00",
-   "remain_h": 476.2988940686111
+   "remain_h": 464.54000043027776
   },
   {
    "id": "unstructured-personal-150",
@@ -10706,7 +11062,7 @@
    "source_domain": "gd.gov.cn",
    "added_at": "2026-12-15",
    "deadline": "2027-02-28T23:59:00+08:00",
-   "remain_h": 1478.2822274019445
+   "remain_h": 1466.5233337636112
   },
   {
    "id": "fanqie-tmt-gongyi",
@@ -10770,7 +11126,7 @@
    "cat": "比赛奖金",
    "stars": 2,
    "deadline_label": "报名至 2027-01-10 10:00",
-   "expiry_text": "截止 1月10日 · 剩12天",
+   "expiry_text": "截止 1月10日 · 剩11天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -10778,7 +11134,7 @@
    "source_domain": "modelscope.cn",
    "added_at": "2026-12-15",
    "deadline": "2027-01-10T10:00:00+08:00",
-   "remain_h": 288.2988940686111
+   "remain_h": 276.5400004302778
   },
   {
    "id": "a7s-free-analytics",
@@ -10995,6 +11351,30 @@
    "added_at": "2026-12-14",
    "deadline": null,
    "remain_h": null
+  },
+  {
+   "id": "elevenlabs-first-month-discount",
+   "name": "ElevenLabs 首月折扣：Starter $1、Creator $11（延至 2027-01-12）",
+   "value": "Starter 首月 $1（约 ¥7），之后 $6/月（约 ¥40）；Creator 首月 $11（约 ¥74），之后 $22/月（约 ¥147）",
+   "what": "Starter 30,000 credits/月、商用许可、即时声音克隆；Creator 121,000 credits/月、专业声音克隆。年付另有免 2 个月：Starter $60/年、Creator $220/年",
+   "why": "便宜订阅正规法，首月价 48 小时内截止",
+   "how": "官网定价页直接显示折扣价、无需优惠码，选月付 Starter/Creator 结账；不要用聚合页的推广/邀请链接",
+   "requirements": "新月付订阅用户；首月优惠每账号限用一次；税费另计；要绑卡付费",
+   "warning": "要绑卡付费、首月后自动按 $6/$22 续费，不用须在第二个月前取消；预付卡不能直接用；价格为美元、区域/税费可能不同，结账页为准。价格为 2026-12-14 查询折算，不含税费换汇费。2026-12-29晚复核：已延期至2027-01-12，Starter首月$1后$6/月、Creator首月$11后$22/月，每账号一次，自动续费，记得取消",
+   "verified_label": "三家聚合站 12-15 复读官方定价页同口径：横幅已改 Ends December 29（晚间复核）",
+   "category": "cheap_sub",
+   "cat": "便宜订阅",
+   "stars": 3,
+   "deadline_label": "2027-01-12（官网横幅 Ends January 12，2026-12-29晚复核延期）",
+   "expiry_text": "截止 1月12日 · 剩14天",
+   "expiry_cls": "",
+   "expiring": false,
+   "needs_card": true,
+   "source_url": "https://adtoolverdict.pages.dev/elevenlabs-promo-code/?v=dec12a",
+   "source_domain": "adtoolverdict.pages.dev",
+   "added_at": "2026-12-14",
+   "deadline": "2027-01-12T23:59:00+08:00",
+   "remain_h": 338.5233337636111
   },
   {
    "id": "flatinbox-free",
@@ -11522,7 +11902,7 @@
    "source_domain": "spotify.com",
    "added_at": "2026-12-14",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "steel-launch-30",
@@ -11762,7 +12142,7 @@
    "source_domain": "news.mydrivers.com",
    "added_at": "2026-12-13",
    "deadline": "2027-02-20T23:59:00+08:00",
-   "remain_h": 1286.2822274019445
+   "remain_h": 1274.5233337636112
   },
   {
    "id": "all8ai-signup-200",
@@ -12170,7 +12550,7 @@
    "source_domain": "support.google.com",
    "added_at": "2026-12-13",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "google-ai-ultra-low",
@@ -12722,7 +13102,7 @@
    "source_domain": "aipromonow.com",
    "added_at": "2026-12-13",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "guangdong-warm-winter-coupon",
@@ -12746,7 +13126,7 @@
    "source_domain": "gd.gov.cn",
    "added_at": "2026-12-13",
    "deadline": "2027-02-28T23:59:00+08:00",
-   "remain_h": 1478.2822274019445
+   "remain_h": 1466.5233337636112
   },
   {
    "id": "scnet-daily-30m",
@@ -12794,7 +13174,7 @@
    "source_domain": "nia.gov.cn",
    "added_at": "2026-12-12",
    "deadline": "2028-12-31T23:59:00+08:00",
-   "remain_h": 17606.282227401945
+   "remain_h": 17594.52333376361
   },
   {
    "id": "assemblyai-50",
@@ -12962,7 +13342,7 @@
    "source_domain": "fireworks.ai",
    "added_at": "2026-12-12",
    "deadline": "2027-01-07T23:59:00+08:00",
-   "remain_h": 230.28222740194443
+   "remain_h": 218.52333376361113
   },
   {
    "id": "gcore-startups",
@@ -13058,7 +13438,7 @@
    "source_domain": "hackthefashion-global-26.devpost.com",
    "added_at": "2026-12-12",
    "deadline": "2027-01-01T06:00:00+08:00",
-   "remain_h": 68.2988940686111
+   "remain_h": 56.54000043027778
   },
   {
    "id": "ipgeolocation-free",
@@ -13154,7 +13534,7 @@
    "source_domain": "ghw.mlh.com",
    "added_at": "2026-12-12",
    "deadline": "2027-02-11T23:59:00+08:00",
-   "remain_h": 1070.2822274019445
+   "remain_h": 1058.5233337636112
   },
   {
    "id": "mlh-beginners-2027",
@@ -13178,7 +13558,7 @@
    "source_domain": "ghw.mlh.com",
    "added_at": "2026-12-12",
    "deadline": "2027-01-15T23:59:00+08:00",
-   "remain_h": 422.28222740194445
+   "remain_h": 410.5233337636111
   },
   {
    "id": "moss-live-1-1-free",
@@ -13466,7 +13846,7 @@
    "source_domain": "twilio.devpost.com",
    "added_at": "2026-12-12",
    "deadline": "2027-01-26T09:00:00+08:00",
-   "remain_h": 671.2988940686112
+   "remain_h": 659.5400004302777
   },
   {
    "id": "bunny-hopstart-6",
@@ -13490,7 +13870,7 @@
    "source_domain": "thegrantindex.com",
    "added_at": "2026-12-12",
    "deadline": "2027-02-28T23:59:00+08:00",
-   "remain_h": 1478.2822274019445
+   "remain_h": 1466.5233337636112
   },
   {
    "id": "shanghai-legou-voucher",
@@ -13514,7 +13894,7 @@
    "source_domain": "shanghai.gov.cn",
    "added_at": "2026-12-12",
    "deadline": "2027-02-28T23:59:00+08:00",
-   "remain_h": 1478.2822274019445
+   "remain_h": 1466.5233337636112
   },
   {
    "id": "esim-free-summary",
@@ -13562,7 +13942,7 @@
    "source_domain": "aipromonow.com",
    "added_at": "2026-12-11",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "chunkify-10",
@@ -13634,7 +14014,7 @@
    "source_domain": "beebom.com",
    "added_at": "2026-12-11",
    "deadline": "2027-01-07T00:00:00+08:00",
-   "remain_h": 206.2988940686111
+   "remain_h": 194.5400004302778
   },
   {
    "id": "gemini-team-standard-trial",
@@ -13842,7 +14222,7 @@
    "cat": "比赛奖金",
    "stars": 4,
    "deadline_label": "2027 年 12 月 30 日 16:00 报名截止",
-   "expiry_text": "截止 12月30日 · 剩366天",
+   "expiry_text": "截止 12月30日 · 剩365天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -13850,7 +14230,7 @@
    "source_domain": "modelscope.cn",
    "added_at": "2026-12-11",
    "deadline": "2027-12-30T16:00:00+08:00",
-   "remain_h": 8790.298894068612
+   "remain_h": 8778.54000043028
   },
   {
    "id": "sensetime-xiaohuanxiong-points",
@@ -14066,7 +14446,7 @@
    "source_domain": "cloud9.devpost.com",
    "added_at": "2026-12-02",
    "deadline": "2027-01-13T03:00:00+08:00",
-   "remain_h": 353.2988940686111
+   "remain_h": 341.54000043027776
   },
   {
    "id": "cloudinary-free-forever",
@@ -14714,7 +15094,7 @@
    "source_domain": "hackertrip.space",
    "added_at": "2026-12-02",
    "deadline": "2027-01-10T23:59:00+08:00",
-   "remain_h": 302.28222740194445
+   "remain_h": 290.5233337636111
   },
   {
    "id": "guizhou-wenlv-zhuli-ren",
@@ -14738,7 +15118,7 @@
    "source_domain": "zlrds.gllxtourism.com",
    "added_at": "2026-12-01",
    "deadline": "2027-01-17T23:59:00+08:00",
-   "remain_h": 470.28222740194445
+   "remain_h": 458.5233337636111
   },
   {
    "id": "chroma-awards-s2",
@@ -14754,7 +15134,7 @@
    "cat": "比赛奖金",
    "stars": 4,
    "deadline_label": "2027 年 1 月 8 日 15:45（北京时间）",
-   "expiry_text": "截止 1月8日 · 剩10天",
+   "expiry_text": "截止 1月8日 · 剩9天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -14762,7 +15142,7 @@
    "source_domain": "aipromonow.com",
    "added_at": "2026-12-01",
    "deadline": "2027-01-08T15:45:00+08:00",
-   "remain_h": 246.0488940686111
+   "remain_h": 234.2900004302778
   },
   {
    "id": "prized-30-cloud-computer",
@@ -14858,7 +15238,7 @@
    "source_domain": "aipromonow.com",
    "added_at": "2026-12-01",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "jimeng-drama-partner-2",
@@ -14882,7 +15262,7 @@
    "source_domain": "growthhk.cn",
    "added_at": "2026-12-01",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "miit-ai-course-call",
@@ -14906,7 +15286,7 @@
    "source_domain": "tskp.cn",
    "added_at": "2026-12-01",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "bailian-newcomer",
@@ -14978,7 +15358,7 @@
    "source_domain": "beijing.gov.cn",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "amd-instinct-100",
@@ -15530,7 +15910,7 @@
    "source_domain": "help.openai.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "chatgpt-student-codex",
@@ -15986,7 +16366,7 @@
    "source_domain": "docker.com",
    "added_at": "",
    "deadline": "2027-01-31T23:59:00+08:00",
-   "remain_h": 806.2822274019445
+   "remain_h": 794.523333763611
   },
   {
    "id": "e2b-hobby",
@@ -16466,7 +16846,7 @@
    "source_domain": "felloai.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "antigravity-free",
@@ -16658,7 +17038,7 @@
    "source_domain": "hackernoon.com",
    "added_at": "",
    "deadline": "2027-02-27T23:59:00+08:00",
-   "remain_h": 1454.2822274019445
+   "remain_h": 1442.5233337636112
   },
   {
    "id": "hark-pro-free",
@@ -16850,7 +17230,7 @@
    "source_domain": "ibm.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "ionos-startup-program",
@@ -16994,7 +17374,7 @@
    "source_domain": "junie.jetbrains.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "jina-10m",
@@ -17066,7 +17446,7 @@
    "source_domain": "kaggle.com",
    "added_at": "",
    "deadline": "2027-01-21T23:59:00+08:00",
-   "remain_h": 566.2822274019444
+   "remain_h": 554.523333763611
   },
   {
    "id": "kaggle-gpu",
@@ -17690,7 +18070,7 @@
    "source_domain": "kaggle.com",
    "added_at": "",
    "deadline": "2027-01-07T07:59:00+08:00",
-   "remain_h": 214.28222740194443
+   "remain_h": 202.52333376361113
   },
   {
    "id": "nlnet-restack-grant",
@@ -17706,7 +18086,7 @@
    "cat": "比赛奖金",
    "stars": 3,
    "deadline_label": "2027 年 1 月 3 日 19:00（北京时间）截止",
-   "expiry_text": "截止 1月3日 · 剩5天",
+   "expiry_text": "截止 1月3日 · 剩4天",
    "expiry_cls": "",
    "expiring": false,
    "needs_card": false,
@@ -17714,7 +18094,7 @@
    "source_domain": "nlnet.nl",
    "added_at": "",
    "deadline": "2027-01-03T19:00:00+08:00",
-   "remain_h": 129.2988940686111
+   "remain_h": 117.54000043027777
   },
   {
    "id": "nvidia-inception",
@@ -17786,7 +18166,7 @@
    "source_domain": "kaggle.com",
    "added_at": "",
    "deadline": "2027-01-07T07:59:00+08:00",
-   "remain_h": 214.28222740194443
+   "remain_h": 202.52333376361113
   },
   {
    "id": "nebius-builder",
@@ -18002,7 +18382,7 @@
    "source_domain": "cognizant.com",
    "added_at": "",
    "deadline": "2027-01-12T00:00:00+08:00",
-   "remain_h": 326.2988940686111
+   "remain_h": 314.54000043027776
   },
   {
    "id": "openai-codex-oss",
@@ -18410,7 +18790,7 @@
    "source_domain": "pinecone.io",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "pollinations-free",
@@ -18749,30 +19129,6 @@
    "remain_h": null
   },
   {
-   "id": "sambacloud-free",
-   "name": "SambaCloud 免费层：每天每模型 20 次开源模型调用",
-   "value": "每天每模型 20 次 + 20 万 Token",
-   "what": "SambaNova 自研芯片推理云免费层：不绑支付方式，每模型每天 20 次请求、20 万 Token，跑 gpt-oss-120b、Gemma 4 31B 等开源模型",
-   "why": "免绑卡的 120B 级开源模型免费推理源，与在架 Groq 免费档互补",
-   "how": "cloud.sambanova.ai 注册，不绑支付方式即免费档",
-   "requirements": "邮箱注册即可，不绑卡",
-   "warning": "每天每模型仅 20 次请求，只够测速度、不够跑活；免费模型以 gpt-oss-120b 与 Gemma 4 31B 为准（DeepSeek/Llama 曾在免费表，11 月 28 日复核已不在）；全部模型为 Preview、仅供评估",
-   "verified_label": "据多家交叉核实（多家免费层追踪站 2026-11-28 核对官方限速页）",
-   "category": "ai_credits",
-   "cat": "AI 额度",
-   "stars": 2,
-   "deadline_label": "常驻免费档",
-   "expiry_text": "常驻免费档",
-   "expiry_cls": "",
-   "expiring": false,
-   "needs_card": false,
-   "source_url": "https://www.benchleader.com/free-llm-api",
-   "source_domain": "benchleader.com",
-   "added_at": "",
-   "deadline": null,
-   "remain_h": null
-  },
-  {
    "id": "sandscale-free",
    "name": "Sandscale 免费层：每月 100 vCPU·小时微 VM 沙箱",
    "value": "每月 100 vCPU·小时",
@@ -18938,7 +19294,7 @@
    "source_domain": "juejin.cn",
    "added_at": "",
    "deadline": "2027-01-28T23:59:00+08:00",
-   "remain_h": 734.2822274019445
+   "remain_h": 722.523333763611
   },
   {
    "id": "supermemory-startups",
@@ -19298,7 +19654,7 @@
    "source_domain": "vercel.com",
    "added_at": "",
    "deadline": "2027-01-31T23:59:00+08:00",
-   "remain_h": 806.2822274019445
+   "remain_h": 794.523333763611
   },
   {
    "id": "vercel-startups",
@@ -19514,7 +19870,7 @@
    "source_domain": "docs.zapier.com",
    "added_at": "",
    "deadline": "2027-01-06T01:00:00+08:00",
-   "remain_h": 183.2988940686111
+   "remain_h": 171.5400004302778
   },
   {
    "id": "zendesk-startups",
@@ -19706,7 +20062,7 @@
    "source_domain": "baipiao.org",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "wanxing-weibo-aifilm",
@@ -19730,7 +20086,7 @@
    "source_domain": "leiphone.com",
    "added_at": "",
    "deadline": "2027-01-10T23:59:00+08:00",
-   "remain_h": 302.28222740194445
+   "remain_h": 290.5233337636111
   },
   {
    "id": "big3-cloud-trial",
@@ -19850,7 +20206,7 @@
    "source_domain": "finance.sina.com.cn",
    "added_at": "",
    "deadline": "2027-03-31T23:59:00+08:00",
-   "remain_h": 2222.2822274019445
+   "remain_h": 2210.523333763611
   },
   {
    "id": "startup-guarantee-loan",
@@ -19970,7 +20326,7 @@
    "source_domain": "gov.cn",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "mimo-tts",
@@ -20018,7 +20374,7 @@
    "source_domain": "agihunt.info",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "miit-agent-terminal-rule",
@@ -20426,7 +20782,7 @@
    "source_domain": "tgjai.cn",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "zcool-fonts",
@@ -20474,7 +20830,7 @@
    "source_domain": "agiz.cn",
    "added_at": "",
    "deadline": "2027-01-06T23:59:00+08:00",
-   "remain_h": 206.28222740194443
+   "remain_h": 194.52333376361113
   },
   {
    "id": "longcat-10m",
@@ -20570,7 +20926,7 @@
    "source_domain": "tgjai.cn",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "wechat-miniprogram-growth",
@@ -20594,7 +20950,7 @@
    "source_domain": "nodeseek.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "ling32-openrouter-free",
@@ -20714,7 +21070,7 @@
    "source_domain": "finance.sina.cn",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "guizhou-startup-subsidy",
@@ -20762,7 +21118,7 @@
    "source_domain": "feng.ifeng.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "guizhou-ai-20",
@@ -20810,7 +21166,7 @@
    "source_domain": "rst.guizhou.gov.cn",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "guizhou-travel-voucher",
@@ -20834,7 +21190,7 @@
    "source_domain": "xbstack.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "guizhou-service-loan-subsidy",
@@ -20858,7 +21214,7 @@
    "source_domain": "thepaper.cn",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "guizhou-ai-scenarios-150",
@@ -20906,7 +21262,7 @@
    "source_domain": "qiannan.gov.cn",
    "added_at": "",
    "deadline": "2027-03-31T23:59:00+08:00",
-   "remain_h": 2222.2822274019445
+   "remain_h": 2210.523333763611
   },
   {
    "id": "guizhou-return-startup",
@@ -20978,7 +21334,7 @@
    "source_domain": "opc.community",
    "added_at": "",
    "deadline": "2028-12-31T23:59:00+08:00",
-   "remain_h": 17606.282227401945
+   "remain_h": 17594.52333376361
   },
   {
    "id": "guiyang-lottery-invoice",
@@ -21002,7 +21358,7 @@
    "source_domain": "news.qq.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "guiyang-moshugongchang",
@@ -21050,7 +21406,7 @@
    "source_domain": "igetoken.com",
    "added_at": "",
    "deadline": "2026-12-31T23:59:00+08:00",
-   "remain_h": 62.28222740194444
+   "remain_h": 50.52333376361111
   },
   {
    "id": "chongqing-compute-voucher",
@@ -21122,7 +21478,7 @@
    "source_domain": "alibabacloud.com",
    "added_at": "",
    "deadline": "2027-03-31T23:59:00+08:00",
-   "remain_h": 2222.2822274019445
+   "remain_h": 2210.523333763611
   },
   {
    "id": "aliyun-ecs-trial",
@@ -21170,7 +21526,7 @@
    "source_domain": "aliyun.com",
    "added_at": "",
    "deadline": "2027-03-31T23:59:00+08:00",
-   "remain_h": 2222.2822274019445
+   "remain_h": 2210.523333763611
   },
   {
    "id": "qianhuidai",
