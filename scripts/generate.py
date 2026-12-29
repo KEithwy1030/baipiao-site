@@ -1033,10 +1033,25 @@ def main():
         page = page.replace("__JSONLD__",
                             json_for_script(page_ld))
         page = page.replace("__FAQ__", faq_html)
+        # 分类页排序(2026-12-30 精选轮):此前只按快到期+最新上架排,
+        # 新上的 2 星条目会把长青的 4 星免绑卡好货压到几十名后,访客
+        # 扫前两屏就走(比赛页互动率 12-27至29 仅 17%,AI 额度页 65%+)。
+        # 改四档:48 小时内到期 > 今日新上 > 4 星以上免绑卡 > 其余;
+        # 档内保持原序(快到期在前、其余按上架日期新到旧)。
+        def cat_tier(i):
+            if i["expiring"]:
+                return 0
+            if i.get("added_at") == today:
+                return 1
+            if i["stars"] >= 4 and not i["needs_card"]:
+                return 2
+            return 3
+        lst_sorted = [i for _, i in sorted(
+            enumerate(lst), key=lambda p: (cat_tier(p[1]), p[0]))]
         page = page.replace("__LIST__",
                             "".join(card_html(i, anchor=True,
                                               fresh=(i.get("added_at") == today))
-                                    for i in lst))
+                                    for i in lst_sorted))
         page = page.replace("__COUNT__", "共 %d 条" % len(lst))
         page = page.replace("__TOTAL__", str(len(lst)))
         page = page.replace("__OTHERS__", others)
