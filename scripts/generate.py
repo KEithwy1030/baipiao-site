@@ -2242,7 +2242,7 @@ __CATSECTIONS__
 <h2>计算器</h2>
 <div class="grid">__GUIDES__</div>
 <footer>
-<p><a href="/feed.xml">RSS</a> · <a href="/standards">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a> · 以官网为准</p>
+<p><a href="/feed.xml">RSS</a> · <a href="/standards">收录标准</a> · <a href="mailto:hugo@kaimomedia.com">报错</a> · <a href="https://www.xiaodouzhinan.com/?utm_source=mianfeileida&utm_medium=footer&utm_campaign=sister_site" target="_blank" rel="noopener">小豆指南</a> · <a href="https://getnamecheck.xyz/?utm_source=mianfeileida&utm_medium=footer" target="_blank" rel="noopener">business name checker</a> · <a href="https://auditlab.site/?utm_source=mianfeileida&utm_medium=footer" target="_blank" rel="noopener">AI mention audit</a> · 以官网为准</p>
 </footer>
 </div>
 <button id="top" type="button" aria-label="回到顶部">↑</button>
