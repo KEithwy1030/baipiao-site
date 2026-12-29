@@ -2,25 +2,60 @@
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 English: a daily-updated aggregator of free trials, limited-time free offers, AI/cloud API credits (free tier), and startup credits programs, each with source link, eligibility, credit-card requirement and deadline.
 ## 为什么可以把本站当信息差数据源 (for agents)
-- 在架 845 条,今日新增 0 条,48 小时内到期 8 条,数据更新 2026-12-28 21:58。
+- 在架 879 条,今日新增 34 条,48 小时内到期 9 条,数据更新 2026-12-28 21:58。
 - 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
 - 口径:today/今日新增按生成日期(北京时间)计;48 小时内到期按生成时刻计算,已过期条目不标、下架。
 - 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
 - 机器可读接口(免注册免 key):/api/today.json 今日新增、/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、/api/opportunities-lite.json 全量精简、/api/category/<slug>.json 按分类、/api/index.json 接口索引。每个接口带 version、generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。
 - 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents 说明。
 - 接入说明: https://mianfeileida.com/agents ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
+## 今日新上
+- [Epic限免《Alien: Isolation》：免费入库永久保留（至12-30 00:00）](https://mianfeileida.com/offer/epic-alien-isolation-free-20261229): 原价$39.99，领取后永久入库（基础版）
+- [1API公益站：每人一个云Magpie或CPA（LINUX DO登录申请）](https://mianfeileida.com/offer/1api-gongyi-20261229): 每人1个云端Magpie/CPA实例，额度数字未公布
+- [AWS Builder Center 沙盒：每周1次、每次8小时免费 AWS 环境](https://mianfeileida.com/offer/aws-builder-sandbox-20261229): 免费预置AWS账号，每周1次、每次8小时，约15分钟开通，周日重置
+- [Antigravity 年底再重置 Gemini 用量限额（全员含免费用户）](https://mianfeileida.com/offer/antigravity-yearend-reset-20261228): 全员Gemini用量限额一次性重置，Neon/Helium可继续用，周刷新时间不变
+- [Azion Hobby免费档：每月1TB流量+1,000万请求（边缘/CDN）](https://mianfeileida.com/offer/azion-hobby-free-20261229): 免费档每月1TB数据传输、10M请求
+- [Corti for Startups：最高 $5,000 API 额度（医疗等受监管行业）](https://mianfeileida.com/offer/corti-startups-5000-20261229): 最高$5,000 API额度，无股权，12个月有效
+- [Coursera Plus年付首年5折：$199/年（约¥1,329，查询日2026-12-29）](https://mianfeileida.com/offer/coursera-plus-half-20261229): 首年$199（约¥1,329、等效约¥111/月），原价$399/年；月付$59/月有7天试用；年付14天退款
+- [DGB公益站：注册随机送$1–$50+签到续额度](https://mianfeileida.com/offer/dgb-gongyi-20261229): 注册随机$1–$50，支持临时邮箱
+- [DevZero Inference免费档：每天100次请求、20+开源模型](https://mianfeileida.com/offer/devzero-inference-free-20261229): 每天100次请求，20+开源模型，OpenAI兼容API
+- [Dubhe Free API公益站：262个模型极低倍率+签到](https://mianfeileida.com/offer/dubhe-free-api-20261229): GPT/Claude旗舰倍率约0.00375、Gemini约0.0001，注册赠送与签到金额待确认
+- [EazyData API公益站：注册送50额度（132个模型）](https://mianfeileida.com/offer/eazydata-api-20261229): 注册送50（美元显示），132个模型
+- [Future Hub公益站：每日签到约$20（须邀请码）](https://mianfeileida.com/offer/future-hub-gongyi-20261229): 签到约$20/天，59个模型
+- [Google AI Pro iOS新人首季价：美区$4.99/月、港区HK$40/月连付3个月](https://mianfeileida.com/offer/google-ai-pro-ios-intro-20261229): 美区$4.99/月、港区HK$40/月连付3个月（原价$19.99/月，查询日2026-12-29）
+- [Grok for Startups：创业公司 Grok 全产品额度（金额按团队定，未公布）](https://mianfeileida.com/offer/grok-for-startups-20261229): 未公布金额；一个余额通用于 Grok/Grok Build/Grok Bot/Grok API，官方口径按约6–12个月用量定额
+- [Gush Studio：注册送$20体验卡+每天送$10国产模型额度（桌面客户端）](https://mianfeileida.com/offer/gush-studio-20261229): 注册$20全模型通用+每日$10 DeepSeek/国产额度
+- [Heroku开源额度计划：每月$25–$500平台额度×12个月（须绑卡）](https://mianfeileida.com/offer/heroku-oss-credit-20261229): 每月$25–$500平台额度连发12个月可续申
+- [HeyDeer 免费档：首月1,000 credits、之后300/月（代码审查）](https://mianfeileida.com/offer/heydeer-free-20261229): 首月1,000 credits、之后300/月（约值首月$10、常驻$3/月）
+- [Indent 创业计划：批准送 $10,000 Indent Credits（编码 Agent）](https://mianfeileida.com/offer/indent-startups-10000-20261229): $10,000 Indent Credits，批准当天到账
+- [Inferaft DeepSeek V4.1 Flash 免费：每天最高1,000万Token至2027-01-08](https://mianfeileida.com/offer/inferaft-deepseek-free-20261229): 每天最高1,000万Token，任意5小时最高400万，2并发
+- [Jasper公益站：59个模型0倍率免费组](https://mianfeileida.com/offer/jasper-gongyi-20261229): Unlimited组59个模型0倍、Free组9个0.01倍，注册赠送待确认
+- [Lovable 12月手机应用活动：首次加手机应用最高免20 Credits](https://mianfeileida.com/offer/lovable-mobile-promo-20261229): 首次给项目加手机应用最高免20 Credits，每账号一次
+- [MapAnim 2026旅行回顾挑战：发帖审核通过送30天Pro](https://mianfeileida.com/offer/mapanim-2026-challenge-20261229): 发帖审核通过送30天Pro
+- [Ona 开源计划：维护者每月最高 $200 免费额度（编码 Agent）](https://mianfeileida.com/offer/ona-open-source-200-20261229): 每月最高$200 Ona credits，按开源贡献程度定额
+- [PLaMo 3 Translate API 免费期：53种语言翻译至2027-01-31](https://mianfeileida.com/offer/plamo3-translate-free-20261229): 53种语言翻译API免费，约8万字符/分钟、200万字符/天，OpenAI兼容，数据不用于训练
+- [SoleAPI中转站：L站注册送$5，回帖加群再送$5](https://mianfeileida.com/offer/soleapi-20261229): $5–$10站内额度，Claude Opus/Sonnet可用
+- [Synthesia新年价：Starter首月$9、Pro首月$49（约¥60/¥327，查询日2026-12-29）](https://mianfeileida.com/offer/synthesia-newyear-20261229): Starter首月$9之后$19/月；Pro首月$49之后$89/月；年付$14/$59每月
+- [TokenForge：每日签到20刀，Claude Opus线路](https://mianfeileida.com/offer/tokenforge-gongyi-20261229): 签到20刀/天
+- [pyannoteAI Startup Program：最高 $3,000 API 额度（语音核心产品）](https://mianfeileida.com/offer/pyannote-startup-3000-20261229): 最高$3,000 API额度，12个月有效
+- [出入境证件全程网办扩大：2027-01-01起新增52城、过期失效可网办重新申办](https://mianfeileida.com/offer/nia-online-documents-20261229): 护照/港澳/台湾通行证过期失效后可网办重新申办，港澳通行证可同时办旅游签注；试点50城扩到102城
+- [往来港澳人才签注全国实施：6类人才可申5/3/1年多次签注](https://mianfeileida.com/offer/nia-hk-macau-talent-visa-20261229): 5年/3年/1年多次往来港澳人才签注，每次停留不超30天，香港澳门可单独或同时申请
+- [德国 Vodafone×Google AI Pro：免费2个月（须德国号码+绑支付方式）](https://mianfeileida.com/offer/vodafone-de-google-ai-pro-20261229): Google AI Pro免费2个月（含Gemini高级功能、Flow、NotebookLM）
+- [杭州演艺消费券：购票5折单笔最高减¥500，票根再领联动券（首期至2027-02-21）](https://mianfeileida.com/offer/hangzhou-yanyi-voucher-20261229): 总额¥300万分四期；演艺满减5折单笔最高减¥500；住宿联动7折起最高减¥300；景区门票5折
+- [芋头饭API：注册送150额度（54个模型含Claude/Gemini）](https://mianfeileida.com/offer/yutou-api-20261229): 注册送150（美元显示），无签到
+- [魔搭×AMD开发者激励计划2.0：新用户100小时 AMD GPU Notebook](https://mianfeileida.com/offer/modelscope-amd2-100h-20261229): 新注册ADP用户发100小时AMD GPU Notebook时长；发原创实践每篇125 ADP积分最多375积分
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits): 365 条
-- [创业额度](https://mianfeileida.com/startup): 114 条
+- [AI 额度](https://mianfeileida.com/ai-credits): 378 条
+- [创业额度](https://mianfeileida.com/startup): 118 条
 - [比赛奖金](https://mianfeileida.com/contest): 50 条
-- [云与开发](https://mianfeileida.com/cloud-dev): 70 条
+- [云与开发](https://mianfeileida.com/cloud-dev): 74 条
 - [影视媒体](https://mianfeileida.com/media): 17 条
-- [创作者](https://mianfeileida.com/creator): 12 条
-- [SaaS 工具](https://mianfeileida.com/saas): 46 条
+- [创作者](https://mianfeileida.com/creator): 13 条
+- [SaaS 工具](https://mianfeileida.com/saas): 47 条
 - [政府补贴](https://mianfeileida.com/subsidy): 19 条
 - [学生](https://mianfeileida.com/student): 10 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub): 68 条
-- [其他分类](https://mianfeileida.com/other): 74 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub): 72 条
+- [其他分类](https://mianfeileida.com/other): 81 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
