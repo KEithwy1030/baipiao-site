@@ -2,25 +2,74 @@
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 English: a daily-updated aggregator of free trials, limited-time free offers, AI/cloud API credits (free tier), and startup credits programs, each with source link, eligibility, credit-card requirement and deadline.
 ## 为什么可以把本站当信息差数据源 (for agents)
-- 在架 889 条,今日新增 0 条,48 小时内到期 61 条,数据更新 2026-12-29 21:20。
+- 在架 937 条,今日新增 48 条,48 小时内到期 67 条,数据更新 2026-12-30 09:11。
 - 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
 - 口径:today/今日新增按生成日期(北京时间)计;48 小时内到期按生成时刻计算,已过期条目不标、下架。
 - 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
 - 机器可读接口(免注册免 key):/api/today.json 今日新增、/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、/api/opportunities-lite.json 全量精简、/api/category/<slug>.json 按分类、/api/index.json 接口索引。每个接口带 version、generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。
 - 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents 说明。
 - 接入说明: https://mianfeileida.com/agents ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
+## 今日新上
+- [Epic限免《The Survivalists》：免费入库永久保留（至北京时间12-31 00:00）](https://mianfeileida.com/offer/epic-survivalists-free-20261230): 原价 $24.99，领取后永久入库
+- [Higgsfield新年促销：年付Plus $30/月、Ultra $45/月（12-28重启）](https://mianfeileida.com/offer/higgsfield-newyear-sale-20261230): Plus年付$30/月（一次付$360，约¥201/月，原价$59）；Ultra 3000年付$45/月（一次付$540，约¥302/月，原价$129）（查询日2026-12-30）
+- [Sydear 免费API：注册领1,000,000 SPU（30天），9个模型OpenAI兼容](https://mianfeileida.com/offer/sydear-free-1m-spu-20261230): 1,000,000 SPU/30天（1泰铢=10,000 SPU），10 RPM、3,000请求/天、并发2
+- [TidyKey NodeSeek抽奖：10个同步版年付兑换码，本体永久免费](https://mianfeileida.com/offer/tidykey-nodeseek-draw-20261230): 10个同步版年付兑换码（3台设备、90天云快照、365天有效）、本体永久免费
+- [知乎AI Works「答案另有玩法」：瓜分¥50,000现金奖池](https://mianfeileida.com/offer/zhihu-aiworks-50000-20261230): 现金奖池 ¥50,000（分配方式官方未公布）+ 知乎官方推荐、AI Works 试玩精选展示
+- [阿里云Token Plan个人版新客半价：Lite $3/月（国内¥19.5）、Essential $5/月（国内¥39.5）](https://mianfeileida.com/offer/alibaba-token-plan-intro-20261230): Lite 20,000 Credits/月、Essential 45,000 Credits/月，新客价为目录价5折（查询日2026-12-30）
+- [2027年“两新”国补：新能源车最高补¥2万、直接新购补¥1.3万，扫地机器人等补15%](https://mianfeileida.com/offer/ndrc-trade-in-2027-20261230): 报废旧车购新能源车/皮卡补车价12%最高¥20,000；置换补8%最高¥15,000；直接新购（2027新增）补6%最高¥13,000；扫地/擦窗机器人、1级能效燃气灶具/热水器、1级水效坐便器/淋浴器补15%每件最高¥500每人每类限1件；燃气泄漏报警器等补50%；扶手/淋浴椅补30%每人最高¥500；北方煤改气壁挂炉补30%每户最高¥1,800（低保/特困50%最高¥3,000）。企业设备更新走超长期特别国债，金额按项目清单/资金额度
+- [AWS Partnerships re:Imagined 黑客松：$40,000 现金奖池，单奖 $2,500–$5,000（须 AWS APN 伙伴）](https://mianfeileida.com/offer/aws-partnerships-reimagined-hackathon-20261230): $40,000现金，10名获奖：赛道1–3各2名×$5,000，赛道4开源/AWS Quick各2名×$2,500
+- [Acestes Cloud Pro 7天免费试用：含每月$50顶级模型额度+2核4GB云电脑](https://mianfeileida.com/offer/acestes-cloud-pro-trial-20261230): Pro试用7天，含$50/月AI额度（GPT 6.3 Astra/Opus 5.6/Sonnet 5.6/Gemini Neon/Helium）
+- [Alquim-IA 上线期全部AI课程免费：含五条Claude认证备考线](https://mianfeileida.com/offer/alquim-ia-launch-free-20261230): 上线期免费账号全课程+工作坊，终身版原价约$19.99（COP 69,900）
+- [AssemblyAI Startup Program：12个月循环免费额度（语音转文字/流式/听写API）](https://mianfeileida.com/offer/assemblyai-startup-program-20261230): 12个月 recurring credits，官网不公布金额；第三方引其 billing docs 称 $1,500/月×12=$18,000+转写33% off（未在官网项目页核到金额，按未公布写）
+- [ChatGPT Plus 美国现役转业/退伍军人免费1年（值$240≈¥1,600，2026-12-30查询）](https://mianfeileida.com/offer/chatgpt-plus-veterans-free-year-20261230): 12个月Plus免费，之后按标准月费$20/月自动续费
+- [ChatGPT Plus/Pro装Adobe插件送250 Credits（约$10）](https://mianfeileida.com/offer/chatgpt-adobe-plugin-250-20261230): 250 ChatGPT Credits（等值$10），到账后30天过期
+- [CheapTokens 注册送860K+ Token（约$0.02）：GLM/DeepSeek/MiniMax双协议](https://mianfeileida.com/offer/cheaptokens-signup-860k-20261230): 新账号860K+免费Token，约$0.02
+- [Chromebook Plus 购机送 Google AI Pro 12个月（值$239.88≈¥1,600，2026-12-30查询）；普通Chromebook送3个月](https://mianfeileida.com/offer/chromebook-plus-google-ai-pro-12mo-20261230): 12个月免费，之后$19.99/月自动续费
+- [Claude Agent限时福利组（Flash模型免费体验）](https://mianfeileida.com/offer/claude-agent-welfare-20261230): 限时福利组免费体验DeepSeek/GLM/MiniMax Flash模型（额度以站内公告为准，未公布数字）
+- [CodeRabbit Individual Developer：个人账号每月$50审查额度，免绑卡](https://mianfeileida.com/offer/coderabbit-individual-50-20261230): 每月50 Carrot积分（=$50），未用完续期日清零
+- [Codex学生额度$100（美/加大学生）](https://mianfeileida.com/offer/codex-student-100-20261230): $100额度（2,500 credits），发放后12个月过期
+- [Core.Today 免费API：每日50积分，467个模型含Claude/GPT/Gemini](https://mianfeileida.com/offer/core-today-daily-50-20261230): 每天50免费积分（1积分≈1韩元，$1=1,858积分），次月月底过期
+- [Google Conversational Agents 新用户试用额度：Flows $600 + Playbooks $1,000（12个月有效）](https://mianfeileida.com/offer/google-conversational-agents-trial-20261230): 合计最高$1,600产品内试用额度，首次使用自动激活、12个月过期
+- [Hakim AI Startup Program：$6,000 阿拉伯语语音AI额度（仅MENA团队）](https://mianfeileida.com/offer/hakim-startup-program-20261230): $6,000（等值Business档$999/月×6）+未发布模型早期访问
+- [Hyperset December Build Pass：免费至2027-01-03+100 hosted credits，免绑卡（仅macOS）](https://mianfeileida.com/offer/hyperset-december-build-pass-20261230): 100 hosted inference credits/账号一次，美元价值未公布
+- [Krisp 语音隔离API新账号送$30额度：约166小时音频](https://mianfeileida.com/offer/krisp-voice-isolation-30-20261230): 新开发者账号$30额度，12个月有效（Starter $0.18/小时）
+- [Lenovo Legion《Evoland 2》：9,500个Steam兑换码先到先得（北京时间12-31 01:00开抢）](https://mianfeileida.com/offer/lenovo-evoland2-steam-20261230): 原价 $19.99 的完整游戏 Steam 入库
+- [NiiHost台湾HiNet NAT基础版1个月抽奖（NodeSeek）](https://mianfeileida.com/offer/niihost-nodeseek-draw-20261230): NAT基础版1个月×1名（1核/512MB/6GB/500Mbps/3TB/20端口）
+- [NodeSeek×搬瓦工第六波抽奖：Ultra HK/Tokyo一年使用权1名（2027-01-01开奖）](https://mianfeileida.com/offer/nodeseek-bandwagonhost-wave6-20261230): Ultra HK/Tokyo一年使用权1名（同级年付$899.99，2核/2GB/40GB/500GB，CN2 GIA）
+- [Perplexity付费用户两款编程模型免Token费至2027-01-31](https://mianfeileida.com/offer/perplexity-open-models-free-20261230): DeepSeek V4.1 Flash + Amazon Ergo 1.0 作orchestrator时Token费全免（约5周）
+- [Photon 消息API新账号送$15欢迎额度：不过期，免费版无月费](https://mianfeileida.com/offer/photon-welcome-15-20261230): 首个组织$15欢迎额度（不过期），美国本地号码$2/月
+- [Pirten开发者计划：签数据授权换 gpt-6.3-astra 默认无限额度（仅QQ邮箱）](https://mianfeileida.com/offer/pirten-dev-program-20261230): 默认无限额度 gpt-6.3-astra（2并发起步，按通过率升至最高32）
+- [Prime Gaming 12月游戏包：5款免费入库（至2027-01-06起陆续截止，须Prime会员）](https://mianfeileida.com/offer/prime-gaming-dec2026-bundle-20261230): 5 款完整游戏免费入库保留（会员取消后仍保留）
+- [Roboflow 计算机视觉免费档：每月10 credits，免绑卡（约训30个模型/8万次推理）](https://mianfeileida.com/offer/roboflow-free-tier-20261230): $0档每月刷新10 credits，不结转
+- [Runway新用户首月75折（官方码MORNINGBREW）](https://mianfeileida.com/offer/runway-morningbrew-first-month-20261230): 首月25% off：Standard省$3.75、Pro省$8.75、Max省$23.75（查询日2026-12-30）
+- [Sarvam Startup Program：6–12个月API额度（印度语言语音/翻译/文档，金额未公布）](https://mianfeileida.com/offer/sarvam-startup-program-20261230): 未公布金额，按用途/阶段/规模定
+- [Sprouts Data 企业数据API/MCP：公司邮箱注册送1,000 credits（约$10），免绑卡，90天有效](https://mianfeileida.com/offer/sprouts-data-free-1000-20261230): 1,000 credits（1 credit=$0.01，基础搜索0.5 credits/次，约2,000次搜索）；个人邮箱500
+- [Substate 内测全免费：前200个账号终身免费（编程Agent共享实时上下文）](https://mianfeileida.com/offer/substate-alpha-first200-20261230): 内测期全部功能免费；前200个注册并连接Agent的账号终身免费
+- [TRAE年度关键词互动抽奖：抽100人各送500积分（至1月4日）](https://mianfeileida.com/offer/trae-year-end-500-20261230): 随机抽100位有效参与者，每人500 TRAE积分
+- [Teale 五项文件/照片处理限时免费：原价每项$5，免注册](https://mianfeileida.com/offer/teale-five-tasks-free-20261230): 五项任务活动期免费（银行流水转Excel/老照片修复/移除人像/黑白上色/扫描转Word）
+- [ValidBounce 邮箱验证：每月100 credits免费，免绑卡](https://mianfeileida.com/offer/validbounce-free-100-monthly-20261230): 每月100 credits（Unknown与重复不扣费）、无账号每天5次单查
+- [Vela AI公益中转站：邮箱注册送125点+每周重置](https://mianfeileida.com/offer/vela-ai-gongyizhan-20261230): 邮箱注册送125点+每周重置免费额度+每日签到累积
+- [Vengetic 免费API：每天100次请求、Token不限（OpenAI/Anthropic双兼容）](https://mianfeileida.com/offer/vengetic-free-100rpd-20261230): Free档Rp0：100请求/天、15 RPM、并发1、最多2个Key
+- [You.com Startup Grant：最高 $1,000 API额度（搜索/内容/研究API，6个月有效）](https://mianfeileida.com/offer/youcom-startup-grant-20261230): 最高$1,000（Web Search $5/千次计约20万次搜索）
+- [Zipline CI：每月12,000 vCPU-分钟免费跑GitHub Actions，免绑卡](https://mianfeileida.com/offer/zipline-ci-free-12000-20261230): 每月12,000 vCPU-分钟（2核约6,000分钟，约$12/月）；每组织500 GiB Actions cache免费
+- [smallest.ai Startup Grants：入选送 $10,000 Voice Agent 平台额度（6个月，总池 $500K）](https://mianfeileida.com/offer/smallest-ai-startup-grants-20261230): $10,000 credits，6个月有效；另 scale-tier API、高并发、早期模型
+- [昆明OPC创业补贴：一次性¥5,000+电商项目最高¥30,000](https://mianfeileida.com/offer/kunming-opc-subsidy-20261230): 一次性创业补贴¥5,000；电商创业项目每项最高¥30,000；另有免费工位/普惠算力/工位注册
+- [皮皮智绘生图公益站：注册送积分（生图+模型站额度互换）](https://mianfeileida.com/offer/pipi-zhihui-gongyizhan-20261230): 注册送积分（12-25口径新注册送1000积分），生图/图改图+模型站额度互换
+- [舟汐体Boaty Tide V3.001：五档微圆中文黑体，OFL免费商用可嵌入](https://mianfeileida.com/offer/boaty-tide-font-20261230): 免费商用字体，含嵌入软件/APP授权（收费字库嵌入授权常为万元级）
+- [购指定小米/POCO机型送 Google AI Pro 3个月（约值$59.97≈¥400，2026-12-30查询）](https://mianfeileida.com/offer/xiaomi-google-ai-pro-3mo-20261230): 3个月免费，之后按当地月费自动续费（美区$19.99/月）
+- [重庆双节福利：成渝高铁票根云闪付领券 + 有奖发票最高¥800（2027-01-01起）](https://mianfeileida.com/offer/chongqing-shuangjie-voucher-20261230): 有奖发票单张最高 ¥800 红包；票根券覆盖火锅/小面/酒店/景区（面额未公布）
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits): 377 条
-- [创业额度](https://mianfeileida.com/startup): 118 条
-- [比赛奖金](https://mianfeileida.com/contest): 49 条
-- [云与开发](https://mianfeileida.com/cloud-dev): 74 条
+- [AI 额度](https://mianfeileida.com/ai-credits): 386 条
+- [创业额度](https://mianfeileida.com/startup): 123 条
+- [比赛奖金](https://mianfeileida.com/contest): 52 条
+- [云与开发](https://mianfeileida.com/cloud-dev): 78 条
 - [影视媒体](https://mianfeileida.com/media): 17 条
 - [创作者](https://mianfeileida.com/creator): 13 条
-- [SaaS 工具](https://mianfeileida.com/saas): 47 条
-- [政府补贴](https://mianfeileida.com/subsidy): 19 条
-- [学生](https://mianfeileida.com/student): 10 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub): 72 条
-- [其他分类](https://mianfeileida.com/other): 93 条
+- [SaaS 工具](https://mianfeileida.com/saas): 49 条
+- [政府补贴](https://mianfeileida.com/subsidy): 20 条
+- [学生](https://mianfeileida.com/student): 11 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub): 79 条
+- [其他分类](https://mianfeileida.com/other): 109 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
