@@ -337,7 +337,7 @@ def card_attrs(it):
 
 
 def share_btn(it, label="分享"):
-    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ""
+    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + "?utm_source=share&utm_medium=referral"
     return ('<button class="share" type="button" data-share-url="'
             + esc(share_url) + '" data-share-title="' + esc(it["name"])
             + '">' + esc(label) + '</button>')
@@ -429,7 +429,7 @@ def card_html(it, anchor=False, fresh=False):
     h += '<div class="card-foot">'
     h += ('<a class="go" href="' + esc(it["source_url"])
           + '" target="_blank" rel="noopener">去官网领</a>')
-    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + ""
+    share_url = SITE_URL + "/offer/" + quote(it["id"], safe="-_.~") + "?utm_source=share&utm_medium=referral"
     h += ('<button class="share" type="button" data-share-url="'
           + esc(share_url) + '" data-share-title="' + esc(it["name"])
           + '">分享</button></div></article>')
@@ -2006,7 +2006,7 @@ function buildCard(it){
   go.href=it.source_url; go.target='_blank'; go.rel='noopener';
   foot.appendChild(go);
   var share=el('button','share','分享'); share.type='button';
-  share.dataset.shareUrl=location.origin+'/offer/'+encodeURIComponent(it.id||'')+'';
+  share.dataset.shareUrl=location.origin+'/offer/'+encodeURIComponent(it.id||'')+'?utm_source=share&utm_medium=referral';
   share.dataset.shareTitle=it.name;
   foot.appendChild(share); card.appendChild(foot);
   return card;
