@@ -2,25 +2,56 @@
 > 每天更新免费试用、限时免费、AI 与云服务额度和创业扶持，附来源、申请条件、绑卡要求与截止时间。条目标注来源和核实口径；领取前请核对官网的要求与截止时间。
 English: a daily-updated aggregator of free trials, limited-time free offers, AI/cloud API credits (free tier), and startup credits programs, each with source link, eligibility, credit-card requirement and deadline.
 ## 为什么可以把本站当信息差数据源 (for agents)
-- 在架 920 条,今日新增 0 条,48 小时内到期 20 条,数据更新 2026-12-31 21:15。
+- 在架 947 条,今日新增 30 条,48 小时内到期 19 条,数据更新 2027-01-01 09:10。
 - 更新节奏:每天早晚两轮扫描上新,过期条目下架;不是静态列表。
 - 口径:today/今日新增按生成日期(北京时间)计;48 小时内到期按生成时刻计算,已过期条目不标、下架。
 - 核实口径:每条附来源链接、申请条件、绑卡要求、截止时间与核实日期;无来源链接不收录,绑卡与自动续费单独标注。
 - 机器可读接口(免注册免 key):/api/today.json 今日新增、/api/expiring.json 48 小时内到期、/api/recent.json 近 7 天、/api/opportunities-lite.json 全量精简、/api/category/<slug>.json 按分类、/api/index.json 接口索引。每个接口带 version、generated_at、checksum,先比对没变就不用拉全量,增量按 id 去重。
 - 建议轮询:每天 2 次拉 today+expiring 即可;接口路径与字段保持稳定,变更会在 /agents 说明。
 - 接入说明: https://mianfeileida.com/agents ;监控指令文件: https://mianfeileida.com/skill.md ;JSON Feed: https://mianfeileida.com/feed.json ;RSS: https://mianfeileida.com/feed.xml
+## 今日新上
+- [LINUX DO 抽 WorkBuddy 5000 积分兑换码 1 份（今天 14:00 开奖）](https://mianfeileida.com/offer/workbuddy-5000-draw-20270101): 5000 积分兑换码 1 份，兑换至 2027-12-31，积分有效期 3 个月
+- [LINUX DO 新年抽奖：5 份 Muse「10e 词元」，回复参与（今晚 20:00 开奖）](https://mianfeileida.com/offer/linuxdo-claude-code-10e-draw-20270101): 5 名各 1 份「10e 词元」（回帖解读约 10 亿 token，原帖未给美元换算）
+- [硅基流动国内站旧 API Key 2027-01-01 统一失效，须换新 Key](https://mianfeileida.com/offer/siliconflow-old-key-expiry-20270101): 无新增额度，价值是避免存量调用断线
+- [API福利站 apixu.online：注册 $10+首调 $10，签到 $0.5 起](https://mianfeileida.com/offer/apixu-gongyizhan-20270101): 注册 $10，首次成功调用再 +$10；签到 $0.5 起第 7 天 $1.1，满勤 7 天 +$3、连签 30 天 +$10；消费返额另计
+- [Agentied Free 公益算力卡：注册给国模额度+¥10 gpt-6.2-sol，每日签到](https://mianfeileida.com/offer/agentied-free-gongyizhan-20270101): 邀请注册 10 国模额度+10 元 gpt-6.2-sol；每日签到几元（实测当日 9 元）；进 QQ 群再 10 元
+- [Anchor Browser Startup Program：起始 $1,000–$5,000 credits 含 Team plan，最高 $100,000](https://mianfeileida.com/offer/anchor-browser-startup-20270101): 起始 $1,000–$5,000，随用量最高 $100,000
+- [ContextCon: Remember Everything（Yugabyte）：奖池 $10,000，第一名 $4,000](https://mianfeileida.com/offer/contextcon-yugabyte-20270101): 奖池 $10,000，第一名 $4,000
+- [Datadog for Startups：最高 $100,000 credits/一年全平台（须 referral partner 推荐）](https://mianfeileida.com/offer/datadog-startups-20270101): 最高 $100,000 credits / 一年
+- [DeepL API Developer：一次性 1,000,000 字符免费翻译，免绑卡](https://mianfeileida.com/offer/deepl-api-developer-1m-20270101): 一次性 1,000,000 字符
+- [Devin Red Teaming（Cognition）：每组织 1 次免费全面安全测试，至 2027 年 1 月](https://mianfeileida.com/offer/devin-red-teaming-20270101): 每组织 1 次免费全面 red team 测试
+- [Epic 附带小游戏限免 4 款（Courier of the Dead 等，1 月上旬陆续截止）](https://mianfeileida.com/offer/epic-small-free-jan2027): 原价 $1.99–$6.99 不等
+- [Epic《PAYDAY 3 / 收获日 3》限免入库（原价 $29.99，至 01-08 00:00）](https://mianfeileida.com/offer/epic-payday3-free-20270101): 原价 $29.99（Steam 国区 ¥102），免费永久入库
+- [Google Skills / GEAR：每月免费 35 学分云实训](https://mianfeileida.com/offer/google-skills-gear-35-20270101): 每月 35 学分启动 AI/云实训实验
+- [Hackmas 2026（Context.dev）：奖池 $70,000，第一名 $22,000，拼真实利润](https://mianfeileida.com/offer/hackmas-contextdev-20270101): 奖池 $70,000，15 名分奖，第一名 $22,000
+- [Inference.net AI Compute Grants：开源项目最高 $10,000 免费算力（滚动审核）](https://mianfeileida.com/offer/inference-net-grants-20270101): 最高 $10,000 免费算力
+- [LlamaParse 免费档：每月 10,000 免费 credits（约 1,000 页 Agentic 解析）](https://mianfeileida.com/offer/llamaparse-free-10k-20270101): 每月 10,000 credits，$0/月
+- [Microsoft Imagine Cup 2027：冠军 $250,000 现金 + $1,000,000 startup credits](https://mianfeileida.com/offer/imagine-cup-2027-20270101): 冠军 $250,000+$1M credits；二三名 $50,000/$25,000+$350,000 credits
+- [Modal for Academics：最高 $20,000 计算 credits（含 B200/H100，资格限学术）](https://mianfeileida.com/offer/modal-academics-20270101): 最高 $20,000 计算 credits
+- [Namecheap .link 首年 $0.99（码 99special）、续费 $11.98/年](https://mianfeileida.com/offer/namecheap-link-domain-20270101): 首年 $0.99+可能 $0.20 ICANN 费≈¥8.5，续费 $11.98/年
+- [Picode：注册加客服送 $5，学生送 $15](https://mianfeileida.com/offer/picode-gongyizhan-20270101): 注册添加客服送 $5；学生送 $15；邀请返利 3%
+- [PixVerse 年付促销：Pro $20.40/月年付（至 01-06）](https://mianfeileida.com/offer/pixverse-newyear-sale-20270101): Pro 年付 $20.40/月（$244.80/年，月付 $30）；Standard $7.20/月
+- [Porkbun .asia 域名首年 $1.03（约¥7.4）、续费 $11.84/年](https://mianfeileida.com/offer/porkbun-asia-domain-20270101): 首年 $1.03，续费 $11.84/年（各注册商最低）
+- [Porkbun .auto 域名首年 $1.00（约¥7）、续费 $2.00/年](https://mianfeileida.com/offer/porkbun-auto-domain-20270101): 首年 $1.00，续费 $2.00/年
+- [Sophteam（Sophnet）：手机号注册送 30 元赠送金，注册 token 共约 130 元](https://mianfeileida.com/offer/sophteam-sophnet-20270101): 注册送 130 元 token（邀请双方各 30、无邀请 100）；可用 DS 1214，API 在 sophnet.com 领 Key
+- [Veridion Startup Program：30,000 API credits，覆盖最长 3 个月全量访问](https://mianfeileida.com/offer/veridion-startup-20270101): 30,000 API credits（约 3 个月全量）
+- [mz.rqez.cn：注册页活动每天领 1 亿 DeepSeek token 额度（未独立核实）](https://mianfeileida.com/offer/mz-rqez-gongyizhan-20270101): 每天 1 亿 token DeepSeek 额度（用户提供）
+- [国内航线燃油附加费 2027-01-05 下调：800km 以下 ¥80→¥50、以上 ¥150→¥90](https://mianfeileida.com/offer/fuel-surcharge-cut-20270105): 单程省 ¥30–¥60，长线往返省 ¥120
+- [少十元 shaoshiyuan.xyz：注册送 8888 额度、签到 6666–8888/天，37 模型](https://mianfeileida.com/offer/shaoshiyuan-gongyizhan-20270101): 注册 8888、签到 6666–8888 额度/天；37 模型按次 5–3000 额度/次，含 gpt-6-astra、claude 系等
+- [浩然AI sub1.12300.top：注册送 100 额度（ds/kimi/glm）](https://mianfeileida.com/offer/haoran-ai-gongyizhan-20270101): 注册送 100 额度
+- [飓星 API 元旦抽 ¥1,000 京东 e 卡（回复参与，01-07 开奖）](https://mianfeileida.com/offer/juxing-api-jd-card-draw-20270101): 一等奖 ¥200×1、二等奖 ¥100×3、三等奖 ¥50×10，总池 ¥1,000
 ## 分类
-- [AI 额度](https://mianfeileida.com/ai-credits): 382 条
-- [创业额度](https://mianfeileida.com/startup): 125 条
-- [比赛奖金](https://mianfeileida.com/contest): 51 条
+- [AI 额度](https://mianfeileida.com/ai-credits): 397 条
+- [创业额度](https://mianfeileida.com/startup): 130 条
+- [比赛奖金](https://mianfeileida.com/contest): 53 条
 - [云与开发](https://mianfeileida.com/cloud-dev): 79 条
 - [影视媒体](https://mianfeileida.com/media): 17 条
 - [创作者](https://mianfeileida.com/creator): 13 条
-- [SaaS 工具](https://mianfeileida.com/saas): 49 条
+- [SaaS 工具](https://mianfeileida.com/saas): 48 条
 - [政府补贴](https://mianfeileida.com/subsidy): 18 条
 - [学生](https://mianfeileida.com/student): 10 条
-- [便宜订阅](https://mianfeileida.com/cheap-sub): 75 条
-- [其他分类](https://mianfeileida.com/other): 101 条
+- [便宜订阅](https://mianfeileida.com/cheap-sub): 74 条
+- [其他分类](https://mianfeileida.com/other): 108 条
 ## 实用指南
 - [免费搜索 API，每月够用吗？](https://mianfeileida.com/free-search-api): 按每天提问数、每问搜索次数和使用天数，比较 Tavily 基础与高级搜索、Keenable 月额度和 Serper 新手试用。附 Google Custom Search JSON API 迁移检查表。
 - [Cloudflare 免费版，哪一项先用完？](https://mianfeileida.com/cloudflare-free): 估算 Cloudflare Workers 每天的动态请求和 D1 数据库读写行数。输入每次扫描、写入的行数，看免费额度够用到多少次请求。
