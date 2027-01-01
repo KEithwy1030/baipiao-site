@@ -1068,7 +1068,34 @@ def main():
               encoding="utf-8") as f:
         f.write(std)
 
+    # 2027-01-01 访客轮：回访会话只占 8%、subscribe_open 近 7 天 5 次，
+    # 订阅页此前只有操作说明、没有回来的理由。页首加实证区：今日新增、
+    # 48 小时内到期数与最急 3 条，先让人看到明天回来能捡什么。
+    def _remain_text(i):
+        r = i.get("remain_h")
+        if r is None:
+            return i.get("expiry_text") or ""
+        if r < 1:
+            return "剩不到 1 小时"
+        if r < 24:
+            return "剩 %d 小时" % int(r)
+        return "剩 %d 天 %d 小时" % (int(r // 24), int(r % 24))
+    proof = ('<div class="signal-bar">'
+             '<span class="stat hot"><span class="num">%d</span>今日新增</span>'
+             '<span class="stat hot"><span class="num">%d</span>48 小时内到期</span>'
+             '<span class="stat"><span class="num">%d</span>条在架</span>'
+             '<span class="upd">%s 更新</span></div>'
+             % (len(fresh), meta["expiring"], len(items),
+                esc(meta["updated_label"])))
+    if exp_sorted:
+        proof += ('<h2>现在最急的几条</h2>' + "".join(
+            '<p><a href="/offer/%s">%s</a>（%s）</p>'
+            % (i["id"], esc(i["name"]), esc(_remain_text(i)))
+            for i in exp_sorted[:3])
+            + '<p>这类快到期的每天都有，晚一天就没了。'
+              '留个入口，明天先看这一栏。</p>')
     sub = SUBSCRIBE_TEMPLATE.replace("__SITE_URL__", SITE_URL)
+    sub = sub.replace("__PROOF__", proof)
     with open(os.path.join(out_dir, "subscribe.html"), "w",
               encoding="utf-8") as f:
         f.write(sub)
@@ -2414,6 +2441,7 @@ SUBSCRIBE_TEMPLATE = """<!DOCTYPE html>
 <div class="wrap">
 <h1>订阅更新</h1>
 <p class="sub">每天早晚更新。留个入口，一键回来。</p>
+__PROOF__
 <h2>手机：加到主屏幕</h2>
 <p>iPhone：用 Safari 打开本站，点底部「分享」，选「添加到主屏幕」。</p>
 <p>安卓：用 Chrome 打开本站，点右上角菜单，选「添加到主屏幕」或「安装应用」。</p>
