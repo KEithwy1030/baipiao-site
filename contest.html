@@ -869,13 +869,17 @@ document.addEventListener('click',function(event){
     gtag('event','rss_feed_open',{page_path:location.pathname});
     return;
   }
-  var link=event.target.closest('.card h3 a, .card a.go');
+  // 2027-01-02 访客轮:出站只认外链按钮 a.go/a.sub-go。旧选择器只覆盖
+  // article.card 内的按钮,首页头条/次头条/今日简报/倒计时带/精选段的
+  // 「去领」全漏记(12-30 至 01-01 首页浏览 178、出站仅记 4);同时旧
+  // 选择器把卡片标题的站内 /offer/ 点击也记成出站,一并去掉。
+  var link=event.target.closest('a.go, a.sub-go');
   if(!link||typeof gtag!=='function') return;
-  var card=link.closest('article.card');
-  if(!card) return;
+  var card=link.closest('article[data-id]');
   gtag('event','offer_outbound_click',{
-    item_id:card.dataset.id||'',
-    category:card.dataset.cat||'',
+    item_id:card?(card.dataset.id||''):'',
+    category:card?(card.dataset.cat||''):'',
+    page_path:location.pathname,
     destination_domain:new URL(link.href).hostname
   });
 });
